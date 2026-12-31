@@ -1,0 +1,70 @@
+# ![Pixel Studio](docs/pixel-studio.gif)
+
+A Codex plugin for creating and animating 2D and 2.5D game assets.
+
+[Open the gallery](https://craft-man.github.io/pixel-studio/)
+
+**Terminal** · Node.js 22.15+
+
+```sh
+codex plugin marketplace add https://github.com/craft-man/pixel-studio.git
+```
+
+```sh
+codex plugin add pixel-studio@pixel-studio
+```
+
+**Paste a prompt into Codex**
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<p><a href="docs/demos/pilot.png"><img src="docs/demos/pilot-preview.png" alt="Red panda space pilot" width="384"></a></p>
+
+```text
+$pixel-studio:pixel-character
+Create a 64×64 sprite of a
+red panda space pilot.
+```
+
+</td>
+<td width="50%" align="center" valign="top">
+<p><a href="docs/demos/observatory.png"><img src="docs/demos/observatory.png" alt="Desert observatory under a ringed planet" width="384"></a></p>
+
+```text
+$pixel-studio:pixel-environment
+Create a pixel art desert
+observatory beneath a
+giant ringed planet.
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<p><a href="docs/demos/beetle.png"><img src="docs/demos/beetle-preview.png" alt="Emerald wind-up beetle" width="384"></a></p>
+
+```text
+$pixel-studio:pixel-object
+Create a 64×64 sprite of a
+wind-up beetle with emerald wings.
+```
+
+</td>
+<td width="50%" align="center" valign="top">
+<p><a href="docs/demos/black-hole.gif"><img src="docs/demos/black-hole-preview.gif" alt="Looping cyan and pink black hole" width="324"></a></p>
+
+```text
+$pixel-studio:pixel-effects
+Create a looping pixel art
+black hole with a cyan and
+pink accretion disk.
+```
+
+</td>
+</tr>
+</table>
+
+## References
+
+[ply2d](https://github.com/danielwh2/ply2d) · [SpriteKiln](https://github.com/LucasJRamos/spritekiln) · [PixelFX](https://github.com/patch-gg/pixelfx) · [Saint11](https://saint11.art/blog/pixel-art-tutorials/) · [SLYNYRD](https://www.slynyrd.com/pixelblog-catalogue) · [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10)

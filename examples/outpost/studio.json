@@ -1,0 +1,10 @@
+{
+  "version": 5,
+  "title": "Firefly Outpost",
+  "resources": [
+    "assets/objects/lantern.json",
+    "assets/objects/canteen.json",
+    "assets/objects/satchel.json"
+  ],
+  "artDirection": "art-direction/style.json"
+}

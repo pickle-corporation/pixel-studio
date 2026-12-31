@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowan · Engine comparison · Pixel Studio</title>
+<style>
+@@CSS@@
+main{margin:auto;max-width:1770px;padding:24px clamp(14px,3vw,56px)}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+.between,.row{flex-wrap:wrap}
+.lead{margin-bottom:20px}
+.lead small{display:block;margin-top:6px}
+nav{display:flex;gap:3px;padding:3px;border:1px solid var(--edge);background:var(--panel);border-radius:10px}
+nav button{font-weight:550}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(242px,19vw,286px);gap:20px}
+aside,article{background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+article{align-self:start}
+#stage{position:relative;line-height:0;isolation:isolate;background:#060c11}
+canvas{width:100%;height:auto;image-rendering:auto}
+#stage.zoom canvas{image-rendering:pixelated}
+.flag{position:absolute;top:15px;background:#0b1016eb;border:1px solid #ffffff36;border-radius:6px;padding:6px 11px;font-size:13px;line-height:18px;pointer-events:none}
+#left{left:15px} #right{right:15px;color:var(--mint)}
+#seam{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#d7fff1;box-shadow:0 0 7px #000;pointer-events:none}
+#seam:after{content:'‹ ›';position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);white-space:pre;background:#112629;color:var(--mint);border:2px solid #d7fff1;font:bold 21px/32px system-ui;width:32px;text-align:center;border-radius:50%}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:focus-within{outline:2px solid var(--mint);outline-offset:-2px}
+.tools{padding:10px 14px;gap:6px;border-top:1px solid var(--edge)}
+.tools button{border:1px solid var(--edge)}
+#hint{padding:12px 3px;display:block}
+aside{padding:17px}
+#shots{display:grid;gap:5px;margin:12px 0 15px}
+#shots button{border:1px solid transparent;display:flex;align-items:center;text-align:left;gap:11px;padding:7px;white-space:normal;line-height:1.28}
+#shots [aria-pressed=true]{border-color:#47776e}
+#shots img{width:68px;border-radius:4px;aspect-ratio:1.6;object-fit:cover}
+#shots small{display:block;margin-top:3px;font-size:11px}
+#measure{border-top:1px solid var(--edge);padding-top:15px}
+#status{display:inline-block;font-size:13px;font-weight:600;color:var(--mint);margin-bottom:9px}
+#measure p{font-size:13px;color:var(--soft);margin-top:5px}
+#measure b{color:var(--ink);font:13px ui-monospace,monospace}
+#rule{display:block;font:12px/1.5 system-ui;margin-top:12px}
+#measure .between{gap:4px}
+#shots button span{font-weight:520;font-size:13px}
+#play{background:var(--mint);color:#082922;padding:11px 16px;font-weight:600;border-radius:9px}
+#play:hover{text-decoration:none;background:#adecda}
+#asideTitle{font-size:17px}
+#metrics{font-size:12px}
+@media(min-width:1200px){main{max-width:min(1770px,calc(200vh - 315px))}}
+@media(max-width:980px){.layout{grid-template-columns:1fr}#shots{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}#shots button{display:block}#shots img{width:100%;aspect-ratio:2;margin-bottom:5px}#measure{max-width:420px}.lead{gap:14px}#hint{padding-bottom:0}}
+@media(max-width:600px){main{padding-top:16px}.project{display:none}aside{padding:12px}.lead{margin-bottom:12px}button{padding:7px;font-size:13px}.flag{top:7px;padding:3px 6px;font-size:11px}#right{right:7px}#left{left:7px}.tools{padding:8px}.layout{gap:12px}#shots{grid-template-columns:repeat(3,1fr)}#shots button{padding:4px}#shots button span{font-size:12px}#play{padding:9px 10px}.tools .row{gap:5px}}
+@@PIXEL@@
+</style>
+<body>@@FOREST@@
+
+<header><div class="row">@@LOGO@@<div class="project">Engine comparison</div></div><div class="offline">Local captures</div></header>
+<main>
+<div class="between lead">
+<div><h1>Rowan on the Abbey Road</h1><small>Dynamic lighting &nbsp; / &nbsp; 1,664 × 832 px</small></div>
+<div class="row"><nav aria-label="Game engine"><button id="godot">Godot</button><button id="unity">Unity</button></nav>
+<a id="play" href="index.html">▶ &nbsp;Play scene</a></div>
+</div>
+<div class="layout">
+<div><article>
+<div id="stage">
+<canvas id="screen" width="1664" height="832" aria-label="Compare captures"></canvas>
+<b class="flag" id="left">Pixel Studio</b><b class="flag" id="right"></b>
+<div id="seam"></div><input id="split" type="range" min="0" max="1000" value="500" aria-label="Engine split">
+</div>
+<div class="between tools">
+<div class="row"><button id="wipe">Split</button><button id="diff">Difference ×64</button><button id="zoom">Rowan ×3</button></div>
+<div class="row"><button id="save">PNG</button></div>
+</div></article>
+<small id="hint" role="status">Loading captures…</small></div>
+<aside>
+<h2 id="asideTitle">Shots</h2>
+<div id="shots"></div>
+<div id="measure"><span id="status"></span>
+<p class="between">Maximum difference <b id="maximum"></b></p>
+<p class="between">Mean difference <b id="average"></b></p>
+<small id="rule">RGB values across the full frame. Rounding may differ by one level out of 255.</small>
+</div></aside>
+</div></main>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>

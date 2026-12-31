@@ -1,0 +1,73 @@
+<section id="pano" hidden>
+  <div class="between panoTitle">
+    <div>
+      <h1 id="panoName"></h1>
+      <small id="panoSpecs"></small>
+    </div>
+    <div class="row">
+      <div id="walkerModes" class="row" hidden>
+        <button data-view="one">Scene</button>
+        <button data-view="close">Close-up</button>
+        <button data-view="sprite">Sprite</button>
+      </div>
+      <button id="panoTouch" hidden aria-pressed="false">Aseprite edit</button>
+      <a id="panoNative" hidden>Compare engines ↗</a>
+      <button id="panoCompare" aria-pressed="false">Compare</button>
+      <select id="panoLayer" aria-label="Layer"></select>
+      <button id="panoFull">Full screen</button>
+    </div>
+  </div>
+  <div class="panoGrid">
+    <div id="panoPlayer">
+      <div id="panoStage">
+        <canvas id="panoCanvas" aria-label="Rowan walks through the forest"></canvas>
+        <div id="panoSplit" hidden>
+          <b>Parallax</b><b>Surfaces</b>
+          <span id="panoSeam"></span>
+          <input
+            id="panoCut"
+            type="range"
+            min="0"
+            max="1000"
+            value="500"
+            aria-label="Render split"
+          />
+        </div>
+        <p id="panoError" hidden></p>
+      </div>
+      <div class="row panoTransport">
+        <button id="panoExit" aria-label="Exit full screen">×</button>
+        <button id="panoPlay">Pause</button>
+        <button id="panoStart" aria-label="Restart" title="Restart">↺</button>
+        <button id="walkerPrev" aria-label="Previous pose" hidden>‹</button>
+        <button id="walkerNext" aria-label="Next pose" hidden>›</button>
+        <input
+          id="panoTime"
+          aria-label="Playback position"
+          type="range"
+          min="0"
+          step="1"
+          value="0"
+        />
+        <small id="panoClock"></small>
+        <select id="panoSpeed" aria-label="Speed">
+          <option value=".25">¼×</option>
+          <option value=".5">½×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+    </div>
+    <div id="panoControls">
+      <div class="between">
+        <strong>Surfaces</strong><button id="panoReset">Reset</button>
+      </div>
+      <div id="panoKnobs"></div>
+      <div class="between panoAuto">
+        <label><input id="panoAuto" type="checkbox" checked /> Auto camera</label>
+        <button id="panoSave">PNG</button>
+      </div>
+    </div>
+  </div>
+  <div class="between panoFoot"><small id="panoHint"></small><small id="panoFrame"></small></div>
+</section>

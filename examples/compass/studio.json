@@ -1,0 +1,8 @@
+{
+  "version": 5,
+  "title": "The Compass",
+  "resources": [
+    "assets/buildings/compass.json",
+    "assets/objects/mailbox.json"
+  ]
+}

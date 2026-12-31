@@ -1,0 +1,25 @@
+{
+  "id": "satchel",
+  "title": "Satchel",
+  "kind": "objects",
+  "size": [
+    96,
+    96
+  ],
+  "generation": {
+    "brief": "d1f0f30d8fdb155d7f1bcb50afafc6aa688eb304945bc297910d530fcf897f22",
+    "original": "cac3737239f72a1e12ecabbc048b093e042f7a2d7e10e580cdbf7cc51af35011"
+  },
+  "variants": [
+    {
+      "id": "sample",
+      "title": "Sample",
+      "source": "sources/imagegen/satchel.png"
+    },
+    {
+      "id": "palette",
+      "title": "Shared palette",
+      "source": "sources/imagegen/satchel.png"
+    }
+  ]
+}

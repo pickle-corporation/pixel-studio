@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Studio</title>
+  <link rel="stylesheet" href="viewer/theme.css" />
+  <link rel="stylesheet" href="viewer/showcase.css" />
+  <body>
+    <div class="landscape" aria-hidden="true">
+      <canvas id="sky"></canvas><canvas id="hills"></canvas><canvas id="pines"></canvas>
+    </div>
+    <main>
+      <h1>@@LOGO@@</h1>
+      <nav class="grid" aria-label="Explore Pixel Studio">
+        <a class="tile" href="examples/marlow/reviews/index.html">
+          <div class="art detective">
+            <canvas
+              data-clip="marlow"
+              data-src="examples/marlow/reviews/characters/marlow/full/sheet.png"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+          <span>Character</span>
+        </a>
+        <button class="tile" aria-haspopup="dialog" aria-controls="environments">
+          <div class="art"><img src="viewer/previews/harbor.png" alt="" /></div>
+          <span>Environments</span>
+        </button>
+        <button class="tile" aria-haspopup="dialog" aria-controls="objects">
+          <div class="art treasure">
+            <canvas
+              data-clip="chest"
+              data-src="examples/chest/reviews/volumes/chest/painted.png"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+          <span>Objects</span>
+        </button>
+        <a class="tile" href="examples/effects/reviews/index.html#catalog">
+          <div class="art ring">
+            <canvas
+              data-clip="ring"
+              data-src="viewer/previews/ring.png"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+          <span>Effects</span>
+        </a>
+      </nav>
+    </main>
+    <dialog id="environments" aria-labelledby="environmentsTitle">
+      <div class="between">
+        <h2 id="environmentsTitle">Environments</h2>
+        <button aria-label="Close">×</button>
+      </div>
+      <a href="examples/compass/reviews/index.html"
+        ><img src="viewer/previews/compass.png" alt="" /><span
+          >The Compass<small>Interactive building</small></span
+        ></a
+      >
+      <a href="examples/harbor/reviews/index.html"
+        ><img class="scene" src="viewer/previews/harbor.png" alt="" /><span
+          >Courier Island<small>Harbor, tiles and shrubs</small></span
+        ></a
+      >
+      <a href="examples/forest/reviews/index.html"
+        ><img class="scene" src="examples/forest/sources/proofs/forest/departure.png" alt="" /><span
+          >Rowan in the Forest<small>Walk, parallax and lighting</small></span
+        ></a
+      >
+      <a href="examples/forest/reviews/forest-engines.html"
+        ><img class="scene" src="examples/forest/sources/proofs/forest/arrival.png" alt="" /><span
+          >Godot and Unity<small>Compare forest renders</small></span
+        ></a
+      >
+    </dialog>
+    <dialog id="objects" aria-labelledby="objectsTitle">
+      <div class="between">
+        <h2 id="objectsTitle">Objects</h2>
+        <button aria-label="Close">×</button>
+      </div>
+      <a href="examples/chest/reviews/index.html"
+        ><img src="viewer/previews/chest.png" alt="" /><span
+          >Treasure chest<small>Rotate and open</small></span
+        ></a
+      >
+      <a href="examples/outpost/reviews/index.html"
+        ><img src="viewer/previews/outpost.png" alt="" /><span
+          >Firefly Outpost<small>Lantern, canteen and satchel</small></span
+        ></a
+      >
+      <a href="examples/compass/reviews/index.html#asset-mailbox"
+        ><img src="examples/harbor/sources/harbor/mailbox-volume.png" alt="" /><span
+          >Mailbox<small>Raise and lower the flag</small></span
+        ></a
+      >
+    </dialog>
+    <script type="application/json" id="clips">
+      @@PREVIEWS@@
+    </script>
+    <script src="viewer/showcase.js"></script>
+    <script src="viewer/parallax.js"></script>
+  </body>
+</html>

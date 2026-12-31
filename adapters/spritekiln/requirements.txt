@@ -1,0 +1,4 @@
+numpy==2.5.5
+pillow==13.0.0
+pyyaml==6.0.5
+spritekiln @ https://github.com/LucasJRamos/spritekiln/archive/17ae0ea8d822b9bb543e539118516ae37d25b114.tar.gz#sha256=0af18e1652fc91aa2371fa37472af2aea576f90fc814e147822e458a7dd7b940

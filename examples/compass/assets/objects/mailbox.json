@@ -1,0 +1,30 @@
+{
+  "id": "mailbox",
+  "title": "Mailbox",
+  "kind": "objects",
+  "size": [
+    96,
+    96
+  ],
+  "assembly": {
+    "mode": "volume",
+    "initial": 1,
+    "pivot": [
+      48,
+      89
+    ],
+    "controls": [
+      {
+        "id": "mail",
+        "title": "Flag",
+        "off": "Down",
+        "on": "Up"
+      }
+    ],
+    "gridOrigin": [
+      48,
+      88
+    ],
+    "volume": "sources/volumes/mailbox.json"
+  }
+}

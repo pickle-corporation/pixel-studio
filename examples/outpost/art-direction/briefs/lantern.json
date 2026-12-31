@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "lantern",
+  "title": "Lantern",
+  "subject": "A squat hexagonal camping lantern. Thick arched brass carrying handle, stepped dark teal hood, three large radiant amber glass panes enclosing a single bright firefly spark. Small star badge centered on the lower teal metal band. Wide brass feet.",
+  "provider": "codex-imagegen",
+  "style": "db77ccea5fcba0c98b0a715b7c59c5a4ed9e1ca5d520aa827bb00240b9fd9bdc",
+  "reference": null,
+  "transparent_background": true,
+  "prompt": "Create a single original polished pixel art game sprite on a truly transparent background.\nSubject: A squat hexagonal camping lantern. Thick arched brass carrying handle, stepped dark teal hood, three large radiant amber glass panes enclosing a single bright firefly spark. Small star badge centered on the lower teal metal band. Wide brass feet.\nOriginal moonlit forest courier kit. Deep petrol-teal enamel, honey-gold hammered brass with burnt copper shadows, a tiny brick-red cloth ribbon tied at upper left. One unmistakable four-point pale gold star emblem in a dark teal diamond on the front. Cream highlights held to a few pixels. Bold whimsical fantasy pixel art RPG inventory icon, graphic and tactile.\nInventory icon viewed from slightly above, orthographic three-quarter view. The front faces slightly left, a narrow right side is visible. Upright, no dramatic tilt.\nLarge bold readable silhouette with one distinctive loop or fold. Use stepped one-pixel dark navy outlines, large flat angular clusters, at most three values per material. Think hand-placed pixels in a 48px icon enlarged with nearest neighbor. No gradients, blur, grain, painterly strokes or tiny filigree.\nWarm key from upper left, cool blue shadow on the right, pale cream pixel glints on brass. Flat cel-shaded materials, no cast shadow or exterior bloom.\nTarget palette: #0d1426 #1c253b #303d52 #415c6b #142f3e #12505a #177179 #26928a #50bab0 #a0e2c6 #38202c #67332e #994834 #c7783c #e4a449 #ffcf69 #fff0a5 #fffbdb #842d37 #ca3d30 #fe6c3e #83583f #533b38 #674e60.\nDesign for 96 × 96 pixels with 6 pixels clear margin. Center the complete isolated object on a transparent canvas with no clipping. No labels, typography, UI, borders, ground plane, scenery, palette swatches, other objects or checkerboard."
+}

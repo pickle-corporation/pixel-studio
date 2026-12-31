@@ -1,0 +1,13 @@
+{
+  "id": "rain",
+  "kind": "effects",
+  "title": "Rain",
+  "size": [
+    160,
+    112
+  ],
+  "effect": {
+    "preset": "rain",
+    "engine": "both"
+  }
+}

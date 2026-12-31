@@ -1,0 +1,13 @@
+{
+  "id": "smoke",
+  "kind": "effects",
+  "title": "Smoke",
+  "size": [
+    288,
+    200
+  ],
+  "effect": {
+    "preset": "smoke",
+    "engine": "both"
+  }
+}

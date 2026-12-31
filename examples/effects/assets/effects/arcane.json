@@ -1,0 +1,13 @@
+{
+  "id": "arcane",
+  "kind": "effects",
+  "title": "Arcane",
+  "size": [
+    256,
+    208
+  ],
+  "effect": {
+    "preset": "arcane",
+    "engine": "both"
+  }
+}

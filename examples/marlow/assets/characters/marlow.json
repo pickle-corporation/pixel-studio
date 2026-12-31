@@ -1,0 +1,231 @@
+{
+  "id": "marlow",
+  "title": "Marlow",
+  "kind": "characters",
+  "size": [
+    64,
+    64
+  ],
+  "rig": {
+    "engine": "spritekiln",
+    "model": "sources/rigs/Marlow.yaml",
+    "palette": "sources/rigs/harbor.yaml",
+    "columns": 12,
+    "actions": [
+      {
+        "id": "idle",
+        "title": "Idle",
+        "loop": true
+      },
+      {
+        "id": "walk",
+        "title": "Walk",
+        "loop": true,
+        "stride": 21.92,
+        "contacts": {
+          "leftFoot": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rightFoot": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "id": "run",
+        "title": "Run",
+        "loop": true,
+        "stride": 33.792,
+        "contacts": {
+          "leftFoot": [
+            0,
+            1,
+            2
+          ],
+          "rightFoot": [
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "id": "interact",
+        "title": "Inspection",
+        "loop": false
+      }
+    ],
+    "markers": {
+      "rightHand": "grip",
+      "leftHand": "palm",
+      "nose": "look",
+      "leftFoot": "foot_L",
+      "rightFoot": "foot_R"
+    },
+    "chains": [
+      [
+        "nose",
+        "head",
+        "fedora"
+      ],
+      [
+        "head",
+        "chest",
+        "pelvis",
+        "hem"
+      ],
+      [
+        "chest",
+        "shoulder_L",
+        "elbow_L",
+        "leftHand",
+        "glassCenter"
+      ],
+      [
+        "chest",
+        "shoulder_R",
+        "elbow_R",
+        "rightHand",
+        "caseCenter"
+      ],
+      [
+        "pelvis",
+        "hip_L",
+        "knee_L",
+        "ankle_L",
+        "leftFoot"
+      ],
+      [
+        "pelvis",
+        "hip_R",
+        "knee_R",
+        "ankle_R",
+        "rightFoot"
+      ]
+    ],
+    "layers": [
+      {
+        "id": "body",
+        "title": "Coat",
+        "parts": [
+          "torso",
+          "coat",
+          "belt",
+          "neck",
+          "arm_L",
+          "arm_R",
+          "buckle",
+          "shirt",
+          "tie",
+          "collar_L",
+          "collar_R",
+          "yoke"
+        ]
+      },
+      {
+        "id": "face",
+        "title": "Face and hands",
+        "parts": [
+          "head",
+          "head_nose",
+          "head_ear_L",
+          "head_ear_R",
+          "hair",
+          "hair_fringe",
+          "hair_lock_L",
+          "hair_lock_R",
+          "hair_back",
+          "eye_L",
+          "eye_R",
+          "beard",
+          "pin_L",
+          "pin_R",
+          "hand_L",
+          "hand_R"
+        ]
+      },
+      {
+        "id": "legs",
+        "title": "Legs and boots",
+        "parts": [
+          "leg_L",
+          "leg_R",
+          "boot_L",
+          "boot_R"
+        ]
+      },
+      {
+        "id": "hat",
+        "title": "Hat",
+        "parts": [
+          "brim",
+          "crown",
+          "band"
+        ]
+      },
+      {
+        "id": "case",
+        "title": "Briefcase",
+        "socket": "caseCenter",
+        "parts": [
+          "handle",
+          "casewall",
+          "flap",
+          "clasp"
+        ]
+      },
+      {
+        "id": "lens",
+        "title": "Magnifier",
+        "socket": "glassCenter",
+        "parts": [
+          "griprod",
+          "ring",
+          "lensface",
+          "shine"
+        ]
+      },
+      {
+        "id": "outline",
+        "title": "Outer contour",
+        "parts": []
+      }
+    ],
+    "outfits": [
+      {
+        "id": "full",
+        "title": "Detective",
+        "remove": []
+      },
+      {
+        "id": "free",
+        "title": "Without briefcase",
+        "remove": [
+          "case"
+        ]
+      },
+      {
+        "id": "case",
+        "title": "Without magnifier",
+        "remove": [
+          "lens"
+        ]
+      },
+      {
+        "id": "plain",
+        "title": "Free hands",
+        "remove": [
+          "case",
+          "lens"
+        ]
+      }
+    ]
+  }
+}

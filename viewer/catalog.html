@@ -1,0 +1,29 @@
+<button id="fxBrowse" hidden>Catalog <span></span></button>
+<section id="fxCatalog" hidden>
+  <div class="between"><strong>Catalog</strong><button id="fxReturn">← Project</button></div>
+  <input
+    id="fxFind"
+    type="search"
+    placeholder="Search effects…"
+    aria-label="Search effects"
+  />
+  <div class="fxFilters">
+    <select id="fxGroup" aria-label="Category">
+      <option value="">All categories</option>
+    </select>
+    <select id="fxLoop" aria-label="Playback">
+      <option value="">All</option>
+      <option value="true">Loop</option>
+      <option value="false">One-shot</option>
+    </select>
+  </div>
+  <div class="between">
+    <small id="fxResults" aria-live="polite"></small><button id="fxUnfilter">Show all</button>
+  </div>
+  <div id="fxGrid"></div>
+</section>
+<div id="fxCompare" hidden>
+  <span id="fxPath" class="mono"></span>
+  <button id="fxPin">Pin as A</button>
+  <button id="fxUnpin">Unpin A</button>
+</div>

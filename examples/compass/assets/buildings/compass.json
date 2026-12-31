@@ -1,0 +1,42 @@
+{
+  "id": "compass",
+  "title": "The Compass",
+  "kind": "buildings",
+  "size": [
+    224,
+    224
+  ],
+  "assembly": {
+    "mode": "volume",
+    "pivot": [
+      112,
+      208
+    ],
+    "initial": 4,
+    "controls": [
+      {
+        "id": "sign",
+        "title": "Sign",
+        "off": "Left",
+        "on": "Right"
+      },
+      {
+        "id": "door",
+        "title": "Door",
+        "off": "Closed",
+        "on": "Open"
+      },
+      {
+        "id": "light",
+        "title": "Windows",
+        "off": "Off",
+        "on": "On"
+      }
+    ],
+    "gridOrigin": [
+      125,
+      201
+    ],
+    "volume": "sources/volumes/compass.json"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "canteen",
+  "title": "Canteen",
+  "kind": "objects",
+  "size": [
+    96,
+    96
+  ],
+  "generation": {
+    "brief": "4dad308e37c6e2ccf47c9834fdf5aeaf88e4dbac75eda2fa877335ac558d9c57",
+    "original": "694f6464bbdedb982eb5d4f907d38c116b5ca013f8f12458b8a3b3f83d8c42b2"
+  },
+  "variants": [
+    {
+      "id": "sample",
+      "title": "Sample",
+      "source": "sources/imagegen/canteen.png"
+    },
+    {
+      "id": "palette",
+      "title": "Shared palette",
+      "source": "sources/imagegen/canteen.png"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+/* Review chrome. Rendering surfaces keep their own backgrounds and color spaces. */
+:root {
+  --bg: #100e2a;
+  --panel: #201c43;
+  --edge: #544d86;
+  --soft: #d3cdee;
+  --ink: #fff9d9;
+  --mint: #66ffbd;
+  --amber: #ffcd60;
+  --night: #090422;
+  --pixel: Jersey, monospace;
+  --frame: 0 -3px #aaa1ed, 3px 0 #736bb0, -3px 0 #736bb0, 0 3px #4c457e,
+    0 0 0 3px var(--night), 0 -6px var(--night), 6px 0 var(--night), -6px 0 var(--night),
+    0 6px var(--night), 0 8px 0 2px #08051dbd;
+}
+.landscape {
+  background: #100e2a;
+}
+.landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0d092ca8, #110b32a6 44%, #10082ba8);
+}
+body:has(#pano:not([hidden]), #shots) .landscape::after {
+  background: #100e2abe;
+}
+header {
+  background: #171333ee;
+  border-bottom: 3px solid #534d8b;
+  box-shadow: inset 0 -3px #2c2756, 0 3px var(--night);
+}
+.project {
+  border: none;
+  padding: 0;
+  color: #d6cdfd;
+  font: 400 22px/1.1 var(--pixel);
+}
+.project::before {
+  content: '';
+  display: inline-block;
+  margin-right: 17px;
+  width: 9px;
+  height: 15px;
+  background: var(--amber);
+  clip-path: polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%);
+}
+main {
+  text-shadow: 0 2px var(--night);
+}
+main :is(h1, h2), dialog h2, #fxCatalog strong, .legend strong, .plate strong {
+  font: 400 27px/1 var(--pixel);
+  letter-spacing: 0;
+  text-shadow: 0 3px var(--night);
+}
+main h1, #series h1, #fx h1 {
+  font-size: clamp(36px, 3.3vw, 54px);
+  text-shadow: 0 4px var(--night), 2px 0 var(--night), -2px 0 var(--night);
+}
+.eyebrow {
+  font: 400 17px/1 var(--pixel);
+  letter-spacing: .06em;
+  color: var(--amber);
+}
+main :is(button, select, nav, input, figure, canvas, aside, section, article, div, span, b),
+dialog, dialog button {
+  border-radius: 0 !important;
+}
+button, select, input[type='search'], summary, option {
+  font: 400 20px/1 var(--pixel);
+  text-shadow: none;
+}
+button, #panoNative, #play[href] {
+  background: #332c5f;
+  box-shadow: inset 0 2px #514783, inset 0 -3px #15102f;
+}
+select, input[type='search'], #fxCatalog :is(input, select) {
+  background: #110f30;
+  border-color: #655b99;
+}
+nav, #actions {
+  border-color: #665da1;
+  background: #100d29;
+}
+nav button, #actions button, #list span, #overview, #fxBrowse, #shelf strong {
+  font: 400 21px/1 var(--pixel);
+  color: var(--soft);
+}
+button:is(:hover, :focus-visible):not(:disabled),
+#list button:hover, #cards button:hover, #shelf button:hover {
+  background-color: #443974;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+main button[aria-pressed='true'], #list button[aria-pressed='true'],
+#actions button[aria-pressed='true'], #switches button[aria-pressed='true'],
+#strip button[aria-pressed='true'], #facings button[aria-pressed='true'],
+#volStrip button[aria-pressed='true'], #fxGrid button[aria-pressed='true'] {
+  background: #183839;
+  border-color: var(--mint);
+  color: var(--mint);
+  box-shadow: inset 0 -3px #4fd6a4, inset 0 2px #347366;
+}
+#rigPlay, button#play, #fxPlay, #fxSave, #volSave, #sailPause {
+  background: var(--mint);
+  color: var(--night);
+  box-shadow: inset 0 3px #bdffe1, inset 0 -4px #30927b;
+  font-weight: 400;
+}
+#shopBar button, #mapControls button, #mapShadows, #mapStudio.lit #mapControls select,
+#lightControls button, #lightControls select, .plate summary, #resetLayers,
+#fxCatalog .between button, #fxCompare button, #shots button span, #panoControls button {
+  font: 400 17px/1 var(--pixel);
+}
+#fxGrid button, #tileGallery button, #fxExport select, #shelf small {
+  font-family: system-ui, sans-serif;
+  font-weight: 500;
+}
+#asideTitle {
+  font-size: 26px;
+}
+#rigPlay, button#play, #rigBack, #rigNext {
+  font: 14px/1 monospace;
+}
+main > aside, #fxCatalog {
+  background: #161330ed;
+  border-color: #6a61a0;
+  border-width: 3px;
+}
+#list button, #fxGrid button, #facings button, #volStrip button, #strip button {
+  background: #252049;
+  border-color: #58518e;
+}
+#list canvas, #fxGrid canvas {
+  background-color: #0e0b26;
+}
+#list small {
+  color: #bab4dc;
+}
+#facings button:hover, #volStrip button:hover, #strip button:hover, #fxGrid button:hover {
+  border-color: var(--mint);
+}
+#facings button, #volStrip button {
+  font: 400 19px/1 var(--pixel);
+}
+#stage, #rigBar, #footing {
+  border-color: #413869;
+}
+#character .testBench #stage > div + div {
+  border-left: 2px solid #585180;
+}
+#stage span.eyebrow {
+  color: var(--ink);
+}
+#actions, .rigPanel, #character #stage, #viewer, #cards button, #palette,
+.plate, .mapFrame, #tileInspector, #volViews figure, #volPanel,
+#panoControls, #panoPlayer:not(:fullscreen, .panoBig), #fx figure,
+.layout > aside, .layout article, #shelf button, dialog {
+  border-color: var(--night);
+  box-shadow: var(--frame);
+}
+#character #stage {
+  box-shadow: 0 -3px #aaa1ed, 3px 0 #736bb0, -3px 0 #736bb0, 0 0 0 3px #736bb0, 0 0 0 6px var(--night);
+}
+#rigBar, #footing {
+  box-shadow: 3px 0 #736bb0, -3px 0 #736bb0, 6px 0 var(--night), -6px 0 var(--night);
+}
+#footing {
+  box-shadow: 0 0 0 3px #615890, 0 0 0 6px var(--night);
+}
+#rigBar {
+  position: relative;
+}
+#facings {
+  margin-top: 21px;
+}
+#cards, #shelf, #plates, #fxViews, #volViews {
+  gap: 22px;
+}
+#volViews {
+  margin-bottom: 22px;
+}
+#volPanel {
+  margin-bottom: 16px;
+}
+#fxTime {
+  margin-top: 12px;
+}
+.plate .between, .legend, #volViews figcaption, #fx figure figcaption {
+  background: #29234e;
+}
+#fxTime {
+  background: #191539ed;
+  padding-inline: 8px;
+}
+#fxSettings, #fxExport, #tools, .volTools, #shopBar, #lightControls {
+  background: #191539ed;
+  padding: 10px;
+}
+#hint, #advice, #profile, #shopNote, .mapInfo, .panoFoot, #fxNote {
+  color: #efeafa;
+  text-shadow: 0 1px 3px #05031a, 0 1px 3px #05031a;
+}
+#panoNative, a#play[href] {
+  color: var(--mint);
+  font: 400 20px/1 var(--pixel);
+  background: #332c5f;
+  border-radius: 0;
+}
+#panoNative:hover, a#play[href]:hover {
+  background: #443974;
+}
+@media (max-width: 680px) {
+  .project {
+    font-size: 17px;
+    max-width: 52vw;
+  }
+  .project::before {
+    margin-right: 8px;
+    height: 10px;
+    width: 6px;
+  }
+  main h1, #series h1, #fx h1 {
+    font-size: 34px;
+  }
+  button, select, input[type='search'], summary, nav button, #list span,
+  #actions button, #overview, #fxBrowse, #shelf strong {
+    font-size: 17px;
+  }
+  #stage span.eyebrow {
+    font-size: 13px;
+  }
+  #character {
+    padding-inline: 14px;
+  }
+  #cards, #shelf, #plates, #fxViews, #volViews {
+    gap: 16px;
+  }
+  #fxSettings, #fxExport, #tools, .volTools, #shopBar, #lightControls {
+    padding: 6px;
+  }
+}

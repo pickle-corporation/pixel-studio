@@ -1,0 +1,223 @@
+#assembly {
+  min-width: 0;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px clamp(14px, 2.1vw, 38px);
+}
+.shopHeading {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+#shopSize {
+  display: block;
+  margin-top: 3px;
+}
+#plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#plates.solo {
+  grid-template-columns: 1fr;
+}
+.plate {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.plate .between {
+  padding: 10px 15px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.plate strong {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.plate strong span {
+  color: var(--mint);
+  background: #203b3d;
+  padding: 2px 6px;
+  font:
+    600 12px ui-monospace,
+    monospace;
+  border-radius: 4px;
+}
+.plate small {
+  font-size: 11px;
+}
+.shopView {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: auto;
+  background: radial-gradient(ellipse at 50% 62%, #374859 0%, #1d2937 72%, #192430);
+  border-block: 1px solid var(--edge);
+  height: clamp(320px, min(100dvh - 402px, 50vw - 165px), 720px);
+}
+.shopView canvas {
+  display: block;
+}
+.plate summary {
+  padding: 10px 15px;
+  color: var(--soft);
+  font-size: 13px;
+  cursor: pointer;
+}
+.plate summary:hover {
+  color: var(--ink);
+}
+.plate details > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 3px 14px 14px;
+}
+.plate label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.plate input {
+  accent-color: var(--mint);
+}
+#switches {
+  margin: 14px 0 12px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+}
+#switches > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+#switches span {
+  display: flex;
+  flex: 1;
+  background: var(--bg);
+  border-radius: 7px;
+  padding: 3px;
+  max-width: 276px;
+}
+#switches button {
+  flex: 1;
+  padding: 6px 9px;
+  color: var(--soft);
+}
+#switches button[aria-pressed='true'] {
+  color: var(--mint);
+}
+#shopBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+#shopBar button {
+  border: 1px solid var(--edge);
+  font-size: 13px;
+}
+#hinge {
+  gap: 7px;
+  flex: 1;
+  min-width: 225px;
+}
+#degrees {
+  accent-color: var(--mint);
+  width: 100%;
+  max-width: 250px;
+  flex: 1;
+  cursor: pointer;
+}
+#angle {
+  width: 36px;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--mint);
+}
+#shopNote {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 13px;
+}
+#shopNote.warn {
+  color: var(--amber);
+}
+@media (max-width: 1050px) {
+  #assembly {
+    padding: 16px;
+  }
+  .shopView {
+    height: clamp(250px, min(46vw, 60dvh), 520px);
+  }
+}
+@media (max-width: 650px) {
+  #assembly {
+    padding: 12px 10px;
+  }
+  .shopHeading {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  #plates {
+    gap: 6px;
+  }
+  .plate .between,
+  .plate summary {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .plate small {
+    font-size: 10px;
+  }
+  .plate strong {
+    font-size: 12px;
+  }
+  .plate details > div {
+    grid-template-columns: 1fr;
+    padding: 5px;
+  }
+  .plate label {
+    font-size: 11px;
+  }
+  .shopView {
+    height: 46vw;
+  }
+  .solo .shopView {
+    height: 80vw;
+  }
+  #switches {
+    gap: 5px;
+    margin: 9px 0;
+  }
+  #switches > div {
+    padding: 4px 8px;
+  }
+  #switches span {
+    max-width: 62%;
+  }
+  #shopBar button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  #hinge {
+    flex-basis: 100%;
+  }
+}

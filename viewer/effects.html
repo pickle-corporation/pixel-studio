@@ -1,0 +1,55 @@
+<section id="fx" hidden>
+  <div class="between">
+    <div>
+      <h1 id="fxTitle"></h1>
+      <small id="fxInfo"></small>
+    </div>
+    <select id="fxBg" aria-label="Background">
+      <option value="night">Night</option>
+      <option value="dock">Dock</option>
+      <option value="grid">Checkerboard</option>
+    </select>
+  </div>
+  <div id="fxViews"></div>
+  <div id="fxTime">
+    <input type="range" min="1" id="fxSeek" aria-label="Frame" />
+    <output id="fxNumber" class="mono"></output>
+    <div class="row">
+      <button id="fxPrev" aria-label="Previous frame">←</button>
+      <button id="fxPlay"></button>
+      <button id="fxNext" aria-label="Next frame">→</button>
+      <select id="fxSpeed" aria-label="Playback speed">
+        <option value=".25">¼×</option>
+        <option value=".5">½×</option>
+        <option value="1" selected>1×</option>
+      </select>
+      <button id="fxPivot" aria-pressed="false">Pivot</button>
+    </div>
+  </div>
+  <div class="between"><strong>Settings</strong><button id="fxReset">Reset</button></div>
+  <div id="fxSettings">
+    <label>Color<input type="color" id="fxColor" /></label>
+    <label
+      >Seed<input id="fxSeed" type="number" inputmode="numeric" min="1" max="2147483647" required
+    /></label>
+    <label
+      >Intensity <output for="fxPower"></output><input id="fxPower" type="range" min="10" max="175"
+    /></label>
+    <label
+      >Size <output for="fxScale"></output><input id="fxScale" type="range" min="50" max="125"
+    /></label>
+    <label
+      >Duration <output for="fxMs"></output><input id="fxMs" type="range" min="240" max="15000"
+    /></label>
+  </div>
+  <div id="fxExport">
+    <select id="fxEngine" aria-label="Export version"></select>
+    <select id="fxFormat" aria-label="Format">
+      <option value="aseprite">Aseprite</option>
+      <option value="png">PNG atlas</option>
+      <option value="json">JSON data</option>
+    </select>
+    <button id="fxSave">Export</button>
+  </div>
+  <small id="fxNote" role="status"></small>
+</section>

@@ -1,0 +1,13 @@
+{
+  "id": "sparks",
+  "kind": "effects",
+  "title": "Sparks",
+  "size": [
+    224,
+    144
+  ],
+  "effect": {
+    "preset": "sparks",
+    "engine": "both"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sedge",
+  "title": "Yellow shrub",
+  "kind": "objects",
+  "size": [
+    46,
+    29
+  ],
+  "variants": [
+    {
+      "id": "p3",
+      "title": "Before",
+      "source": "sources/harbor/p3/sedge.png"
+    },
+    {
+      "id": "v54",
+      "title": "After",
+      "source": "sources/harbor/sedge.png"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "lantern",
+  "title": "Lantern",
+  "kind": "objects",
+  "size": [
+    96,
+    96
+  ],
+  "generation": {
+    "brief": "0ed80b08f02447cdf28234d27573ce1b3bbbcf462c57345e1a21e3aa4617cc66",
+    "original": "28c4d047bbe8c97237448922f9867e6d9b75c17f790be8d5f01495872ed43165"
+  },
+  "variants": [
+    {
+      "id": "sample",
+      "title": "Sample",
+      "source": "sources/imagegen/lantern.png"
+    },
+    {
+      "id": "palette",
+      "title": "Shared palette",
+      "source": "sources/imagegen/lantern.png"
+    }
+  ]
+}

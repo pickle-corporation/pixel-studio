@@ -1,0 +1,30 @@
+<template id="lightTemplate">
+  <nav aria-label="District view" id="lightNav">
+    <button id="planView">Map</button><button id="litView">Surfaces</button>
+  </nav>
+  <div id="lightControls">
+    <div class="row">
+      <label class="meter" for="sunHour">Time <output id="sunTime"></output></label>
+      <input id="sunHour" aria-label="Time of day" type="range" min="0" max="1439">
+      <button data-hour="12">Noon</button><button data-hour="18">Evening</button><button data-hour="0">Midnight</button>
+      <button id="sunCycle">Cycle</button>
+    </div>
+    <div class="row">
+      <label class="meter" for="rainLevel">Rain <output id="rainValue"></output></label>
+      <input id="rainLevel" type="range" min="0" max="100">
+      <button id="wetMirror">Reflections</button>
+    </div>
+    <div class="row" id="lampControls">
+      <button id="mobileLight">Lantern</button><button id="returnLamp">In hand</button>
+    </div>
+    <div class="row" id="shadeTools">
+      <select id="lightPass" aria-label="Surface map">
+        <option value="0">Lighting</option><option value="1">Height</option>
+        <option value="2">Gloss</option><option value="3">Materials</option><option value="4">Projected reflections</option>
+      </select>
+      <button id="splitLight">Compare</button>
+      <button id="saveLight">PNG ↓</button>
+    </div>
+    <label id="lightSplit" hidden>Original <input type="range" id="sunCut" min="0" max="100" value="50" aria-label="Lighting split"> Surfaces</label>
+  </div>
+</template>

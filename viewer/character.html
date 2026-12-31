@@ -1,0 +1,30 @@
+<section id="character" hidden>
+  <div class="between rigHead">
+    <div><h1 id="rigName"></h1><small id="rigSize"></small></div>
+    <div id="actions"></div>
+  </div>
+  <div class="rigLayout">
+    <div class="testBench">
+      <div id="stage">
+        <div><span class="eyebrow" id="look"></span><canvas id="figure"></canvas></div>
+        <div><span class="eyebrow" id="compareName"></span><canvas id="bones"></canvas></div>
+      </div>
+      <div id="rigBar" class="row">
+        <button id="rigPlay" aria-label="Play or pause"></button>
+        <button id="rigBack" aria-label="Previous frame">❮</button>
+        <div id="strip"></div>
+        <button id="rigNext" aria-label="Next frame">❯</button>
+        <select id="speed" aria-label="Speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select>
+      </div>
+      <div class="between" id="footing"><span id="poseTime"></span><span id="foot"></span><span id="event"></span></div>
+      <div id="facings"></div>
+    </div>
+    <div class="rigPanel">
+      <label class="eyebrow" for="gear">Equipment</label><select id="gear"></select>
+      <label class="eyebrow" for="rightView">Compare with</label><select id="rightView"></select>
+      <div id="readout"><label class="eyebrow" for="socket">Anchor</label><select id="socket"></select><div id="xyz" class="mono"></div></div>
+      <div class="between"><span class="eyebrow">Visible layers</span><button id="resetLayers">All</button></div>
+      <div id="parts"></div>
+    </div>
+  </div>
+</section>

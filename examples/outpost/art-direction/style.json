@@ -1,0 +1,38 @@
+{
+  "name": "Copper and Fireflies",
+  "format": [
+    96,
+    96
+  ],
+  "padding": 6,
+  "camera": "Inventory icon viewed from slightly above, orthographic three-quarter view. The front faces slightly left, a narrow right side is visible. Upright, no dramatic tilt.",
+  "silhouette": "Large bold readable silhouette with one distinctive loop or fold. Use stepped one-pixel dark navy outlines, large flat angular clusters, at most three values per material. Think hand-placed pixels in a 48px icon enlarged with nearest neighbor. No gradients, blur, grain, painterly strokes or tiny filigree.",
+  "lighting": "Warm key from upper left, cool blue shadow on the right, pale cream pixel glints on brass. Flat cel-shaded materials, no cast shadow or exterior bloom.",
+  "language": "Original moonlit forest courier kit. Deep petrol-teal enamel, honey-gold hammered brass with burnt copper shadows, a tiny brick-red cloth ribbon tied at upper left. One unmistakable four-point pale gold star emblem in a dark teal diamond on the front. Cream highlights held to a few pixels. Bold whimsical fantasy pixel art RPG inventory icon, graphic and tactile.",
+  "palette": [
+    "#0d1426",
+    "#1c253b",
+    "#303d52",
+    "#415c6b",
+    "#142f3e",
+    "#12505a",
+    "#177179",
+    "#26928a",
+    "#50bab0",
+    "#a0e2c6",
+    "#38202c",
+    "#67332e",
+    "#994834",
+    "#c7783c",
+    "#e4a449",
+    "#ffcf69",
+    "#fff0a5",
+    "#fffbdb",
+    "#842d37",
+    "#ca3d30",
+    "#fe6c3e",
+    "#83583f",
+    "#533b38",
+    "#674e60"
+  ]
+}

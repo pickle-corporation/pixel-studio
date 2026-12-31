@@ -1,0 +1,13 @@
+{
+  "id": "impact",
+  "kind": "effects",
+  "title": "Impact",
+  "size": [
+    192,
+    144
+  ],
+  "effect": {
+    "preset": "impact",
+    "engine": "both"
+  }
+}

@@ -1,0 +1,4684 @@
+[
+ {
+  "code": "M01",
+  "title": "Monochrome and 1-bit art",
+  "original": "1-bit",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#1-bit",
+  "images": [
+   [
+    "assets/pedro/1-bit.gif",
+    "1-bit.gif"
+   ]
+  ],
+  "tags": "1-bit, monochrome, black, and, white, one, color",
+  "exercise": ""
+ },
+ {
+  "code": "M02",
+  "title": "Quadruped walk",
+  "original": "4LegsWalk",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#4LegsWalk",
+  "images": [
+   [
+    "assets/pedro/4LegsWalk.gif",
+    "4LegsWalk.gif"
+   ]
+  ],
+  "tags": "4, legs, quadruped, dog, horse, monster, walk",
+  "exercise": ""
+ },
+ {
+  "code": "M03",
+  "title": "Punches and responsiveness",
+  "original": "AttackSheet",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#AttackSheet",
+  "images": [
+   [
+    "assets/pedro/AttackSheet.gif",
+    "AttackSheet.gif"
+   ]
+  ],
+  "tags": "attack, punch, hit, simple",
+  "exercise": ""
+ },
+ {
+  "code": "M04",
+  "title": "Blood and splashes",
+  "original": "Blood",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Blood",
+  "images": [
+   [
+    "assets/pedro/Blood.gif",
+    "Blood.GIF"
+   ]
+  ],
+  "tags": "blood, splatter, gore",
+  "exercise": ""
+ },
+ {
+  "code": "M05",
+  "title": "Breaking and destruction",
+  "original": "Breaking",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Breaking",
+  "images": [
+   [
+    "assets/pedro/Breaking.gif",
+    "Breaking.gif"
+   ]
+  ],
+  "tags": "breaking, destroy, crumble",
+  "exercise": ""
+ },
+ {
+  "code": "M06",
+  "title": "Shots and projectiles",
+  "original": "Bullets",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Bullets",
+  "images": [
+   [
+    "assets/pedro/Bullets.gif",
+    "Bullets.gif"
+   ]
+  ],
+  "tags": "bullets, shot, shooting",
+  "exercise": ""
+ },
+ {
+  "code": "M07",
+  "title": "Idle breathing",
+  "original": "characterIdle",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#characterIdle",
+  "images": [
+   [
+    "assets/pedro/characterIdle.gif",
+    "characterIdle.gif"
+   ]
+  ],
+  "tags": "character, idle, idle, subpixel",
+  "exercise": ""
+ },
+ {
+  "code": "M08",
+  "title": "Cities and walls",
+  "original": "City",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#City",
+  "images": [
+   [
+    "assets/pedro/City.gif",
+    "City.gif"
+   ]
+  ],
+  "tags": "city, building, wall",
+  "exercise": ""
+ },
+ {
+  "code": "M09",
+  "title": "Clouds",
+  "original": "Clouds",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Clouds",
+  "images": [
+   [
+    "assets/pedro/Clouds.gif",
+    "CLouds.gif"
+   ]
+  ],
+  "tags": "clouds, sky",
+  "exercise": ""
+ },
+ {
+  "code": "M10",
+  "title": "Chibi proportions",
+  "original": "Cuteness",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Cuteness",
+  "images": [
+   [
+    "assets/pedro/Cuteness.gif",
+    "Cuteness.gif"
+   ]
+  ],
+  "tags": "cute, chibi, kid, child, baby",
+  "exercise": ""
+ },
+ {
+  "code": "M11",
+  "title": "Dark magic",
+  "original": "DarkMagic",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#DarkMagic",
+  "images": [
+   [
+    "assets/pedro/DarkMagic.gif",
+    "DarkMagic.gif"
+   ]
+  ],
+  "tags": "dark, magic, magic, powers",
+  "exercise": ""
+ },
+ {
+  "code": "M12",
+  "title": "Darkness",
+  "original": "Darkness",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Darkness",
+  "images": [
+   [
+    "assets/pedro/Darkness.gif",
+    "Darkness.gif"
+   ]
+  ],
+  "tags": "darkness, shadows, creepy",
+  "exercise": ""
+ },
+ {
+  "code": "M13",
+  "title": "Death",
+  "original": "Death",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Death",
+  "images": [
+   [
+    "assets/pedro/Death.gif",
+    "Death.GIF"
+   ]
+  ],
+  "tags": "death, hit, injury",
+  "exercise": ""
+ },
+ {
+  "code": "M14",
+  "title": "Defense",
+  "original": "Defend",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Defend",
+  "images": [
+   [
+    "assets/pedro/Defend.gif",
+    "Defend.gif"
+   ]
+  ],
+  "tags": "defend, hit, deflect, armor",
+  "exercise": ""
+ },
+ {
+  "code": "M15",
+  "title": "Acceleration and braking",
+  "original": "Easings",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Easings",
+  "images": [
+   [
+    "assets/pedro/Easings.gif",
+    "Easings.gif"
+   ]
+  ],
+  "tags": "easings, animation, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M16",
+  "title": "Electricity",
+  "original": "Electric",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Electric",
+  "images": [
+   [
+    "assets/pedro/Electric.gif",
+    "Electric.gif"
+   ]
+  ],
+  "tags": "electricity, lightning, bolt",
+  "exercise": ""
+ },
+ {
+  "code": "M17",
+  "title": "Explosion",
+  "original": "Explosion",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Explosion",
+  "images": [
+   [
+    "assets/pedro/Explosion.gif",
+    "Explosion.gif"
+   ]
+  ],
+  "tags": "explosion, boom, blast",
+  "exercise": ""
+ },
+ {
+  "code": "M18",
+  "title": "Fabric",
+  "original": "Fabric",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Fabric",
+  "images": [
+   [
+    "assets/pedro/Fabric.gif",
+    "Fabric.gif"
+   ]
+  ],
+  "tags": "fabric, clothes",
+  "exercise": ""
+ },
+ {
+  "code": "M19",
+  "title": "Fire",
+  "original": "Fire",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Fire",
+  "images": [
+   [
+    "assets/pedro/Fire.gif",
+    "Fire.gif"
+   ]
+  ],
+  "tags": "fire, burning",
+  "exercise": ""
+ },
+ {
+  "code": "M20",
+  "title": "Firearm design",
+  "original": "FirearmDesign",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#FirearmDesign",
+  "images": [
+   [
+    "assets/pedro/FirearmDesign.gif",
+    "FirearmDesign.gif"
+   ]
+  ],
+  "tags": "firearm, design, gun, equipment",
+  "exercise": ""
+ },
+ {
+  "code": "M21",
+  "title": "Pixel art fundamentals I",
+  "original": "Fundamentals",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Fundamentals",
+  "images": [
+   [
+    "assets/pedro/Fundamentals.gif",
+    "Fundamentals.gif"
+   ]
+  ],
+  "tags": "fundamentals, 1, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M22",
+  "title": "Pixel art fundamentals II",
+  "original": "Fundamentals2",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Fundamentals2",
+  "images": [
+   [
+    "assets/pedro/Fundamentals2.gif",
+    "Fundamentals2.gif"
+   ]
+  ],
+  "tags": "fundamentals, 2, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M23",
+  "title": "Level progression",
+  "original": "GD_LevelProgression",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#GD_LevelProgression",
+  "images": [
+   [
+    "assets/pedro/GD_LevelProgression.gif",
+    "GD_LevelProgression.gif"
+   ]
+  ],
+  "tags": "game, design, level, progression, level, design",
+  "exercise": ""
+ },
+ {
+  "code": "M24",
+  "title": "Gems and crystals",
+  "original": "gems",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#gems",
+  "images": [
+   [
+    "assets/pedro/gems.gif",
+    "gems.gif"
+   ]
+  ],
+  "tags": "gems, precious, crystals",
+  "exercise": ""
+ },
+ {
+  "code": "M25",
+  "title": "Digital glitches",
+  "original": "Glitch",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Glitch",
+  "images": [
+   [
+    "assets/pedro/Glitch.gif",
+    "Glitch.gif"
+   ]
+  ],
+  "tags": "glitch, fx, tv, computer",
+  "exercise": ""
+ },
+ {
+  "code": "M26",
+  "title": "Goo",
+  "original": "Goo",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Goo",
+  "images": [
+   [
+    "assets/pedro/Goo.gif",
+    "Goo.GIF"
+   ]
+  ],
+  "tags": "goo, viscous",
+  "exercise": ""
+ },
+ {
+  "code": "M27",
+  "title": "Hazards and traps",
+  "original": "Hazards",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Hazards",
+  "images": [
+   [
+    "assets/pedro/Hazards.gif",
+    "Hazards.gif"
+   ]
+  ],
+  "tags": "hazards, danger, traps",
+  "exercise": ""
+ },
+ {
+  "code": "M28",
+  "title": "Holograms and ghosts",
+  "original": "Holograms-Ghosts",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Holograms-Ghosts",
+  "images": [
+   [
+    "assets/pedro/Holograms-Ghosts.gif",
+    "Holograms-Ghosts.gif"
+   ]
+  ],
+  "tags": "holograms, ghosts",
+  "exercise": ""
+ },
+ {
+  "code": "M29",
+  "title": "Ice and snow",
+  "original": "Ice",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Ice",
+  "images": [
+   [
+    "assets/pedro/Ice.gif",
+    "Ice.gif"
+   ]
+  ],
+  "tags": "ice, cold, snow",
+  "exercise": ""
+ },
+ {
+  "code": "M30",
+  "title": "Lighting and volume",
+  "original": "IlluminationTechniques",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#IlluminationTechniques",
+  "images": [
+   [
+    "assets/pedro/IlluminationTechniques.gif",
+    "IlluminationTechniques.gif"
+   ]
+  ],
+  "tags": "illumination, lights, volume",
+  "exercise": ""
+ },
+ {
+  "code": "M31",
+  "title": "Impact and contact",
+  "original": "Impact",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Impact",
+  "images": [
+   [
+    "assets/pedro/Impact.gif",
+    "Impact-export.gif"
+   ]
+  ],
+  "tags": "impact,juice,snap",
+  "exercise": ""
+ },
+ {
+  "code": "M32",
+  "title": "Interiors",
+  "original": "indoors",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#indoors",
+  "images": [
+   [
+    "assets/pedro/indoors.gif",
+    "indoors.gif"
+   ]
+  ],
+  "tags": "indoors, house, modern",
+  "exercise": ""
+ },
+ {
+  "code": "M33",
+  "title": "Isometric perspective",
+  "original": "Isometric",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Isometric",
+  "images": [
+   [
+    "assets/pedro/Isometric.gif",
+    "Isometric.gif"
+   ]
+  ],
+  "tags": "isometric,perspective",
+  "exercise": ""
+ },
+ {
+  "code": "M34",
+  "title": "Jump and landing",
+  "original": "Jump",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Jump",
+  "images": [
+   [
+    "assets/pedro/Jump.gif",
+    "Jump.gif"
+   ]
+  ],
+  "tags": "jump,character",
+  "exercise": ""
+ },
+ {
+  "code": "M35",
+  "title": "Light magic",
+  "original": "LightMagic",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#LightMagic",
+  "images": [
+   [
+    "assets/pedro/LightMagic.gif",
+    "LightMagic.gif"
+   ]
+  ],
+  "tags": "light, magic, powers, effects",
+  "exercise": ""
+ },
+ {
+  "code": "M36",
+  "title": "Loop seams",
+  "original": "loop",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#loop",
+  "images": [
+   [
+    "assets/pedro/loop.gif",
+    "loop.gif"
+   ]
+  ],
+  "tags": "looping, animation, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M37",
+  "title": "Metal and armor",
+  "original": "Metal",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Metal",
+  "images": [
+   [
+    "assets/pedro/Metal.gif",
+    "Metal.gif"
+   ]
+  ],
+  "tags": "metal, armor, sword, equipment",
+  "exercise": ""
+ },
+ {
+  "code": "M38",
+  "title": "Modular construction",
+  "original": "Modular",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Modular",
+  "images": [
+   [
+    "assets/pedro/Modular.gif",
+    "Modular.gif"
+   ]
+  ],
+  "tags": "modular, technique, big",
+  "exercise": ""
+ },
+ {
+  "code": "M39",
+  "title": "Motion trails",
+  "original": "MotionBlur",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#MotionBlur",
+  "images": [
+   [
+    "assets/pedro/MotionBlur.gif",
+    "MotionBlur.gif"
+   ]
+  ],
+  "tags": "motion, blur, slash, attack",
+  "exercise": ""
+ },
+ {
+  "code": "M40",
+  "title": "Outlines",
+  "original": "Outlines",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Outlines",
+  "images": [
+   [
+    "assets/pedro/Outlines.gif",
+    "Outlines.gif"
+   ]
+  ],
+  "tags": "outlines, lines, contrast",
+  "exercise": ""
+ },
+ {
+  "code": "M41",
+  "title": "Parallax",
+  "original": "Parallax",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Parallax",
+  "images": [
+   [
+    "assets/pedro/Parallax.gif",
+    "Parallax.gif"
+   ]
+  ],
+  "tags": "parallax, backgrounds, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M42",
+  "title": "Production pipeline",
+  "original": "Pipeline",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Pipeline",
+  "images": [
+   [
+    "assets/pedro/Pipeline.gif",
+    "Pipeline.gif"
+   ]
+  ],
+  "tags": "pipeline, process, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M43",
+  "title": "Planning",
+  "original": "Planning",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Planning",
+  "images": [
+   [
+    "assets/pedro/Planning.gif",
+    "Planning.gif"
+   ]
+  ],
+  "tags": "planning, process, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M44",
+  "title": "Portraits and faces",
+  "original": "Portrait",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Portrait",
+  "images": [
+   [
+    "assets/pedro/Portrait.gif",
+    "Portrait.gif"
+   ]
+  ],
+  "tags": "portrait, face, human",
+  "exercise": ""
+ },
+ {
+  "code": "M45",
+  "title": "Resizing",
+  "original": "Resizing",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Resizing",
+  "images": [
+   [
+    "assets/pedro/Resizing.gif",
+    "Resizing.gif"
+   ]
+  ],
+  "tags": "resizing, rescale",
+  "exercise": ""
+ },
+ {
+  "code": "M46",
+  "title": "Rock",
+  "original": "Rock",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Rock",
+  "images": [
+   [
+    "assets/pedro/Rock.gif",
+    "Rock.gif"
+   ]
+  ],
+  "tags": "rock, stone, minerals",
+  "exercise": ""
+ },
+ {
+  "code": "M47",
+  "title": "Rocket trails",
+  "original": "RocketTrail",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#RocketTrail",
+  "images": [
+   [
+    "assets/pedro/RocketTrail.gif",
+    "RocketTrail.gif"
+   ]
+  ],
+  "tags": "rocket, trail, spaceship, propulsion",
+  "exercise": ""
+ },
+ {
+  "code": "M48",
+  "title": "Ruins",
+  "original": "Ruins",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Ruins",
+  "images": [
+   [
+    "assets/pedro/Ruins.gif",
+    "Ruins.gif"
+   ]
+  ],
+  "tags": "ruins, old, ancient",
+  "exercise": ""
+ },
+ {
+  "code": "M49",
+  "title": "Side-view run",
+  "original": "RunCycleSimple",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#RunCycleSimple",
+  "images": [
+   [
+    "assets/pedro/RunCycleSimple.gif",
+    "RunCycleSimple.gif"
+   ]
+  ],
+  "tags": "run, cycle, animation, simple, human",
+  "exercise": ""
+ },
+ {
+  "code": "M50",
+  "title": "Sand and desert",
+  "original": "Sand",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Sand",
+  "images": [
+   [
+    "assets/pedro/Sand.gif",
+    "Sand.gif"
+   ]
+  ],
+  "tags": "sand, desert",
+  "exercise": ""
+ },
+ {
+  "code": "M51",
+  "title": "Shading and volume",
+  "original": "Shading",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Shading",
+  "images": [
+   [
+    "assets/pedro/Shading.gif",
+    "Shading.gif"
+   ]
+  ],
+  "tags": "shading, volume, light, shadow",
+  "exercise": ""
+ },
+ {
+  "code": "M52",
+  "title": "Shine and highlights",
+  "original": "Shine",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Shine",
+  "images": [
+   [
+    "assets/pedro/Shine.gif",
+    "Shine.gif"
+   ]
+  ],
+  "tags": "shine, effect, simple",
+  "exercise": ""
+ },
+ {
+  "code": "M53",
+  "title": "Silhouette and role",
+  "original": "Silhouette",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Silhouette",
+  "images": [
+   [
+    "assets/pedro/Silhouette.gif",
+    "Silhouette.gif"
+   ]
+  ],
+  "tags": "character, design, silhouette, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M54",
+  "title": "Skull and skeleton",
+  "original": "skull",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#skull",
+  "images": [
+   [
+    "assets/pedro/skull.gif",
+    "skull.gif"
+   ]
+  ],
+  "tags": "skull, skeleton, dead, creepy",
+  "exercise": ""
+ },
+ {
+  "code": "M55",
+  "title": "Ground slide",
+  "original": "Slide",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Slide",
+  "images": [
+   [
+    "assets/pedro/Slide.gif",
+    "Slide-Roll.gif"
+   ]
+  ],
+  "tags": "slide, roll, human, movement",
+  "exercise": ""
+ },
+ {
+  "code": "M56",
+  "title": "Smoke",
+  "original": "SmokeSheet",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#SmokeSheet",
+  "images": [
+   [
+    "assets/pedro/SmokeSheet.gif",
+    "SmokeSheet.gif"
+   ]
+  ],
+  "tags": "smoke, vapor, effect",
+  "exercise": ""
+ },
+ {
+  "code": "M57",
+  "title": "Spaceships",
+  "original": "Spaceships",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Spaceships",
+  "images": [
+   [
+    "assets/pedro/Spaceships.gif",
+    "Spaceships.gif"
+   ]
+  ],
+  "tags": "spaceships, future, design",
+  "exercise": ""
+ },
+ {
+  "code": "M58",
+  "title": "Squash and stretch",
+  "original": "Squash",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Squash",
+  "images": [
+   [
+    "assets/pedro/Squash.gif",
+    "Squash.gif"
+   ]
+  ],
+  "tags": "squash, and, stretch, animation, theory",
+  "exercise": ""
+ },
+ {
+  "code": "M59",
+  "title": "Stars",
+  "original": "Stars",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Stars",
+  "images": [
+   [
+    "assets/pedro/Stars.gif",
+    "Stars.gif"
+   ]
+  ],
+  "tags": "stars, space, sky",
+  "exercise": ""
+ },
+ {
+  "code": "M60",
+  "title": "Subpixel motion",
+  "original": "Subpixel",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Subpixel",
+  "images": [
+   [
+    "assets/pedro/Subpixel.gif",
+    "Subpixel.gif"
+   ]
+  ],
+  "tags": "subpixel, advanced, movement, theory, small",
+  "exercise": ""
+ },
+ {
+  "code": "M61",
+  "title": "Swords",
+  "original": "Swords",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Swords",
+  "images": [
+   [
+    "assets/pedro/Swords.gif",
+    "Swords.gif"
+   ]
+  ],
+  "tags": "swords, weapon, equipment",
+  "exercise": ""
+ },
+ {
+  "code": "M62",
+  "title": "Technology and science fiction",
+  "original": "Tech",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Tech",
+  "images": [
+   [
+    "assets/pedro/Tech.gif",
+    "Tech.gif"
+   ]
+  ],
+  "tags": "technology, sci-fi",
+  "exercise": ""
+ },
+ {
+  "code": "M63",
+  "title": "Tiles and seams",
+  "original": "Tiles",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Tiles",
+  "images": [
+   [
+    "assets/pedro/Tiles.gif",
+    "Tiles.gif"
+   ]
+  ],
+  "tags": "tileset, seamless",
+  "exercise": ""
+ },
+ {
+  "code": "M64",
+  "title": "Top-down houses",
+  "original": "Top",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Top",
+  "images": [
+   [
+    "assets/pedro/Top.gif",
+    "Top-Down-Houses-Compressed.gif"
+   ]
+  ],
+  "tags": "top, down, houses, building",
+  "exercise": ""
+ },
+ {
+  "code": "M65",
+  "title": "Top-down attack",
+  "original": "TopDownAttack",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#TopDownAttack",
+  "images": [
+   [
+    "assets/pedro/TopDownAttack.gif",
+    "TopDownAttack.gif"
+   ]
+  ],
+  "tags": "top, down, attack",
+  "exercise": ""
+ },
+ {
+  "code": "M66",
+  "title": "Top-down run",
+  "original": "TopDownRun",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#TopDownRun",
+  "images": [
+   [
+    "assets/pedro/TopDownRun.gif",
+    "TopDownRun.gif"
+   ]
+  ],
+  "tags": "top, down, run, cycle, animation, human",
+  "exercise": ""
+ },
+ {
+  "code": "M67",
+  "title": "Top-down perspective",
+  "original": "TopDownTricks",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#TopDownTricks",
+  "images": [
+   [
+    "assets/pedro/TopDownTricks.gif",
+    "TopDownTricks.gif"
+   ]
+  ],
+  "tags": "top, down, tricks",
+  "exercise": ""
+ },
+ {
+  "code": "M68",
+  "title": "Top-down walk",
+  "original": "TopDownWalkCycle",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#TopDownWalkCycle",
+  "images": [
+   [
+    "assets/pedro/TopDownWalkCycle.gif",
+    "TopDownWalkCycle.gif"
+   ]
+  ],
+  "tags": "top, down, walk, cycle, animation, human",
+  "exercise": ""
+ },
+ {
+  "code": "M69",
+  "title": "Nine-slice interface",
+  "original": "UI-9-Slice",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#UI",
+  "images": [
+   [
+    "assets/pedro/UI-9-Slice.gif",
+    "UI-9-Slice.gif"
+   ]
+  ],
+  "tags": "ui, 9-Slice",
+  "exercise": ""
+ },
+ {
+  "code": "M70",
+  "title": "Naming interface regions",
+  "original": "UI-9-Slice-names",
+  "page": "https://saint11.art/img/pixel-tutorials/UI-9-Slice-names.gif",
+  "images": [
+   [
+    "assets/pedro/UI-9-Slice-names.gif",
+    "UI-9-Slice-names.gif"
+   ]
+  ],
+  "tags": "nine-slice,tree-slice,ui",
+  "exercise": ""
+ },
+ {
+  "code": "M71",
+  "title": "Vegetation I",
+  "original": "Vegetation",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Vegetation",
+  "images": [
+   [
+    "assets/pedro/Vegetation.gif",
+    "Vegetation.gif"
+   ]
+  ],
+  "tags": "vegetation,trees, nature",
+  "exercise": ""
+ },
+ {
+  "code": "M72",
+  "title": "Vegetation II",
+  "original": "Vegetation2",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Vegetation2",
+  "images": [
+   [
+    "assets/pedro/Vegetation2.gif",
+    "Vegetation2.gif"
+   ]
+  ],
+  "tags": "vegetation,trees, nature",
+  "exercise": ""
+ },
+ {
+  "code": "M73",
+  "title": "Vegetation III",
+  "original": "Vegetation3",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Vegetation3",
+  "images": [
+   [
+    "assets/pedro/Vegetation3.gif",
+    "Vegetation3.gif"
+   ]
+  ],
+  "tags": "vegetation,trees, nature",
+  "exercise": ""
+ },
+ {
+  "code": "M74",
+  "title": "Walking and foot contact",
+  "original": "Walk",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Walk",
+  "images": [
+   [
+    "assets/pedro/Walk.gif",
+    "Walk.gif"
+   ]
+  ],
+  "tags": "walk, cycle, human, animation",
+  "exercise": ""
+ },
+ {
+  "code": "M75",
+  "title": "Wall slide",
+  "original": "WallSlide",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#WallSlide",
+  "images": [
+   [
+    "assets/pedro/WallSlide.gif",
+    "WallSlide.gif"
+   ]
+  ],
+  "tags": "wall, jump, slide, kick",
+  "exercise": ""
+ },
+ {
+  "code": "M76",
+  "title": "Waterfalls and rivers",
+  "original": "Water",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Water",
+  "images": [
+   [
+    "assets/pedro/Water.gif",
+    "Water.gif"
+   ]
+  ],
+  "tags": "water, sea, river, waterfall",
+  "exercise": ""
+ },
+ {
+  "code": "M77",
+  "title": "Wind",
+  "original": "Wind",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Wind",
+  "images": [
+   [
+    "assets/pedro/Wind.gif",
+    "Wind.gif"
+   ]
+  ],
+  "tags": "wind, dust, slash",
+  "exercise": ""
+ },
+ {
+  "code": "M78",
+  "title": "Wings and flight",
+  "original": "Wings",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Wings",
+  "images": [
+   [
+    "assets/pedro/Wings.gif",
+    "Wings.gif"
+   ]
+  ],
+  "tags": "wings, birds, fly",
+  "exercise": ""
+ },
+ {
+  "code": "M79",
+  "title": "Wood",
+  "original": "Wood",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Wood",
+  "images": [
+   [
+    "assets/pedro/Wood.gif",
+    "Wood.gif"
+   ]
+  ],
+  "tags": "wood, tree, nature",
+  "exercise": ""
+ },
+ {
+  "code": "M80",
+  "title": "Alignment and banding",
+  "original": "Alignment",
+  "page": "https://saint11.art/blog/pixel-art-tutorials/#Alignment",
+  "images": [
+   [
+    "assets/pedro/Alignment.png",
+    "Alignment.png"
+   ]
+  ],
+  "tags": "banding, alignment",
+  "exercise": ""
+ },
+ {
+  "code": "S01",
+  "title": "Palettes and color ramps",
+  "original": "1 - Color Palettes",
+  "page": "https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes",
+  "images": [
+   [
+    "assets/slynyrd/S01-01.png",
+    "Mondo_Intro.png"
+   ],
+   [
+    "assets/slynyrd/S01-02.png",
+    "Color_Ramp_Red.png"
+   ],
+   [
+    "assets/slynyrd/S01-03.png",
+    "Mondo_Watermarked.png"
+   ],
+   [
+    "assets/slynyrd/S01-04.png",
+    "Color_Picker.png"
+   ],
+   [
+    "assets/slynyrd/S01-05.png",
+    "Palette_Scales_1-02.png"
+   ],
+   [
+    "assets/slynyrd/S01-06.png",
+    "Palette_Scales_2-02.png"
+   ],
+   [
+    "assets/slynyrd/S01-07.png",
+    "Palette_Scales_3-03.png"
+   ],
+   [
+    "assets/slynyrd/S01-08.png",
+    "Palette_Graphs_3-05.png"
+   ],
+   [
+    "assets/slynyrd/S01-09.jpeg",
+    "Step_1.jpg"
+   ],
+   [
+    "assets/slynyrd/S01-10.png",
+    "Step_3.png"
+   ],
+   [
+    "assets/slynyrd/S01-11.png",
+    "Step_4.png"
+   ],
+   [
+    "assets/slynyrd/S01-12.png",
+    "Step_5.png"
+   ],
+   [
+    "assets/slynyrd/S01-13.png",
+    "Color_Picker_Highlight.png"
+   ],
+   [
+    "assets/slynyrd/S01-14.png",
+    "Step_6.png"
+   ],
+   [
+    "assets/slynyrd/S01-15.png",
+    "Promo_Image_1-4.png"
+   ],
+   [
+    "assets/slynyrd/S01-16.png",
+    "Promo_Image_1-1.png"
+   ],
+   [
+    "assets/slynyrd/S01-17.png",
+    "Promo_Image_1_2.png"
+   ],
+   [
+    "assets/slynyrd/S01-18.webp",
+    "Promo_Image_1-3.png"
+   ]
+  ],
+  "tags": "Intro IT's all about HSB Color ramps the palette Picking colors Final Word RESOURCEs",
+  "exercise": "Light one material at three values. Compare a brightness ramp with a hue shift at matching values."
+ },
+ {
+  "code": "S02",
+  "title": "Texture",
+  "original": "2 - Texture",
+  "page": "https://www.slynyrd.com/blog/2018/2/15/pixelblog-2-texture",
+  "images": [
+   [
+    "assets/slynyrd/S02-01.png",
+    "Texture_Collage.png"
+   ],
+   [
+    "assets/slynyrd/S02-02.gif",
+    "1-Texture_Principles.gif"
+   ],
+   [
+    "assets/slynyrd/S02-03.png",
+    "Leafy_Tree.png"
+   ],
+   [
+    "assets/slynyrd/S02-04.gif",
+    "SPC_EP_23_Our_Place_Full.gif"
+   ],
+   [
+    "assets/slynyrd/S02-05.png",
+    "Modular_Texture.png"
+   ],
+   [
+    "assets/slynyrd/S02-06.gif",
+    "2-Modular_Tree.gif"
+   ],
+   [
+    "assets/slynyrd/S02-07.png",
+    "Wheat_Texture.png"
+   ],
+   [
+    "assets/slynyrd/S02-08.gif",
+    "3-Wheat.gif"
+   ],
+   [
+    "assets/slynyrd/S02-09.png",
+    "Star_Texture.png"
+   ],
+   [
+    "assets/slynyrd/S02-10.png",
+    "Cloud_Texture.png"
+   ],
+   [
+    "assets/slynyrd/S02-11.png",
+    "Brick_Texture.png"
+   ]
+  ],
+  "tags": "Intro Texturing Principles Examples Final Word RESOURCES",
+  "exercise": "Shade a single outline as stone and wood. Remove marks until only the essential difference remains."
+ },
+ {
+  "code": "S03",
+  "title": "Three-quarter projection",
+  "original": "3 - Graphical Projection Part 1",
+  "page": "https://www.slynyrd.com/blog/2018/3/14/pixelblog-3-graphical-projections-1",
+  "images": [
+   [
+    "assets/slynyrd/S03-01.gif",
+    "Side_View_Scene.gif"
+   ],
+   [
+    "assets/slynyrd/S03-02.gif",
+    "Top_Down_Scene.gif"
+   ],
+   [
+    "assets/slynyrd/S03-03.png",
+    "Half_Top-Down_Diagram.png"
+   ],
+   [
+    "assets/slynyrd/S03-04.gif",
+    "Top-View_Lighting.gif"
+   ],
+   [
+    "assets/slynyrd/S03-05.gif",
+    "4-Top-Down_Buildings.gif"
+   ],
+   [
+    "assets/slynyrd/S03-06.png",
+    "image-asset.png"
+   ],
+   [
+    "assets/slynyrd/S03-07.gif",
+    "Side-View_Lighting.gif"
+   ],
+   [
+    "assets/slynyrd/S03-08.gif",
+    "5-Side-View_Buildings.gif"
+   ]
+  ],
+  "tags": "INTRO 3/4 TOP-DOWN 3/4 Side-view KEY POINTS Final Word RESOURCES",
+  "exercise": "Draw the same crate from above and from the side. Use its top face to align the next object."
+ },
+ {
+  "code": "S04",
+  "title": "Isometric projection",
+  "original": "4 - Graphical Projection Part 2",
+  "page": "https://www.slynyrd.com/blog/2018/4/12/pixelblog-4-graphical-projection-part-2",
+  "images": [
+   [
+    "assets/slynyrd/S04-01.gif",
+    "Iso_Scene.gif"
+   ],
+   [
+    "assets/slynyrd/S04-02.png",
+    "Isometric_Diagram.png"
+   ],
+   [
+    "assets/slynyrd/S04-03.png",
+    "Isometric_Cube.png"
+   ],
+   [
+    "assets/slynyrd/S04-04.gif",
+    "6-Isometric_Cube.gif"
+   ],
+   [
+    "assets/slynyrd/S04-05.gif",
+    "7-Isometric_House.gif"
+   ],
+   [
+    "assets/slynyrd/S04-06.gif",
+    "copy_paste.gif"
+   ],
+   [
+    "assets/slynyrd/S04-07.png",
+    "image-asset.png"
+   ],
+   [
+    "assets/slynyrd/S04-08.webp",
+    "image-asset.png"
+   ]
+  ],
+  "tags": "Intro ISOMETRIC Key Points workflow tips Final Word Resources",
+  "exercise": "Build stairs on a slanted grid. Slide the top step down to verify that it matches the base."
+ },
+ {
+  "code": "S05",
+  "title": "Pixel clusters",
+  "original": "5 - Back to the Basics",
+  "page": "https://www.slynyrd.com/blog/2018/5/16/pixelblog-5-back-to-basics",
+  "images": [
+   [
+    "assets/slynyrd/S05-01.png",
+    "Sprout.png"
+   ],
+   [
+    "assets/slynyrd/S05-02.png",
+    "Tree.png"
+   ],
+   [
+    "assets/slynyrd/S05-03.png",
+    "Tree_digital.png"
+   ],
+   [
+    "assets/slynyrd/S05-04.png",
+    "Tree_2.png"
+   ],
+   [
+    "assets/slynyrd/S05-05.png",
+    "Fish_Tank_FB.png"
+   ],
+   [
+    "assets/slynyrd/S05-06.png",
+    "Last_Sunrise.png"
+   ],
+   [
+    "assets/slynyrd/S05-07.png",
+    "Photoshop.png"
+   ],
+   [
+    "assets/slynyrd/S05-08.png",
+    "smart_guides_2.png"
+   ],
+   [
+    "assets/slynyrd/S05-09.png",
+    "image-asset.png"
+   ],
+   [
+    "assets/slynyrd/S05-10.png",
+    "Pixel_Studio.png"
+   ],
+   [
+    "assets/slynyrd/S05-11.jpeg",
+    "Computer_3.jpg"
+   ],
+   [
+    "assets/slynyrd/S05-12.jpeg",
+    "IMG_1580.jpeg"
+   ],
+   [
+    "assets/slynyrd/S05-13.png",
+    "8-Size_And_Scale_1024.png"
+   ]
+  ],
+  "tags": "INTRO WHAT IS PIXEL ART? WHAT IS A CLUSTER? TOOLS HARDWARE CANVAS SIZE/RESOLUTION STUDY TIPS FINAL THOUGHTS RESOURCES",
+  "exercise": "Rebuild an icon with connected shapes. Remove isolated pixels individually and check which details disappear."
+ },
+ {
+  "code": "S06",
+  "title": "Light and shadow",
+  "original": "6 - Light and Shadow",
+  "page": "https://www.slynyrd.com/blog/2018/6/15/pixelblog-6-light-and-shadow",
+  "images": [
+   [
+    "assets/slynyrd/S06-01.png",
+    "Intro_Image.png"
+   ],
+   [
+    "assets/slynyrd/S06-02.gif",
+    "9-Lightsource.gif"
+   ],
+   [
+    "assets/slynyrd/S06-03.png",
+    "10-Mood.png"
+   ],
+   [
+    "assets/slynyrd/S06-04.gif",
+    "11-Lighting_Tips.gif"
+   ]
+  ],
+  "tags": "Intro What is light? Light source Mood More Tips Final Thoughts Resources",
+  "exercise": "Move a light around a solid. Check the lit face and the base of its cast shadow."
+ },
+ {
+  "code": "S07",
+  "title": "Character style",
+  "original": "7 - Developing Style",
+  "page": "https://www.slynyrd.com/blog/2018/7/14/pixelblog-7-developing-style",
+  "images": [
+   [
+    "assets/slynyrd/S07-01.png",
+    "Style_Brew.png"
+   ],
+   [
+    "assets/slynyrd/S07-02.png",
+    "Early_PDs.png"
+   ],
+   [
+    "assets/slynyrd/S07-03.webp",
+    "Early_PDs_2.png"
+   ],
+   [
+    "assets/slynyrd/S07-04.webp",
+    "Early_PDs_3.png"
+   ],
+   [
+    "assets/slynyrd/S07-05.png",
+    "Early_PDs_4.png"
+   ],
+   [
+    "assets/slynyrd/S07-06.png",
+    "Early_PDs_5.png"
+   ],
+   [
+    "assets/slynyrd/S07-07.png",
+    "Nemk.png"
+   ],
+   [
+    "assets/slynyrd/S07-08.webp",
+    "Yur+Gus.png"
+   ],
+   [
+    "assets/slynyrd/S07-09.gif",
+    "Valenberg.gif"
+   ],
+   [
+    "assets/slynyrd/S07-10.gif",
+    "Kirokaze.gif"
+   ],
+   [
+    "assets/slynyrd/S07-11.gif",
+    "Johan_Vinet.gif"
+   ],
+   [
+    "assets/slynyrd/S07-12.webp",
+    "12-Sprite_Styles_L.png"
+   ]
+  ],
+  "tags": "Intro My Journey What Defines STyle? Self ANAlysis Inspiration Balance Sprite Styles FINAL THOUGHTS RESOURCES",
+  "exercise": "Change only the head-to-body ratio. Compare how much work each face takes to express an emotion."
+ },
+ {
+  "code": "S08",
+  "title": "Idle and run",
+  "original": "8 - Intro to Animation",
+  "page": "https://www.slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation",
+  "images": [
+   [
+    "assets/slynyrd/S08-01.png",
+    "Title_Graphic.png"
+   ],
+   [
+    "assets/slynyrd/13-Idle_Cycles.gif",
+    "13-Idle_Cycles.gif"
+   ],
+   [
+    "assets/slynyrd/14-3-Frame_Run_Cycles.gif",
+    "14-3-Frame_Run_Cycles.gif"
+   ],
+   [
+    "assets/slynyrd/15-Run_Cycles.gif",
+    "15-Run_Cycles.gif"
+   ]
+  ],
+  "tags": "Intro Idle Cycles Run Cycles KEY POINTS Final Thoughts RESOURCES",
+  "exercise": "Compare a cycle with and without passing poses. Preserve the period and contacts."
+ },
+ {
+  "code": "S09",
+  "title": "Melee attacks",
+  "original": "9 - Melee Attacks",
+  "page": "https://www.slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks",
+  "images": [
+   [
+    "assets/slynyrd/S09-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S09-02.gif",
+    "16-Melee_Attacks.gif"
+   ],
+   [
+    "assets/slynyrd/S09-03.gif",
+    "17-Sword_Attacks.gif"
+   ]
+  ],
+  "tags": "Intro Punches Gameplay KEY POINTS Final thoughts RESOURCES",
+  "exercise": "Hide effects. Compare the first readable direction of the fist with the start of damage."
+ },
+ {
+  "code": "S10",
+  "title": "Moving water",
+  "original": "10 - Water in Motion",
+  "page": "https://www.slynyrd.com/blog/2018/10/12/pixelblog-10-water-in-motion",
+  "images": [
+   [
+    "assets/slynyrd/S10-01.gif",
+    "Intro_Image.gif"
+   ],
+   [
+    "assets/slynyrd/S10-02.gif",
+    "18-Wave_Motion_2.gif"
+   ],
+   [
+    "assets/slynyrd/S10-03.gif",
+    "Redwing_Fireshield_On_Off.gif"
+   ],
+   [
+    "assets/slynyrd/S10-04.gif",
+    "Sniper_Blast.gif"
+   ],
+   [
+    "assets/slynyrd/S10-05.gif",
+    "19-Water_Falls.gif"
+   ],
+   [
+    "assets/slynyrd/S10-06.gif",
+    "River_Flow.gif"
+   ],
+   [
+    "assets/slynyrd/S10-07.gif",
+    "20_Water_Reflection.gif"
+   ]
+  ],
+  "tags": "Intro Wave motion Waterfalls River flow Water Reflection Final Thoughts RESOURCES",
+  "exercise": "Separate foam, current and reflection. Check flow without foam and inspect every loop seam."
+ },
+ {
+  "code": "S11",
+  "title": "Landscape depth",
+  "original": "11 - Landscape Pixeling",
+  "page": "https://www.slynyrd.com/blog/2018/11/16/pixelblog-11-landscape-pixeling",
+  "images": [
+   [
+    "assets/slynyrd/S11-01.png",
+    "Landscape.png"
+   ],
+   [
+    "assets/slynyrd/S11-02.gif",
+    "21-Clouds_2_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S11-03.gif",
+    "22-Atmospheric_Perspective.gif"
+   ],
+   [
+    "assets/slynyrd/S11-04.png",
+    "23-Sky_Lighting.png"
+   ]
+  ],
+  "tags": "Intro Clouds Atmospheric Perspective Lighting FINAL THOUGHTS RESOURCES",
+  "exercise": "Build three planes and lower background contrast. Check that the playable floor separates from the mountains."
+ },
+ {
+  "code": "S12",
+  "title": "Stars and planets",
+  "original": "12 - to the Stars",
+  "page": "https://www.slynyrd.com/blog/2018/12/12/pixelblog-12-to-the-stars",
+  "images": [
+   [
+    "assets/slynyrd/S12-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S12-02.gif",
+    "24-Starscapes.gif"
+   ],
+   [
+    "assets/slynyrd/S12-03.gif",
+    "25-Celestial-Bodies.gif"
+   ],
+   [
+    "assets/slynyrd/S12-04.gif",
+    "26-Spacecraft.gif"
+   ]
+  ],
+  "tags": "Intro Starscapes Planets and Large Celestial Bodies Space Ships FINAL THOUGHTS RESOURCES",
+  "exercise": "Fly a ship across the brightest parts of a planet and star field."
+ },
+ {
+  "code": "S13",
+  "title": "Rocks and mountains",
+  "original": "13 - Rocks",
+  "page": "https://www.slynyrd.com/blog/2019/1/22/pixelblog-13-rocks",
+  "images": [
+   [
+    "assets/slynyrd/S13-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S13-02.png",
+    "27-Rock_Types.png"
+   ],
+   [
+    "assets/slynyrd/S13-03.gif",
+    "28-Rocks_2.gif"
+   ],
+   [
+    "assets/slynyrd/S13-04.gif",
+    "29-Mountains.gif"
+   ]
+  ],
+  "tags": "Intro The 3 types of rocks Simple ROCK Mountains Final Thoughts RESOURCES",
+  "exercise": "Start with a block. Vary fracture planes under constant light to create two rock types."
+ },
+ {
+  "code": "S14",
+  "title": "Cities and skyscrapers",
+  "original": "14 - Cityscapes",
+  "page": "https://www.slynyrd.com/blog/2019/2/23/pixelblog-14-cityscapes",
+  "images": [
+   [
+    "assets/slynyrd/S14-01.png",
+    "Title_Image_Day.png"
+   ],
+   [
+    "assets/slynyrd/S14-02.gif",
+    "30-Sky_Scrapers.gif"
+   ],
+   [
+    "assets/slynyrd/S14-03.gif",
+    "31-Futuristic_Building.gif"
+   ],
+   [
+    "assets/slynyrd/S14-04.gif",
+    "SPC_EP_30_Metro_Emperica.gif"
+   ],
+   [
+    "assets/slynyrd/S14-05.gif",
+    "32-City_Skyline.gif"
+   ],
+   [
+    "assets/slynyrd/S14-06.png",
+    "Title_Image_Night.png"
+   ]
+  ],
+  "tags": "Intro SkyScrapers Futuristic Skyscraper City Skyline FINAL THOUGHTS RESOURCES",
+  "exercise": "Group windows into masses. Check that neighborhoods differ in silhouette."
+ },
+ {
+  "code": "S15",
+  "title": "Plants and foliage",
+  "original": "15 - Plant Life",
+  "page": "https://www.slynyrd.com/blog/2019/3/7/pixelblog-15-plant-life",
+  "images": [
+   [
+    "assets/slynyrd/S15-01.png",
+    "Title_image.png"
+   ],
+   [
+    "assets/slynyrd/S15-02.png",
+    "33-Plants.png"
+   ],
+   [
+    "assets/slynyrd/S15-03.png",
+    "34-Leaves.png"
+   ],
+   [
+    "assets/slynyrd/S15-04.gif",
+    "35-Tree.gif"
+   ]
+  ],
+  "tags": "Intro General Classification Leave Shapes Tree study Final thoughts RESOURCES",
+  "exercise": "Draw the tree outline before the leaves. Distinguish two species without color."
+ },
+ {
+  "code": "S16",
+  "title": "Castles, dragons and weapons",
+  "original": "16 - Medieval Fantasy",
+  "page": "https://www.slynyrd.com/blog/2019/4/23/pixelblog-16-medieval-fantasy",
+  "images": [
+   [
+    "assets/slynyrd/S16-01.png",
+    "Title_Image_16.png"
+   ],
+   [
+    "assets/slynyrd/S16-02.gif",
+    "36-Castle.gif"
+   ],
+   [
+    "assets/slynyrd/S16-03.gif",
+    "37-Dragons.gif"
+   ],
+   [
+    "assets/slynyrd/S16-04.png",
+    "38-Weapons.png"
+   ]
+  ],
+  "tags": "Intro Castles Dragons Weapons Final Thoughts RESOURCES",
+  "exercise": "Draw objects of three sizes to a common scale. Check doorway clearance with the character."
+ },
+ {
+  "code": "S17",
+  "title": "Anatomy and gesture",
+  "original": "17 - Human Anatomy",
+  "page": "https://www.slynyrd.com/blog/2019/5/21/pixelblog-17-human-anatomy",
+  "images": [
+   [
+    "assets/slynyrd/S17-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S17-02.gif",
+    "39-Proportions.gif"
+   ],
+   [
+    "assets/slynyrd/S17-03.gif",
+    "40-Head.gif"
+   ],
+   [
+    "assets/slynyrd/S17-04.gif",
+    "41-Poses.gif"
+   ]
+  ],
+  "tags": "Intro Body Proportions The Head Gestures FINAL THOUGHTS RESOURCES",
+  "exercise": "Mark pelvis, shoulders and gaze. Change gesture while preserving limb lengths."
+ },
+ {
+  "code": "S18",
+  "title": "Planes and clouds",
+  "original": "18 - Age of Flight",
+  "page": "https://www.slynyrd.com/blog/2019/6/18/pixelblog-18-age-of-flight",
+  "images": [
+   [
+    "assets/slynyrd/S18-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S18-02.gif",
+    "42-Airship.gif"
+   ],
+   [
+    "assets/slynyrd/S18-03.gif",
+    "43-Biplane.gif"
+   ],
+   [
+    "assets/slynyrd/S18-04.png",
+    "44-Cloud_Types.png"
+   ]
+  ],
+  "tags": "Intro Aircraft ClouDscapes Final Thoughts RESOURCES",
+  "exercise": "Compare a climbing plane with a banking one. Check wings against a bright cloud."
+ },
+ {
+  "code": "S19",
+  "title": "Robots and joints",
+  "original": "19 - Mecha Mania",
+  "page": "https://www.slynyrd.com/blog/2019/7/23/pixelblog-19-mecha-mania",
+  "images": [
+   [
+    "assets/slynyrd/S19-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S19-02.gif",
+    "45-Humanoid_Mecha.gif"
+   ],
+   [
+    "assets/slynyrd/S19-03.gif",
+    "46-Tank_Mecha.gif"
+   ],
+   [
+    "assets/slynyrd/S19-04.gif",
+    "47-Scorpion_Mecha_2.gif"
+   ]
+  ],
+  "tags": "Intro Humanoid Mecha Tank Mecha Scorpion Mecha Final Thoughts RESOURCES",
+  "exercise": "Build a robot from rotating solids. Test range of motion before adding mechanical details."
+ },
+ {
+  "code": "S20",
+  "title": "Grass and dirt tiles",
+  "original": "20 - Top Down Tiles",
+  "page": "https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles",
+  "images": [
+   [
+    "assets/slynyrd/S20-01.webp",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S20-02.gif",
+    "48-Grass_Tiles.gif"
+   ],
+   [
+    "assets/slynyrd/S20-03.png",
+    "Grass_Sample.png"
+   ],
+   [
+    "assets/slynyrd/S20-04.gif",
+    "49-Dirt_Tiles.gif"
+   ],
+   [
+    "assets/slynyrd/S20-05.gif",
+    "50-Grass_Dirt_Connection_Tiles_2.gif"
+   ],
+   [
+    "assets/slynyrd/S20-06.png",
+    "Pyxel_Edit_Screen.png"
+   ],
+   [
+    "assets/slynyrd/S20-07.png",
+    "Aseprite_Screen_3.png"
+   ],
+   [
+    "assets/slynyrd/S20-08.png",
+    "Tiled_Mode.png"
+   ],
+   [
+    "assets/slynyrd/S20-09.png",
+    "Aseprite_Screen_2.png"
+   ],
+   [
+    "assets/slynyrd/S20-10.png",
+    "Photoshop_Screen_1_1.png"
+   ],
+   [
+    "assets/slynyrd/S20-11.png",
+    "Photoshop_Screen_2.png"
+   ],
+   [
+    "assets/slynyrd/S20-12.png",
+    "Photoshop_Screen_3.png"
+   ],
+   [
+    "assets/slynyrd/S20-13.png",
+    "Photoshop_Screen_4.png"
+   ],
+   [
+    "assets/slynyrd/S20-14.png",
+    "Photoshop_Screen_5.png"
+   ],
+   [
+    "assets/slynyrd/S20-15.png",
+    "Photoshop_Screen_6.png"
+   ],
+   [
+    "assets/slynyrd/S20-16.png",
+    "Photoshop_Screen_7.png"
+   ],
+   [
+    "assets/slynyrd/S20-17.png",
+    "Photoshop_Screen_8.png"
+   ],
+   [
+    "assets/slynyrd/S20-18.png",
+    "Teaser_Image.png"
+   ]
+  ],
+  "tags": "Intro Grass Tiles Dirt Tiles Connection Tiles Key points Software Pyxel Edit Aseprite Photoshop FINAL THOUGHTS RESOURCES",
+  "exercise": "Build ground, edge and corner pieces. Assemble an island and a hole to test inside corners."
+ },
+ {
+  "code": "S21",
+  "title": "Top-down objects",
+  "original": "21 - Top Down Objects",
+  "page": "https://www.slynyrd.com/blog/2019/9/18/pixelblog-21-top-down-objects",
+  "images": [
+   [
+    "assets/slynyrd/S21-01.webp",
+    "Title_Image_Edit.png"
+   ],
+   [
+    "assets/slynyrd/S21-02.gif",
+    "51-Tree.gif"
+   ],
+   [
+    "assets/slynyrd/S21-03.png",
+    "Forest.png"
+   ],
+   [
+    "assets/slynyrd/S21-04.gif",
+    "52_Rocks_2.gif"
+   ],
+   [
+    "assets/slynyrd/S21-05.png",
+    "53_Man_Made_Objects.png"
+   ],
+   [
+    "assets/slynyrd/S21-06.png",
+    "Shadows.png"
+   ]
+  ],
+  "tags": "Intro Tree Rocks Man Made Objects Cast Shadows Final Thoughts RESOURCES",
+  "exercise": "Align several objects on one floor. Compare shadows under shared lighting."
+ },
+ {
+  "code": "S22",
+  "title": "Top-down characters",
+  "original": "22 - Top Down Character Sprites",
+  "page": "https://www.slynyrd.com/blog/2019/10/21/pixelblog-22-top-down-character-sprites",
+  "images": [
+   [
+    "assets/slynyrd/S22-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S22-02.png",
+    "54-Character_Sprite_2.png"
+   ],
+   [
+    "assets/slynyrd/S22-03.webp",
+    "Animation_Dummy.png"
+   ],
+   [
+    "assets/slynyrd/S22-04.gif",
+    "55-Walk_Run_2.gif"
+   ],
+   [
+    "assets/slynyrd/S22-05.png",
+    "56-Example_Characters.png"
+   ],
+   [
+    "assets/slynyrd/S22-06.gif",
+    "57-House.gif"
+   ],
+   [
+    "assets/slynyrd/S22-07.png",
+    "Screen_Mockup.png"
+   ]
+  ],
+  "tags": "Intro Character sprite Process Walk and Run Animations Character Sprite Reference House Screen Size Final Thoughts RESOURCES",
+  "exercise": "Place the character outside a house. Check scale, walk, run and door clearance at game resolution."
+ },
+ {
+  "code": "S23",
+  "title": "Parallax scrolling",
+  "original": "23 - Parallax Scrolling",
+  "page": "https://www.slynyrd.com/blog/2019/11/12/pixelblog-23-parallax-scrolling",
+  "images": [
+   [
+    "assets/slynyrd/S23-01.gif",
+    "Desert.gif"
+   ],
+   [
+    "assets/slynyrd/S23-02.gif",
+    "58-Parallax_Reference.gif"
+   ],
+   [
+    "assets/slynyrd/S23-03.gif",
+    "59-Parallax_Perfect.gif"
+   ],
+   [
+    "assets/slynyrd/S23-04.png",
+    "Screen+Shot+2019-11-16+at+2.13.33+PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-05.png",
+    "Screen+Shot+2019-11-16+at+2.26.13+PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-06.png",
+    "Screen+Shot+2019-11-16+at+8.59.34+PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-07.jpeg",
+    "Screen-Shot-2019-11-16-at-2.28.00-PM.jpg"
+   ],
+   [
+    "assets/slynyrd/S23-08.jpeg",
+    "Screen-Shot-2019-11-16-at-2.28.51-PM.jpg"
+   ],
+   [
+    "assets/slynyrd/S23-09.gif",
+    "Timeline.gif"
+   ],
+   [
+    "assets/slynyrd/S23-10.gif",
+    "Frame_delay_2.gif"
+   ],
+   [
+    "assets/slynyrd/S23-11.gif",
+    "New_Frame_2.gif"
+   ],
+   [
+    "assets/slynyrd/S23-13.jpeg",
+    "Screen-Shot-2019-11-16-at-2.43.50-PM.jpg"
+   ],
+   [
+    "assets/slynyrd/S23-14.gif",
+    "tween_motion.gif"
+   ],
+   [
+    "assets/slynyrd/S23-15.png",
+    "Screen+Shot+2019-11-16+at+2.40.31+PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-16.gif",
+    "Trash_Frame.gif"
+   ],
+   [
+    "assets/slynyrd/S23-17.png",
+    "Screen+Shot+2019-11-16+at+2.42.37+PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-18.gif",
+    "Parallax_No_Car.gif"
+   ],
+   [
+    "assets/slynyrd/S23-19.png",
+    "Screen-Shot-2019-11-16-at-7.17.06-PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-20.png",
+    "Screen-Shot-2019-11-16-at-7.03.31-PM.png"
+   ],
+   [
+    "assets/slynyrd/S23-21.gif",
+    "Intro_Parallax.gif"
+   ]
+  ],
+  "tags": "Intro Pixel Perfect Movement Made in Photoshop Key Points Final Thoughts Resources",
+  "exercise": "Loop each layer separately and together. Inspect the first wrap and reverse direction."
+ },
+ {
+  "code": "S24",
+  "title": "Collectibles",
+  "original": "24 - ITEMS",
+  "page": "https://www.slynyrd.com/blog/2019/12/21/pixelblog-24-items",
+  "images": [
+   [
+    "assets/slynyrd/S24-01.png",
+    "60-Item_Reference_Simple.png"
+   ],
+   [
+    "assets/slynyrd/S24-02.gif",
+    "61-Idle_2.gif"
+   ],
+   [
+    "assets/slynyrd/S24-03.gif",
+    "62-Feedback_Small.gif"
+   ],
+   [
+    "assets/slynyrd/S24-04.gif",
+    "TItan_Feedback_2.gif"
+   ]
+  ],
+  "tags": "Intro Common ITEMS Idle Animations FEEDBACK ANIMATION FINAL THOUGHTS RESOURCES",
+  "exercise": "Separate resting and pickup states in silhouette. Check that the pickup effect cannot pass for a second item."
+ },
+ {
+  "code": "S25",
+  "title": "Human walk, dog and flight",
+  "original": "25 - Motion Cycles",
+  "page": "https://www.slynyrd.com/blog/2020/1/23/pixelblog-25-motion-cycles",
+  "images": [
+   [
+    "assets/slynyrd/S25-01.png",
+    "Title_Image_25_2.png"
+   ],
+   [
+    "assets/slynyrd/S25-02.gif",
+    "63-Human_Walk.gif"
+   ],
+   [
+    "assets/slynyrd/S25-03.gif",
+    "64-Dog_Walk_2.gif"
+   ],
+   [
+    "assets/slynyrd/S25-04.gif",
+    "65-Bird_Flap.gif"
+   ]
+  ],
+  "tags": "Intro Human Walk Dog Walk Bird Flight FINAL THOUGHTS RESOURCES",
+  "exercise": "Mark human and dog contacts and wing extremes. Compare rhythms at equal periods."
+ },
+ {
+  "code": "S26",
+  "title": "Interface and health",
+  "original": "26 - UX/UI Design Basics",
+  "page": "https://www.slynyrd.com/blog/2020/2/23/pixelblog-26-uxui-design-basics",
+  "images": [
+   [
+    "assets/slynyrd/S26-01.gif",
+    "66-UX_UI.gif"
+   ],
+   [
+    "assets/slynyrd/S26-02.gif",
+    "67-Player_Health_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S26-03.gif",
+    "68-Common_Resources_P.gif"
+   ]
+  ],
+  "tags": "Intro UX vs UI Design PLayer Health Common Resources FINAL THOUGHTS RESOURCES",
+  "exercise": "Simulate damage, healing and depletion. Check each change in grayscale."
+ },
+ {
+  "code": "S27",
+  "title": "Underwater scenes",
+  "original": "27 - Under the Sea",
+  "page": "https://www.slynyrd.com/blog/2020/3/24/pixelblog-27-under-the-sea",
+  "images": [
+   [
+    "assets/slynyrd/S27-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S27-02.png",
+    "69-Corals_P.png"
+   ],
+   [
+    "assets/slynyrd/S27-03.png",
+    "70-Algae_P.png"
+   ],
+   [
+    "assets/slynyrd/S27-04.gif",
+    "71-Sub_P.gif"
+   ]
+  ],
+  "tags": "Intro Coral ALGAE Submarine FINAL THOUGHTS RESOURCES",
+  "exercise": "Move a submarine slowly past coral and seaweed. Check separation at each crossing."
+ },
+ {
+  "code": "S28",
+  "title": "Side-view platforms",
+  "original": "28 - Side View Tiles",
+  "page": "https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles",
+  "images": [
+   [
+    "assets/slynyrd/S28-01.webp",
+    "Title_Image_2.png"
+   ],
+   [
+    "assets/slynyrd/S28-02.png",
+    "Sly_16.png"
+   ],
+   [
+    "assets/slynyrd/S28-03.gif",
+    "72-Rocky_Grass_Tiles.gif"
+   ],
+   [
+    "assets/slynyrd/S28-04.gif",
+    "73-Platforms_Support.gif"
+   ],
+   [
+    "assets/slynyrd/S28-05.gif",
+    "74-Background_Tiles.gif"
+   ],
+   [
+    "assets/slynyrd/S28-06.png",
+    "Title_Image.png"
+   ]
+  ],
+  "tags": "Intro SLY16 Basic Ground Set Platforms and support tiles Background Tiles KEY POINTS FINAL THOUGHTS RESOURCES",
+  "exercise": "Assemble edges, supports and background. Hide textures and identify walkable surfaces."
+ },
+ {
+  "code": "S29",
+  "title": "Faces and hair",
+  "original": "29 - Anime Faces and Hair",
+  "page": "https://www.slynyrd.com/blog/2020/7/28/pixelblog-29-anime-faces-and-hair",
+  "images": [
+   [
+    "assets/slynyrd/S29-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S29-02.gif",
+    "75-Portrait_2.gif"
+   ],
+   [
+    "assets/slynyrd/S29-03.gif",
+    "76-Anime-face_Side_view.gif"
+   ],
+   [
+    "assets/slynyrd/S29-04.gif",
+    "77-Anime_Hair.gif"
+   ]
+  ],
+  "tags": "Intro Front View Side View Hair FINAL THOUGHTS RESOURCES",
+  "exercise": "Turn a face to profile at constant eye, nose and chin heights. Check hair volume."
+ },
+ {
+  "code": "S30",
+  "title": "Food and restaurants",
+  "original": "30 - Food",
+  "page": "https://www.slynyrd.com/blog/2020/9/30/pixelblog-30-food",
+  "images": [
+   [
+    "assets/slynyrd/S30-01.gif",
+    "Title_Animation.gif"
+   ],
+   [
+    "assets/slynyrd/S30-02.png",
+    "78-Food_Sprites_2.png"
+   ],
+   [
+    "assets/slynyrd/S30-03.gif",
+    "79-Ramen.gif"
+   ],
+   [
+    "assets/slynyrd/S30-04.gif",
+    "80-Restaurant_2.gif"
+   ]
+  ],
+  "tags": "Intro Food Sprites Ramen Restaurant FINAL THOUGHTS RESOURCES",
+  "exercise": "Identify each dish at inventory size. Reuse its ingredients in a scene."
+ },
+ {
+  "code": "S31",
+  "title": "Shots, enemies and projectiles",
+  "original": "31 - Shmup Design Part 1",
+  "page": "https://www.slynyrd.com/blog/2020/12/14/pixelblog-31-shmup-sprite-design",
+  "images": [
+   [
+    "assets/slynyrd/S31-01.webp",
+    "Mock_up.png"
+   ],
+   [
+    "assets/slynyrd/S31-02.gif",
+    "81-Player_Ships_P.gif"
+   ],
+   [
+    "assets/slynyrd/S31-03.gif",
+    "82-Enemy_Units_P.gif"
+   ],
+   [
+    "assets/slynyrd/S31-04.gif",
+    "83-Projectiles_P.gif"
+   ],
+   [
+    "assets/slynyrd/S31-05.gif",
+    "84-Explosions.gif"
+   ]
+  ],
+  "tags": "Intro Support Resolution Player Ships Enemy Units Projectiles Explosions Final Thoughts RESOURCES",
+  "exercise": "Choose screen dimensions. Overlap friendly shots, enemies and an explosion to test visual priority."
+ },
+ {
+  "code": "S32",
+  "title": "Shots, pickups and space",
+  "original": "32 - Shmup Design Part 2",
+  "page": "https://www.slynyrd.com/blog/2021/2/15/pixelblog-32-shmup-design-part-2",
+  "images": [
+   [
+    "assets/slynyrd/S32-01.gif",
+    "Parallax.gif"
+   ],
+   [
+    "assets/slynyrd/S32-02.gif",
+    "85-Player_Shot_Fast.gif"
+   ],
+   [
+    "assets/slynyrd/S32-03.gif",
+    "86-Pickups_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S32-04.gif",
+    "87-Environment.gif"
+   ]
+  ],
+  "tags": "Intro Player Shot Key points Pickups Key Points Space Environment Key Points Final Thoughts RESOURCES",
+  "exercise": "Distinguish a pickup from a hostile shot on the busiest part of the background."
+ },
+ {
+  "code": "S33",
+  "title": "Wind, fabric and hair",
+  "original": "33 - Wind Effects",
+  "page": "https://www.slynyrd.com/blog/2021/7/16/pixelblog-33-wind-effects",
+  "images": [
+   [
+    "assets/slynyrd/S33-01.gif",
+    "Leaves_Loop.gif"
+   ],
+   [
+    "assets/slynyrd/S33-02.gif",
+    "88-Swirls_2.gif"
+   ],
+   [
+    "assets/slynyrd/S33-03.gif",
+    "89-Hair_&_Fabric.gif"
+   ],
+   [
+    "assets/slynyrd/S33-04.gif",
+    "90-Foliage.gif"
+   ],
+   [
+    "assets/slynyrd/S33-05.gif",
+    "Hair_Thumbnail.gif"
+   ]
+  ],
+  "tags": "Intro Swirls Fabric And Hair Plants and Foliage Final Thoughts RESOURCES",
+  "exercise": "Delay the cloth tip behind its attachment. Check that leaves and hair follow the same wind."
+ },
+ {
+  "code": "S34",
+  "title": "Farms and crops",
+  "original": "34 - On The Farm",
+  "page": "https://www.slynyrd.com/blog/2021/10/24/pixelblog-34-on-the-farm",
+  "images": [
+   [
+    "assets/slynyrd/S34-01.png",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S34-02.gif",
+    "91-Barn.gif"
+   ],
+   [
+    "assets/slynyrd/S34-03.png",
+    "92-Tractor.png"
+   ],
+   [
+    "assets/slynyrd/S34-04.png",
+    "93-Produce.png"
+   ]
+  ],
+  "tags": "Intro Barn Tractor Produce FINAL THOUGHTS Resources",
+  "exercise": "Use a wheel to compare tractor, barn and crop scale. Check entrance widths."
+ },
+ {
+  "code": "S35",
+  "title": "Top-down interiors",
+  "original": "35 - Top Down Interiors",
+  "page": "https://www.slynyrd.com/blog/2021/11/30/pixelblog-35-top-down-interiors",
+  "images": [
+   [
+    "assets/slynyrd/S35-01.webp",
+    "Title_Image.png"
+   ],
+   [
+    "assets/slynyrd/S35-02.png",
+    "Floor_1.png"
+   ],
+   [
+    "assets/slynyrd/S35-03.gif",
+    "94-Interior_Tiles_1.gif"
+   ],
+   [
+    "assets/slynyrd/S35-04.gif",
+    "95-Interior_Tiles_2.gif"
+   ],
+   [
+    "assets/slynyrd/S35-05.webp",
+    "96-Furniture_1.png"
+   ],
+   [
+    "assets/slynyrd/S35-06.png",
+    "97-Furniture_2.png"
+   ],
+   [
+    "assets/slynyrd/S35-07.webp",
+    "Reading_Room.png"
+   ]
+  ],
+  "tags": "Intro Interior Tiles Furniture Final Thoughts RESOURCES",
+  "exercise": "Align furniture and walls to the grid. Walk around a table and check occlusion."
+ },
+ {
+  "code": "S36",
+  "title": "8-bit adventure",
+  "original": "36 - 8-Bit Adventure",
+  "page": "https://www.slynyrd.com/blog/2022/1/25/pixelblog-36-8-bit-adventure",
+  "images": [
+   [
+    "assets/slynyrd/S36-01.gif",
+    "BG_4.gif"
+   ],
+   [
+    "assets/slynyrd/S36-02.gif",
+    "98-Player_Sprites.gif"
+   ],
+   [
+    "assets/slynyrd/S36-03.gif",
+    "99-Enemy_Sprites.gif"
+   ],
+   [
+    "assets/slynyrd/S36-04.gif",
+    "100-Seaside_Environment.gif"
+   ],
+   [
+    "assets/slynyrd/S36-05.png",
+    "Mockup_2.png"
+   ]
+  ],
+  "tags": "intro Player Sprites Enemy Sprites Seaside Environment Final Thoughts RESOURCES",
+  "exercise": "Give an original hero and enemy the same palette limits. Separate them without color."
+ },
+ {
+  "code": "S37",
+  "title": "Gothic platforming",
+  "original": "37 - Castlevania Study",
+  "page": "https://www.slynyrd.com/blog/2022/3/19/pixelblog-37-classic-castlevania-study",
+  "images": [
+   [
+    "assets/slynyrd/S37-01.png",
+    "Mockup_1_3_L.png"
+   ],
+   [
+    "assets/slynyrd/S37-02.gif",
+    "101-Vampire_Hunter.gif"
+   ],
+   [
+    "assets/slynyrd/S37-03.gif",
+    "102-Monsters.gif"
+   ],
+   [
+    "assets/slynyrd/S37-04.gif",
+    "103-Castle_Town.gif"
+   ]
+  ],
+  "tags": "Intro Vampire Hunter Monsters Tiles KEY POINTS Final Thoughts RESOURCES",
+  "exercise": "Compare contrast between hero, monsters and architecture. Repeat the problem with original silhouettes."
+ },
+ {
+  "code": "S38",
+  "title": "Underground exploration",
+  "original": "38 - Metroid Study",
+  "page": "https://www.slynyrd.com/blog/2022/5/24/pixelblog-38-metroid-study",
+  "images": [
+   [
+    "assets/slynyrd/S38-01.webp",
+    "Mockup_1_L.png"
+   ],
+   [
+    "assets/slynyrd/S38-02.gif",
+    "104-Bounty_Hunter_2.gif"
+   ],
+   [
+    "assets/slynyrd/S38-03.gif",
+    "105-Alien_Beasts.gif"
+   ],
+   [
+    "assets/slynyrd/S38-04.gif",
+    "Alien_Kill.gif"
+   ],
+   [
+    "assets/slynyrd/S38-05.png",
+    "106-Alien_Underground.png"
+   ]
+  ],
+  "tags": "Intro Bounty Hunter Alien Beasts Alien Underground Final Thoughts Resources",
+  "exercise": "Compare a moving outline against background cavities. Lighten only the competing region."
+ },
+ {
+  "code": "S39",
+  "title": "Science fiction RPG",
+  "original": "39 - Sci-fi RPG",
+  "page": "https://www.slynyrd.com/blog/2022/7/24/pixelblog-39-sci-fi-rpg",
+  "images": [
+   [
+    "assets/slynyrd/S39-01.png",
+    "Mockup_3.png"
+   ],
+   [
+    "assets/slynyrd/S39-02.png",
+    "Screen-Shot-2022-07-25-at-10.16.23-PM.png"
+   ],
+   [
+    "assets/slynyrd/S39-03.png",
+    "Screen-Shot-2022-07-25-at-5.37.07-PM.png"
+   ],
+   [
+    "assets/slynyrd/S39-04.gif",
+    "107-Scifi_RPG_Characters.gif"
+   ],
+   [
+    "assets/slynyrd/S39-05.png",
+    "108-Scifi_RPG_Portraits.png"
+   ],
+   [
+    "assets/slynyrd/S39-06.gif",
+    "109-Scifi_Dungeon.gif"
+   ],
+   [
+    "assets/slynyrd/S39-07.png",
+    "Mockup_1_1.png"
+   ]
+  ],
+  "tags": "Intro Character Sprites Character Profiles Dungeon Tiles FINAL THOUGHTS RESOURCES",
+  "exercise": "Repeat a distinguishing feature on a portrait and a small sprite. Check recognition in a corridor."
+ },
+ {
+  "code": "S40",
+  "title": "Animated volume and rotation",
+  "original": "40 - 3D Pixel Art Animation",
+  "page": "https://www.slynyrd.com/blog/2022/9/25/pixelblog-40-3d-animation",
+  "images": [
+   [
+    "assets/slynyrd/S40-01.gif",
+    "3D_Dungeon_t_loop_L.gif"
+   ],
+   [
+    "assets/slynyrd/S40-02.gif",
+    "110-3D_Dungeon_Final.gif"
+   ],
+   [
+    "assets/slynyrd/S40-03.gif",
+    "Hyperspace_Beta_Stars_Loop.gif"
+   ],
+   [
+    "assets/slynyrd/S40-04.gif",
+    "111-3D_Star_Travel.gif"
+   ],
+   [
+    "assets/slynyrd/S40-05.gif",
+    "Bed.gif"
+   ],
+   [
+    "assets/slynyrd/S40-06.gif",
+    "112-Rotating_Cube.gif"
+   ]
+  ],
+  "tags": "intro 3D Dungeon 3D Hyperspace Rotating Cube FINAL THOUGHTS RESOURCES",
+  "exercise": "Mark key cube orientations before in-betweens. Track one vertex through a turn."
+ },
+ {
+  "code": "S41",
+  "title": "Isometric tiles and robot",
+  "original": "41 - Isometric Pixel Art",
+  "page": "https://www.slynyrd.com/blog/2022/11/28/pixelblog-41-isometric-pixel-art",
+  "images": [
+   [
+    "assets/slynyrd/S41-01.png",
+    "Mockup_1.png"
+   ],
+   [
+    "assets/slynyrd/S41-02.gif",
+    "113_Iso_Basics_3.gif"
+   ],
+   [
+    "assets/slynyrd/S41-03.png",
+    "Free_Transform.png"
+   ],
+   [
+    "assets/slynyrd/S41-04.png",
+    "114-Iso_Tiles.png"
+   ],
+   [
+    "assets/slynyrd/S41-05.gif",
+    "115-Iso_Mech.gif"
+   ],
+   [
+    "assets/slynyrd/S41-06.png",
+    "Week_32_T.png"
+   ]
+  ],
+  "tags": "Intro The Basics Isometric Tiles Isometric Mech FINAL THOUGHTS RESOURCES",
+  "exercise": "Align robot and floor axes. Verify the actual footprint."
+ },
+ {
+  "code": "S42",
+  "title": "Cyberpunk city",
+  "original": "42 - Cyberpunk Pixel Art",
+  "page": "https://www.slynyrd.com/blog/2023/1/30/pixelblog-42-cyberpunk-pixel-art",
+  "images": [
+   [
+    "assets/slynyrd/S42-01.gif",
+    "Intro_42_2.gif"
+   ],
+   [
+    "assets/slynyrd/S42-02.gif",
+    "116-Cyberpunk_Characters.gif"
+   ],
+   [
+    "assets/slynyrd/S42-03.gif",
+    "117-Cyberpunk_Misc.gif"
+   ],
+   [
+    "assets/slynyrd/S42-04.gif",
+    "Scene_1.gif"
+   ],
+   [
+    "assets/slynyrd/S42-05.gif",
+    "118-Cyberpunk_Buildings_6.gif"
+   ],
+   [
+    "assets/slynyrd/S42-06.png",
+    "Intro_42.png"
+   ]
+  ],
+  "tags": "Intro Characters Miscellaneous Buildings Final Thoughts RESOURCES",
+  "exercise": "Separate characters, signs and buildings by value. Check the scene with neon off."
+ },
+ {
+  "code": "S43",
+  "title": "Tiles, elevation and shore",
+  "original": "43 - Top Down Tiles Part 2",
+  "page": "https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2",
+  "images": [
+   [
+    "assets/slynyrd/S43-01.gif",
+    "Title_Image.gif"
+   ],
+   [
+    "assets/slynyrd/S43-02.gif",
+    "119-Grass_&_Dirt.gif"
+   ],
+   [
+    "assets/slynyrd/S43-03.gif",
+    "120-Rock_Wall._4.gif"
+   ],
+   [
+    "assets/slynyrd/S43-04.gif",
+    "121-Sand_&_Water.gif"
+   ],
+   [
+    "assets/slynyrd/S43-05.gif",
+    "Scene_1.gif"
+   ],
+   [
+    "assets/slynyrd/S43-06.gif",
+    "Scene_2.gif"
+   ],
+   [
+    "assets/slynyrd/S43-07.png",
+    "Scene_1.png"
+   ]
+  ],
+  "tags": "Intro Grass and Dirt Rock Wall Sand and Water FINAL THOUGHTS RESOURCES",
+  "exercise": "Test grass to dirt, cliffs and sand to water on a map with inside corners."
+ },
+ {
+  "code": "S44",
+  "title": "Top-down trees",
+  "original": "44 - Top Down Trees",
+  "page": "https://www.slynyrd.com/blog/2023/5/22/pixelblog-44-top-down-trees",
+  "images": [
+   [
+    "assets/slynyrd/S44-01.png",
+    "Title_44.png"
+   ],
+   [
+    "assets/slynyrd/S44-02.gif",
+    "122_Deciduous.gif"
+   ],
+   [
+    "assets/slynyrd/S44-03.gif",
+    "123_Leaf_Textures.gif"
+   ],
+   [
+    "assets/slynyrd/S44-04.gif",
+    "124_Conifer.gif"
+   ],
+   [
+    "assets/slynyrd/S44-05.png",
+    "Tree_Corner.png"
+   ]
+  ],
+  "tags": "Intro Deciduous Tree Leaf Styles Conifer Tree Final Thoughts RESOURCES",
+  "exercise": "Separate trunk, shadow and crown. Walk in front of and behind a broadleaf and a conifer."
+ },
+ {
+  "code": "S45",
+  "title": "Bricks, walls and doors",
+  "original": "45 - Bricks, Walls, Doors, and More",
+  "page": "https://www.slynyrd.com/blog/2023/7/21/pixelblog-45-bricks-walls-doors-and-more",
+  "images": [
+   [
+    "assets/slynyrd/S45-01.gif",
+    "Dungeon_1.gif"
+   ],
+   [
+    "assets/slynyrd/S45-02.gif",
+    "125_Brick_Patterns_2.gif"
+   ],
+   [
+    "assets/slynyrd/S45-03.gif",
+    "126_Walls_and_Doors_4.gif"
+   ],
+   [
+    "assets/slynyrd/S45-04.gif",
+    "127_Dungeon_Sprites.gif"
+   ],
+   [
+    "assets/slynyrd/S45-05.png",
+    "Example_1.png"
+   ],
+   [
+    "assets/slynyrd/S45-06.png",
+    "Example_2.png"
+   ],
+   [
+    "assets/slynyrd/S45-07.png",
+    "Example_3.png"
+   ],
+   [
+    "assets/slynyrd/S45-08.png",
+    "Example_4.png"
+   ],
+   [
+    "assets/slynyrd/S45-09.png",
+    "Example_5.png"
+   ]
+  ],
+  "tags": "Intro Brick Patterns Walls and Doors Dungeon Sprites FINAL THOUGHTS RESOURCES",
+  "exercise": "Stagger joints between rows. Check corner seams and the open doorway."
+ },
+ {
+  "code": "S46",
+  "title": "Anti-gravity racing",
+  "original": "46 - Anti-Gravity Racers",
+  "page": "https://www.slynyrd.com/blog/2023/9/25/pixelblog-46-anti-gravity-racing-scene",
+  "images": [
+   [
+    "assets/slynyrd/S46-01.png",
+    "AG_Racers.png"
+   ],
+   [
+    "assets/slynyrd/S46-02.gif",
+    "128_Hover_Crafts_3.gif"
+   ],
+   [
+    "assets/slynyrd/S46-03.gif",
+    "129_Marble_Architecture.gif"
+   ],
+   [
+    "assets/slynyrd/S46-04.gif",
+    "130_Natural_Scenery.gif"
+   ],
+   [
+    "assets/slynyrd/S46-05.gif",
+    "Full_Scene.gif"
+   ],
+   [
+    "assets/slynyrd/S46-06.png",
+    "Parallax_Layers.png"
+   ]
+  ],
+  "tags": "intro Hovercrafts Marble Architecture Natural Scenery Parallax layers Final Thoughts RESOURCES",
+  "exercise": "Separate scenery layers. Check vehicle and corner visibility at top speed."
+ },
+ {
+  "code": "S47",
+  "title": "Tiny sprites",
+  "original": "47 - Tiny Pixels",
+  "page": "https://www.slynyrd.com/blog/2023/11/26/pixelblog-47-tiny-pixels",
+  "images": [
+   [
+    "assets/slynyrd/S47-01.png",
+    "Intro_Image_47.png"
+   ],
+   [
+    "assets/slynyrd/S47-02.png",
+    "131_Rocky_Prairie.png"
+   ],
+   [
+    "assets/slynyrd/S47-03.gif",
+    "132_Tiny_Hero.gif"
+   ],
+   [
+    "assets/slynyrd/S47-04.gif",
+    "133_Tiny_Enemies.gif"
+   ]
+  ],
+  "tags": "Intro Environment Hero Enemies Final Thoughts Resources",
+  "exercise": "Give each actor one identifying feature. Remove one pixel at a time to locate the critical detail."
+ },
+ {
+  "code": "S48",
+  "title": "Planes, helicopters and tanks",
+  "original": "48 - Military Shmup",
+  "page": "https://www.slynyrd.com/blog/2024/1/23/pixelblog-48-military-shmup",
+  "images": [
+   [
+    "assets/slynyrd/S48-01.png",
+    "Desert_Scene_7.png"
+   ],
+   [
+    "assets/slynyrd/S48-02.gif",
+    "F22_Thrust.gif"
+   ],
+   [
+    "assets/slynyrd/S48-03.gif",
+    "MI24.gif"
+   ],
+   [
+    "assets/slynyrd/S48-04.gif",
+    "134_War_Jets.gif"
+   ],
+   [
+    "assets/slynyrd/S48-05.gif",
+    "135_Tanks_and_Helicopters.gif"
+   ],
+   [
+    "assets/slynyrd/S48-06.gif",
+    "136_Desert_City.gif"
+   ],
+   [
+    "assets/slynyrd/S48-07.png",
+    "Title_Image_48.png"
+   ]
+  ],
+  "tags": "Intro Fighter Jets Tanks and Helicopters Desert City Final Thoughts RESOURCES",
+  "exercise": "Compare ground and air units with shadows on and off. Check perceived altitude above a city."
+ },
+ {
+  "code": "S49",
+  "title": "Human proportions",
+  "original": "49 - Realistic Human Anatomy",
+  "page": "https://www.slynyrd.com/blog/2024/3/25/pixelblog-49-realistic-human-anatomy",
+  "images": [
+   [
+    "assets/slynyrd/S49-01.png",
+    "Intro_Image_49.png"
+   ],
+   [
+    "assets/slynyrd/S49-02.gif",
+    "137-Human_Proportions_Front.gif"
+   ],
+   [
+    "assets/slynyrd/S49-03.png",
+    "Man_Front_Process.png"
+   ],
+   [
+    "assets/slynyrd/S49-04.png",
+    "Woman_Front_Process.png"
+   ],
+   [
+    "assets/slynyrd/S49-05.gif",
+    "138-Human_Proportions_Side.gif"
+   ],
+   [
+    "assets/slynyrd/S49-06.png",
+    "Man_Side_Process.png"
+   ],
+   [
+    "assets/slynyrd/S49-07.png",
+    "Woman_Side_Process.png"
+   ],
+   [
+    "assets/slynyrd/S49-08.gif",
+    "139-Action_Poses.gif"
+   ],
+   [
+    "assets/slynyrd/S49-09.webp",
+    "Man_Pose_Process.png"
+   ],
+   [
+    "assets/slynyrd/S49-10.webp",
+    "Woman_Pose_Process.png"
+   ]
+  ],
+  "tags": "intro Front View Side View Action Pose Final Thoughts RESOURCES",
+  "exercise": "Connect landmarks in front and profile views. Bend the mannequin without changing limb lengths."
+ },
+ {
+  "code": "S50",
+  "title": "Clothed human walk",
+  "original": "50 - Human Walk Cycle",
+  "page": "https://www.slynyrd.com/blog/2024/5/24/pixelblog-50-human-walk-cycle",
+  "images": [
+   [
+    "assets/slynyrd/S50-01.gif",
+    "Intro_Image_50.gif"
+   ],
+   [
+    "assets/slynyrd/S50-02.png",
+    "Screen+Shot+2024-05-25+at+8.39.45+PM.png"
+   ],
+   [
+    "assets/slynyrd/S50-03.gif",
+    "Man_walk_1.gif"
+   ],
+   [
+    "assets/slynyrd/S50-04.gif",
+    "Man_walk_1_4.gif"
+   ],
+   [
+    "assets/slynyrd/S50-05.gif",
+    "140-Male_Walk_Dummy_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S50-06.gif",
+    "141-Female_Walk_Dummy_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S50-07.gif",
+    "142-Male_Walk_Clothed_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S50-08.gif",
+    "143-Female_Walk_Clothed_Long.gif"
+   ]
+  ],
+  "tags": "intro use References Dummy template Clothed design Final Thoughts RESOURCES",
+  "exercise": "Place contacts on the mannequin before dressing it. Verify foot paths beneath clothing."
+ },
+ {
+  "code": "S51",
+  "title": "City building",
+  "original": "51 - City Builder",
+  "page": "https://www.slynyrd.com/blog/2024/7/25/pixelblog-51-city-builder",
+  "images": [
+   [
+    "assets/slynyrd/S51-01.webp",
+    "Thumbnail_51.png"
+   ],
+   [
+    "assets/slynyrd/S51-02.png",
+    "144-Top-Down_Buildings_1.png"
+   ],
+   [
+    "assets/slynyrd/S51-03.png",
+    "145-Top-Down_Buildings_2.png"
+   ],
+   [
+    "assets/slynyrd/S51-04.gif",
+    "146-Terrain_Tiles.gif"
+   ]
+  ],
+  "tags": "Intro Top-Down Assets Terrain Tiles Final Thoughts Resources",
+  "exercise": "Assemble terrain and vary buildings within a footprint. Check circulation routes."
+ },
+ {
+  "code": "S52",
+  "title": "Fighting stance",
+  "original": "52 - Idle Fighting Stance",
+  "page": "https://www.slynyrd.com/blog/2024/9/26/pixelblog-52-idle-fighting-stance",
+  "images": [
+   [
+    "assets/slynyrd/S52-01.gif",
+    "Title_Image_52.gif"
+   ],
+   [
+    "assets/slynyrd/S52-02.gif",
+    "147-Male_Idle.gif"
+   ],
+   [
+    "assets/slynyrd/S52-03.gif",
+    "148-Male_Idle_Clothed.gif"
+   ],
+   [
+    "assets/slynyrd/S52-04.gif",
+    "149-Female_Idle.gif"
+   ],
+   [
+    "assets/slynyrd/S52-05.gif",
+    "150-Female_Idle_Clothed.gif"
+   ],
+   [
+    "assets/slynyrd/S52-06.gif",
+    "Melee_Teaser.gif"
+   ]
+  ],
+  "tags": "Intro Male Idle Fighting Stance Female Idle Fighting Stance Final Thoughts Resources",
+  "exercise": "Hold guard during weight transfer. Start an attack from both extremes."
+ },
+ {
+  "code": "S53",
+  "title": "Punches and kicks",
+  "original": "53 - Punches and Kicks",
+  "page": "https://www.slynyrd.com/blog/2024/11/25/pixelblog-53-punches-and-kicks",
+  "images": [
+   [
+    "assets/slynyrd/S53-01.gif",
+    "Combos_B&W.gif"
+   ],
+   [
+    "assets/slynyrd/S53-02.gif",
+    "151-Male_Dummy_Jab.gif"
+   ],
+   [
+    "assets/slynyrd/S53-03.gif",
+    "152-Male_Dummy_Cross.gif"
+   ],
+   [
+    "assets/slynyrd/S53-04.gif",
+    "153-Female_Dummy_Front_Kick.gif"
+   ],
+   [
+    "assets/slynyrd/S53-05.gif",
+    "154-Female_Dummy_Round_Kick.gif"
+   ],
+   [
+    "assets/slynyrd/S53-06.gif",
+    "154-Female_Dummy_Round_Kick_Ver_2.gif"
+   ],
+   [
+    "assets/slynyrd/S53-07.gif",
+    "155-Male_Clothed_Jab.gif"
+   ],
+   [
+    "assets/slynyrd/S53-08.gif",
+    "156-Male_Clothed_Cross.gif"
+   ],
+   [
+    "assets/slynyrd/S53-09.gif",
+    "Combo_Man.gif"
+   ],
+   [
+    "assets/slynyrd/S53-10.gif",
+    "157-Female_Clothed_Front_Kick.gif"
+   ],
+   [
+    "assets/slynyrd/S53-11.gif",
+    "158-Female_Clothed_Round_Kick.gif"
+   ],
+   [
+    "assets/slynyrd/S53-12.gif",
+    "158-Female_Clothed_Round_Kick_Ver_2.gif"
+   ],
+   [
+    "assets/slynyrd/S53-13.gif",
+    "Combo_Woman.gif"
+   ]
+  ],
+  "tags": "Intro Male Dummy Punches Female Dummy Kicks Male Clothed Punches Female Clothed Kicks Final Thoughts Resources",
+  "exercise": "Compare mannequin and dressed character at contact. Check the supporting foot."
+ },
+ {
+  "code": "S54",
+  "title": "Isometric car, tree and house",
+  "original": "54 - More Isometric Pixels",
+  "page": "https://www.slynyrd.com/blog/2025/1/23/pixelblog-54-isometric-pixel-art",
+  "images": [
+   [
+    "assets/slynyrd/S54-01.png",
+    "Title_Image_54.png"
+   ],
+   [
+    "assets/slynyrd/S54-02.png",
+    "159-Iso_Car.png"
+   ],
+   [
+    "assets/slynyrd/S54-03.gif",
+    "160-Iso_Tree.gif"
+   ],
+   [
+    "assets/slynyrd/S54-04.png",
+    "Week_35_5_T.png"
+   ],
+   [
+    "assets/slynyrd/S54-05.png",
+    "160-Iso_Tree.png"
+   ],
+   [
+    "assets/slynyrd/S54-06.gif",
+    "161-Iso_House.gif"
+   ]
+  ],
+  "tags": "Intro CAR Tree House Final Thoughts Resources",
+  "exercise": "Arrange solids on one grid. Check overlap in each depth order."
+ },
+ {
+  "code": "S55",
+  "title": "Mannequin and directional idle",
+  "original": "55 - Top Down Character Animation",
+  "page": "https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation",
+  "images": [
+   [
+    "assets/slynyrd/S55-01.gif",
+    "Thumb_55.gif"
+   ],
+   [
+    "assets/slynyrd/162-Dummy_Idle.gif",
+    "162-Dummy_Idle.gif"
+   ],
+   [
+    "assets/slynyrd/163-Dummy_Run_2.gif",
+    "163-Dummy_Run_2.gif"
+   ],
+   [
+    "assets/slynyrd/Character_Design.png",
+    "Character_Design.png"
+   ],
+   [
+    "assets/slynyrd/164-Character_Idle_3.gif",
+    "164-Character_Idle_3.gif"
+   ]
+  ],
+  "tags": "Intro Dummy Sprite Character Design Final Thoughts Resources",
+  "exercise": "Turn the mannequin before adding gear. Compare even breathing with longer holds at extremes."
+ },
+ {
+  "code": "S56",
+  "title": "Sword, spear and hammer",
+  "original": "56 - Top Down Character Attack Animation",
+  "page": "https://www.slynyrd.com/blog/2025/5/23/pixelblog-56-top-down-character-attack-animation",
+  "images": [
+   [
+    "assets/slynyrd/S56-01.gif",
+    "Title_Image_56.gif"
+   ],
+   [
+    "assets/slynyrd/165-Dummy_Sword_Attack_6.gif",
+    "165-Dummy_Sword_Attack_6.gif"
+   ],
+   [
+    "assets/slynyrd/166-Dummy_Spear_Attack_3.gif",
+    "166-Dummy_Spear_Attack_3.gif"
+   ],
+   [
+    "assets/slynyrd/167-Dummy_Hammer_Attack_2.gif",
+    "167-Dummy_Hammer_Attack_2.gif"
+   ]
+  ],
+  "tags": "Intro Motion Breakdown Sword Spear Hammer FINAL THOUGHTS RESOURCES",
+  "exercise": "Compare paths and extension holds. Reserve rebound for a justified interaction."
+ },
+ {
+  "code": "S57",
+  "title": "Knight, monsters and castle",
+  "original": "57 - Knights, Monsters, & Castles",
+  "page": "https://www.slynyrd.com/blog/2025/7/28/pixelblog-57-knights-monsters-amp-castles",
+  "images": [
+   [
+    "assets/slynyrd/S57-01.webp",
+    "Title_Image_57_3.png"
+   ],
+   [
+    "assets/slynyrd/S57-02.webp",
+    "168-Knight.png"
+   ],
+   [
+    "assets/slynyrd/S57-03.png",
+    "169-Monsters.png"
+   ],
+   [
+    "assets/slynyrd/S57-04.png",
+    "170-Castle.png"
+   ],
+   [
+    "assets/slynyrd/S57-05.png",
+    "Gallery_1.png"
+   ]
+  ],
+  "tags": "Intro Knight Monsters Castle Final Thoughts Resources",
+  "exercise": "Compare silhouettes at one door. Adjust proportions that obscure the threat."
+ },
+ {
+  "code": "S58",
+  "title": "Running and attacking with gear",
+  "original": "58 - Top Down Character Animation Part 3",
+  "page": "https://www.slynyrd.com/blog/2025/10/2/pixelblog-58-top-down-character-animation-part-3",
+  "images": [
+   [
+    "assets/slynyrd/S58-01.gif",
+    "Title_Image_58.gif"
+   ],
+   [
+    "assets/slynyrd/171-Character_Run_Long.gif",
+    "171-Character_Run_Long.gif"
+   ],
+   [
+    "assets/slynyrd/172-Character_Sword_Attack.gif",
+    "172-Character_Sword_Attack.gif"
+   ],
+   [
+    "assets/slynyrd/Aseprite_TImeline.gif",
+    "Aseprite_TImeline.gif"
+   ]
+  ],
+  "tags": "Intro Run Attack Feeling it out Final Thoughts RESOURCES",
+  "exercise": "Track the shield hand through a full turn. Compare contacts with the mannequin."
+ },
+ {
+  "code": "S59",
+  "title": "Tiny science fiction",
+  "original": "59 - Tiny Sci-Fi Pixels",
+  "page": "https://www.slynyrd.com/blog/2025/11/28/pixelblog-59-tiny-sci-fi-pixels",
+  "images": [
+   [
+    "assets/slynyrd/S59-01.webp",
+    "Title_Image_59.png"
+   ],
+   [
+    "assets/slynyrd/S59-02.gif",
+    "173_Characters_2.gif"
+   ],
+   [
+    "assets/slynyrd/S59-03.gif",
+    "174_Mech_2.gif"
+   ],
+   [
+    "assets/slynyrd/S59-04.gif",
+    "175_City_2.gif"
+   ]
+  ],
+  "tags": "Intro Characters Mech City Final Thoughts Resources",
+  "exercise": "Place a pedestrian, robot and city at small scale. Distinguish their main masses."
+ },
+ {
+  "code": "S60",
+  "title": "Side-view run and gun",
+  "original": "60 - Side View Run ‘N Gun",
+  "page": "https://www.slynyrd.com/blog/2026/1/26/side-view-run-n-gun",
+  "images": [
+   [
+    "assets/slynyrd/S60-01.gif",
+    "Title_Image_60.gif"
+   ],
+   [
+    "assets/slynyrd/S60-02.gif",
+    "176_Male_Dummy.gif"
+   ],
+   [
+    "assets/slynyrd/S60-03.webp",
+    "Run_Combos.png"
+   ],
+   [
+    "assets/slynyrd/S60-04.gif",
+    "177_Female_Dummy.gif"
+   ],
+   [
+    "assets/slynyrd/S60-05.gif",
+    "178_Male_Character.gif"
+   ],
+   [
+    "assets/slynyrd/S60-06.gif",
+    "179_Female_Character.gif"
+   ],
+   [
+    "assets/slynyrd/S60-07.gif",
+    "180_Underground_Laboratory.gif"
+   ],
+   [
+    "assets/slynyrd/S60-08.png",
+    "Tiles_Process_60.png"
+   ],
+   [
+    "assets/slynyrd/S60-09.png",
+    "Mockup_Layers.png"
+   ],
+   [
+    "assets/slynyrd/S60-10.gif",
+    "Thumb_Image_60.gif"
+   ]
+  ],
+  "tags": "Intro DUMMY Sprite Character Sprite Background Design Final Thoughts Resources",
+  "exercise": "Vary aim over one run. Check the barrel at high and low points."
+ },
+ {
+  "code": "S61",
+  "title": "Isometric tactics",
+  "original": "61 - ISOMETRIC MECHA TACTICS",
+  "page": "https://www.slynyrd.com/blog/2026/4/1/pixelblog-61-isometric-mecha-tactics",
+  "images": [
+   [
+    "assets/slynyrd/S61-01.gif",
+    "Title_61.gif"
+   ],
+   [
+    "assets/slynyrd/S61-02.gif",
+    "181-Infantry_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S61-03.gif",
+    "182-Artillery.gif"
+   ],
+   [
+    "assets/slynyrd/S61-04.gif",
+    "183-Fighter_Long.gif"
+   ],
+   [
+    "assets/slynyrd/S61-05.png",
+    "184-Natural_Environment.png"
+   ],
+   [
+    "assets/slynyrd/S61-06.gif",
+    "Scene_1.gif"
+   ],
+   [
+    "assets/slynyrd/S61-07.png",
+    "185-Urban_Environment.png"
+   ],
+   [
+    "assets/slynyrd/S61-08.gif",
+    "Scene_2.gif"
+   ]
+  ],
+  "tags": "Intro Mech Units Environment Final Thoughts RESOURCES",
+  "exercise": "Place units side by side. Verify occupied tiles, facing and terrain visibility beneath feet."
+ },
+ {
+  "code": "S62",
+  "title": "Landscape backgrounds",
+  "original": "62 - Landscape Backgrounds",
+  "page": "https://www.slynyrd.com/blog/2026/5/27/pixelblog-62-landscape-backgrounds",
+  "images": [
+   [
+    "assets/slynyrd/S62-01.png",
+    "Forest_Thumb_3.png"
+   ],
+   [
+    "assets/slynyrd/S62-02.gif",
+    "186-Valley.gif"
+   ],
+   [
+    "assets/slynyrd/S62-03.png",
+    "Valley_L_1.png"
+   ],
+   [
+    "assets/slynyrd/S62-04.png",
+    "Valley_L_2.png"
+   ],
+   [
+    "assets/slynyrd/S62-05.png",
+    "Valley_L_3.png"
+   ],
+   [
+    "assets/slynyrd/S62-06.png",
+    "Valley_L_4.png"
+   ],
+   [
+    "assets/slynyrd/S62-07.png",
+    "Valley_L_5.png"
+   ],
+   [
+    "assets/slynyrd/S62-08.png",
+    "Valley_L_6.png"
+   ],
+   [
+    "assets/slynyrd/S62-09.png",
+    "Valley_L_7.png"
+   ],
+   [
+    "assets/slynyrd/S62-10.png",
+    "Valley_L_8.png"
+   ],
+   [
+    "assets/slynyrd/S62-11.png",
+    "Valley_L_9.png"
+   ],
+   [
+    "assets/slynyrd/S62-12.png",
+    "Valley_L_10.png"
+   ],
+   [
+    "assets/slynyrd/S62-13.png",
+    "Valley_L_11.png"
+   ],
+   [
+    "assets/slynyrd/S62-14.png",
+    "Valley_L_12.png"
+   ],
+   [
+    "assets/slynyrd/S62-15.png",
+    "Valley_L_13.png"
+   ],
+   [
+    "assets/slynyrd/S62-16.png",
+    "Valley_L_14.png"
+   ],
+   [
+    "assets/slynyrd/S62-17.png",
+    "Valley_L_15.png"
+   ],
+   [
+    "assets/slynyrd/S62-18.png",
+    "Valley_L_16.png"
+   ],
+   [
+    "assets/slynyrd/S62-19.png",
+    "Valley_L_17.png"
+   ],
+   [
+    "assets/slynyrd/S62-20.png",
+    "Valley_L_18.png"
+   ],
+   [
+    "assets/slynyrd/S62-21.png",
+    "Valley_L_19.png"
+   ],
+   [
+    "assets/slynyrd/S62-22.png",
+    "Valley_L_20.png"
+   ],
+   [
+    "assets/slynyrd/S62-23.png",
+    "Valley_L_21.png"
+   ],
+   [
+    "assets/slynyrd/S62-24.png",
+    "Valley_L_22.png"
+   ],
+   [
+    "assets/slynyrd/S62-25.png",
+    "Valley_L_23.png"
+   ],
+   [
+    "assets/slynyrd/S62-26.png",
+    "Valley_L_24.png"
+   ],
+   [
+    "assets/slynyrd/S62-27.gif",
+    "187-Desert.gif"
+   ],
+   [
+    "assets/slynyrd/S62-28.png",
+    "Desert_L_1.png"
+   ],
+   [
+    "assets/slynyrd/S62-29.png",
+    "Desert_L_2.png"
+   ],
+   [
+    "assets/slynyrd/S62-30.png",
+    "Desert_L_3.png"
+   ],
+   [
+    "assets/slynyrd/S62-31.png",
+    "Desert_L_4.png"
+   ],
+   [
+    "assets/slynyrd/S62-32.png",
+    "Desert_L_5.png"
+   ],
+   [
+    "assets/slynyrd/S62-33.png",
+    "Desert_L_6.png"
+   ],
+   [
+    "assets/slynyrd/S62-34.png",
+    "Desert_L_7.png"
+   ],
+   [
+    "assets/slynyrd/S62-35.png",
+    "Desert_L_8.png"
+   ],
+   [
+    "assets/slynyrd/S62-36.png",
+    "Desert_L_9.png"
+   ],
+   [
+    "assets/slynyrd/S62-37.png",
+    "Desert_L_10.png"
+   ],
+   [
+    "assets/slynyrd/S62-38.png",
+    "Desert_L_11.png"
+   ],
+   [
+    "assets/slynyrd/S62-39.png",
+    "Desert_L_12.png"
+   ],
+   [
+    "assets/slynyrd/S62-40.png",
+    "Desert_L_13.png"
+   ],
+   [
+    "assets/slynyrd/S62-41.png",
+    "Desert_L_14.png"
+   ],
+   [
+    "assets/slynyrd/S62-42.png",
+    "Desert_L_15.png"
+   ],
+   [
+    "assets/slynyrd/S62-43.png",
+    "Desert_L_16.png"
+   ],
+   [
+    "assets/slynyrd/S62-44.png",
+    "Desert_L_17.png"
+   ],
+   [
+    "assets/slynyrd/S62-45.png",
+    "Desert_L_18.png"
+   ],
+   [
+    "assets/slynyrd/S62-46.png",
+    "Desert_L_19.png"
+   ],
+   [
+    "assets/slynyrd/S62-47.png",
+    "Desert_L_20.png"
+   ],
+   [
+    "assets/slynyrd/S62-48.gif",
+    "188-Forest_2.gif"
+   ],
+   [
+    "assets/slynyrd/S62-49.png",
+    "Forest_1.png"
+   ],
+   [
+    "assets/slynyrd/S62-50.png",
+    "Forest_2.png"
+   ],
+   [
+    "assets/slynyrd/S62-51.png",
+    "Forest_3.png"
+   ],
+   [
+    "assets/slynyrd/S62-52.png",
+    "Forest_4.png"
+   ],
+   [
+    "assets/slynyrd/S62-53.png",
+    "Forest_5.png"
+   ],
+   [
+    "assets/slynyrd/S62-54.png",
+    "Forest_6.png"
+   ],
+   [
+    "assets/slynyrd/S62-55.png",
+    "Forest_7.png"
+   ],
+   [
+    "assets/slynyrd/S62-56.png",
+    "Forest_8.png"
+   ],
+   [
+    "assets/slynyrd/S62-57.png",
+    "Forest_9.png"
+   ],
+   [
+    "assets/slynyrd/S62-58.png",
+    "Forest_10.png"
+   ],
+   [
+    "assets/slynyrd/S62-59.png",
+    "Forest_11.png"
+   ],
+   [
+    "assets/slynyrd/S62-60.png",
+    "Forest_12.png"
+   ],
+   [
+    "assets/slynyrd/S62-61.png",
+    "Forest_13.png"
+   ],
+   [
+    "assets/slynyrd/S62-62.png",
+    "Forest_14.png"
+   ],
+   [
+    "assets/slynyrd/S62-63.png",
+    "Forest_15.png"
+   ],
+   [
+    "assets/slynyrd/S62-64.png",
+    "Forest_16.png"
+   ],
+   [
+    "assets/slynyrd/S62-65.png",
+    "Forest_17.png"
+   ],
+   [
+    "assets/slynyrd/S62-66.png",
+    "Forest_18.png"
+   ],
+   [
+    "assets/slynyrd/S62-67.png",
+    "Forest_19.png"
+   ],
+   [
+    "assets/slynyrd/S62-68.png",
+    "Forest_20.png"
+   ],
+   [
+    "assets/slynyrd/S62-69.png",
+    "Forest_21.png"
+   ],
+   [
+    "assets/slynyrd/S62-70.png",
+    "Forest_22.png"
+   ],
+   [
+    "assets/slynyrd/S62-71.png",
+    "Forest_23.png"
+   ],
+   [
+    "assets/slynyrd/S62-72.png",
+    "Forest_24.png"
+   ],
+   [
+    "assets/slynyrd/S62-73.png",
+    "Forest_25.png"
+   ],
+   [
+    "assets/slynyrd/S62-74.png",
+    "189-Enemies.png"
+   ],
+   [
+    "assets/slynyrd/S62-75.png",
+    "Valley-crt.png"
+   ],
+   [
+    "assets/slynyrd/S62-76.png",
+    "Desert-crt.png"
+   ],
+   [
+    "assets/slynyrd/S62-77.png",
+    "Forest-crt.png"
+   ],
+   [
+    "assets/slynyrd/S62-78.webp",
+    "Screenshot+2026-05-30+at+7.11.50 PM.png"
+   ]
+  ],
+  "tags": "Intro Valley Desert Forest Enemies CRT Filter Final Thoughts Resources",
+  "exercise": "Frame valley, desert and forest identically. Test enemy visibility before filtering."
+ },
+ {
+  "code": "S63",
+  "title": "Horizontal shooter collisions",
+  "original": "63 - Horizontal Shmup",
+  "page": "https://www.slynyrd.com/blog/2026/7/26/pixelblog-63-horizontal-shmup",
+  "images": [
+   [
+    "assets/slynyrd/S63-01.gif",
+    "Thumb_63.gif"
+   ],
+   [
+    "assets/slynyrd/S63-02.gif",
+    "190-Airplane_3.gif"
+   ],
+   [
+    "assets/slynyrd/S63-03.gif",
+    "Options.gif"
+   ],
+   [
+    "assets/slynyrd/S63-04.gif",
+    "191-Enemy_Units_L.gif"
+   ],
+   [
+    "assets/slynyrd/S63-05.gif",
+    "192-Mountain_Landscape_2.gif"
+   ],
+   [
+    "assets/slynyrd/S63-06.gif",
+    "Hit_Boxes.gif"
+   ],
+   [
+    "assets/slynyrd/S63-07.webp",
+    "Explosion_Shrapnel.png"
+   ],
+   [
+    "assets/slynyrd/S63-08.gif",
+    "Mockup_Process.gif"
+   ]
+  ],
+  "tags": "Intro Player Airplane Options Enemy Units Background Assets Hit Boxes Bonus Micro Tutorials Putting it all together Final Thoughts Resources",
+  "exercise": "Overlay active areas on the plane and shots. Compare near misses with visible contours."
+ },
+ {
+  "code": "S64",
+  "title": "Ninja platforming",
+  "original": "64 - Ninja PlatfoRmer",
+  "page": "https://www.slynyrd.com/blog/2026/9/25/pixelblog-64-ninja-platformer",
+  "images": [
+   [
+    "assets/slynyrd/S64-01.gif",
+    "Title_Image_64.gif"
+   ],
+   [
+    "assets/slynyrd/S64-02.gif",
+    "193-Ninja_Animation.gif"
+   ],
+   [
+    "assets/slynyrd/S64-03.png",
+    "194-Ninja_Dummy_Frames_Blur.png"
+   ],
+   [
+    "assets/slynyrd/S64-04.gif",
+    "195-Enemies.gif"
+   ],
+   [
+    "assets/slynyrd/S64-05.gif",
+    "196-Cyber_City.gif"
+   ],
+   [
+    "assets/slynyrd/S64-06.webp",
+    "Cyber_City_Mockup.png"
+   ],
+   [
+    "assets/slynyrd/S64-07.gif",
+    "Hit_Mockup_1.gif"
+   ]
+  ],
+  "tags": "Intro Player Character Dummy Template Enemies Environment Bonus Micro Tutorials Final Thoughts Resources",
+  "exercise": "Compare the fast mannequin pose with a trail. Test an impact on a busy street."
+ },
+ {
+  "code": "S65",
+  "title": "Color handheld adventure",
+  "original": "65 - GBC Adventure",
+  "page": "https://www.slynyrd.com/blog/2026/11/27/pixelblog-65-gameboy-color-adventure",
+  "images": [
+   [
+    "assets/slynyrd/S65-01.gif",
+    "Title_Image_65.gif"
+   ],
+   [
+    "assets/slynyrd/S65-02.gif",
+    "197-Characters.gif"
+   ],
+   [
+    "assets/slynyrd/S65-03.gif",
+    "198-Natural_Environment.gif"
+   ],
+   [
+    "assets/slynyrd/S65-04.png",
+    "198-Natural_Environment.png"
+   ],
+   [
+    "assets/slynyrd/S65-05.gif",
+    "Tree_Texture.gif"
+   ],
+   [
+    "assets/slynyrd/S65-06.gif",
+    "199-Buildings.gif"
+   ],
+   [
+    "assets/slynyrd/S65-07.png",
+    "Building_Overlap.png"
+   ],
+   [
+    "assets/slynyrd/S65-08.png",
+    "200-Urban_Environment_Blur.png"
+   ],
+   [
+    "assets/slynyrd/S65-09.png",
+    "Town_Mockup_2.png"
+   ],
+   [
+    "assets/slynyrd/S65-10.png",
+    "Micro_Tut_23_Blur.png"
+   ],
+   [
+    "assets/slynyrd/S65-11.png",
+    "Micro_Tut_Idle_Blur.png"
+   ]
+  ],
+  "tags": "Intro Specs of Inspiration Character sprites Touching Grass Buildings Urban Environment Bonus Micro Tutorials Final Thoughts Resources",
+  "exercise": "Build a street, lawn and actor with a limited palette. Check surface transitions."
+ },
+ {
+  "code": "P01",
+  "title": "Starting a sprite",
+  "original": "1 - An Absolute Beginner’s Guide",
+  "page": "https://saint11.art/pixel_art_articles/article1",
+  "images": [
+   [
+    "assets/pedro/P03-01.png",
+    "new_sprite.png"
+   ],
+   [
+    "assets/pedro/P03-02.png",
+    "workspace.png"
+   ],
+   [
+    "assets/pedro/P03-03.png",
+    "tools.png"
+   ],
+   [
+    "assets/pedro/P03-04.png",
+    "export_file.png"
+   ],
+   [
+    "assets/pedro/P03-05.png",
+    "resize.png"
+   ],
+   [
+    "assets/pedro/P03-06.png",
+    "step1.png"
+   ],
+   [
+    "assets/pedro/P03-07.png",
+    "jaggies.png"
+   ],
+   [
+    "assets/pedro/P03-08.png",
+    "pixel_perfect.png"
+   ],
+   [
+    "assets/pedro/P03-09.png",
+    "step2.png"
+   ],
+   [
+    "assets/pedro/P03-10.png",
+    "step3.png"
+   ],
+   [
+    "assets/pedro/P03-11.png",
+    "hues1.png"
+   ],
+   [
+    "assets/pedro/P03-12.png",
+    "hues2.png"
+   ],
+   [
+    "assets/pedro/P03-13.png",
+    "step4.png"
+   ],
+   [
+    "assets/pedro/P03-14.png",
+    "orphan.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Draw an object at final size. Compare native and working zoom."
+ },
+ {
+  "code": "P02",
+  "title": "Cluster sketching",
+  "original": "2 - Cluster Sketching and Painting",
+  "page": "https://saint11.art/pixel_art_articles/article2",
+  "images": [
+   [
+    "assets/pedro/P04-01.png",
+    "clusters.png"
+   ],
+   [
+    "assets/pedro/P04-02.png",
+    "cookie.png"
+   ],
+   [
+    "assets/pedro/P04-03.png",
+    "skull.png"
+   ],
+   [
+    "assets/pedro/P04-04.png",
+    "step1.png"
+   ],
+   [
+    "assets/pedro/P04-05.png",
+    "step2.png"
+   ],
+   [
+    "assets/pedro/P04-06.png",
+    "new_layer.png"
+   ],
+   [
+    "assets/pedro/P04-07.png",
+    "jaggies.png"
+   ],
+   [
+    "assets/pedro/P04-08.png",
+    "jaggies_fix.png"
+   ],
+   [
+    "assets/pedro/P04-09.png",
+    "step3.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Block in volume and refine only edges describing form."
+ },
+ {
+  "code": "P03",
+  "title": "Animation in Aseprite",
+  "original": "3 - A Basic Aseprite Animation",
+  "page": "https://saint11.art/pixel_art_articles/article3",
+  "images": [
+   [
+    "assets/pedro/P05-01.gif",
+    "breakdown.gif"
+   ],
+   [
+    "assets/pedro/P05-02.png",
+    "timeline.png"
+   ],
+   [
+    "assets/pedro/P05-03.png",
+    "preview.png"
+   ],
+   [
+    "assets/pedro/P05-04.png",
+    "straight.png"
+   ],
+   [
+    "assets/pedro/P05-05.png",
+    "pose.png"
+   ],
+   [
+    "assets/pedro/P05-06.png",
+    "frame1.png"
+   ],
+   [
+    "assets/pedro/P05-07.png",
+    "frame2.png"
+   ],
+   [
+    "assets/pedro/P05-08.png",
+    "frames.png"
+   ],
+   [
+    "assets/pedro/P05-09.gif",
+    "bounce.gif"
+   ],
+   [
+    "assets/pedro/P05-10.png",
+    "options.png"
+   ],
+   [
+    "assets/pedro/Squash.gif",
+    "tutorial.gif"
+   ],
+   [
+    "assets/pedro/P05-12.png",
+    "squash.png"
+   ],
+   [
+    "assets/pedro/P05-13.png",
+    "contact.png"
+   ],
+   [
+    "assets/pedro/P05-14.png",
+    "all_frames.png"
+   ],
+   [
+    "assets/pedro/P05-15.gif",
+    "improved_bounce.gif"
+   ],
+   [
+    "assets/pedro/P05-16.gif",
+    "experiment.gif"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Set extremes and inspect the seam. Change one duration without adding a drawing."
+ },
+ {
+  "code": "P04",
+  "title": "Basic shading",
+  "original": "4 - Basic Shading",
+  "page": "https://saint11.art/pixel_art_articles/article4",
+  "images": [
+   [
+    "assets/pedro/P06-01.png",
+    "light_blocking.png"
+   ],
+   [
+    "assets/pedro/P06-02.png",
+    "creepy-dude.png"
+   ],
+   [
+    "assets/pedro/P06-03.png",
+    "glossary.png"
+   ],
+   [
+    "assets/pedro/P06-04.png",
+    "photo.png"
+   ],
+   [
+    "assets/pedro/P06-05.png",
+    "steps.png"
+   ],
+   [
+    "assets/pedro/P06-06.png",
+    "tiny.png"
+   ],
+   [
+    "assets/pedro/P06-07.png",
+    "step1.png"
+   ],
+   [
+    "assets/pedro/P06-08.png",
+    "step2.png"
+   ],
+   [
+    "assets/pedro/P06-09.png",
+    "step3.png"
+   ],
+   [
+    "assets/pedro/P06-10.png",
+    "step4.png"
+   ],
+   [
+    "assets/pedro/P06-11.png",
+    "soft.png"
+   ],
+   [
+    "assets/pedro/P06-12.png",
+    "pillow.png"
+   ],
+   [
+    "assets/pedro/P06-13.png",
+    "flat.png"
+   ],
+   [
+    "assets/pedro/P06-14.png",
+    "space.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Move light around a block and check each plane."
+ },
+ {
+  "code": "P05",
+  "title": "Anti-aliasing and banding",
+  "original": "5 - Anti-Alias and Banding",
+  "page": "https://saint11.art/pixel_art_articles/article5",
+  "images": [
+   [
+    "assets/pedro/P07-01.png",
+    "example.png"
+   ],
+   [
+    "assets/pedro/P07-02.png",
+    "line-intention.png"
+   ],
+   [
+    "assets/pedro/P07-03.png",
+    "simple-line.png"
+   ],
+   [
+    "assets/pedro/P07-04.png",
+    "slope.png"
+   ],
+   [
+    "assets/pedro/P07-05.png",
+    "horns.png"
+   ],
+   [
+    "assets/pedro/P07-06.png",
+    "too-much.png"
+   ],
+   [
+    "assets/pedro/P07-07.png",
+    "too-short.png"
+   ],
+   [
+    "assets/pedro/P07-08.png",
+    "banding.png"
+   ],
+   [
+    "assets/pedro/Shading.gif",
+    "shading.gif"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Inspect a curve at native size. Compare transition pixels with a stray double outline."
+ },
+ {
+  "code": "P06",
+  "title": "Color theory",
+  "original": "6 - Basic Color Theory",
+  "page": "https://saint11.art/pixel_art_articles/article6",
+  "images": [
+   [
+    "assets/pedro/P08-01.png",
+    "hues.png"
+   ],
+   [
+    "assets/pedro/P08-02.png",
+    "saturation.png"
+   ],
+   [
+    "assets/pedro/P08-03.png",
+    "value.png"
+   ],
+   [
+    "assets/pedro/P08-04.png",
+    "temperature.png"
+   ],
+   [
+    "assets/pedro/P08-05.png",
+    "no_shade.png"
+   ],
+   [
+    "assets/pedro/P08-06.png",
+    "photo.png"
+   ],
+   [
+    "assets/pedro/P08-07.png",
+    "hue_shift.png"
+   ],
+   [
+    "assets/pedro/P08-08.png",
+    "monochromatic.png"
+   ],
+   [
+    "assets/pedro/P08-09.png",
+    "analogous.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Build a ramp and verify separation in grayscale."
+ },
+ {
+  "code": "P07",
+  "title": "Line work",
+  "original": "7 - Working with lines",
+  "page": "https://medium.com/pixel-grimoire/how-to-start-making-pixel-art-7-e504bfa4ddf2",
+  "images": [],
+  "tags": "",
+  "exercise": "Clean accidental corners before coloring the line. Compare the curve on both game backgrounds."
+ },
+ {
+  "code": "P08",
+  "title": "Saving and exporting",
+  "original": "8 - Saving and Exporting Pixel Art",
+  "page": "https://medium.com/pixel-grimoire/how-to-start-making-pixel-art-8-eb218a4637dd",
+  "images": [],
+  "tags": "",
+  "exercise": "Keep the layered source. Compare the engine export with an integer zoom preview. Verify the last cell and transparency."
+ },
+ {
+  "code": "B01",
+  "title": "Scaling",
+  "original": "Scaling Pixel Art - Saint11",
+  "page": "https://saint11.art/blog/scaling/",
+  "images": [
+   [
+    "assets/pedro/B01-01.png",
+    "image-1.png"
+   ],
+   [
+    "assets/pedro/B01-02.png",
+    "monitor.png"
+   ],
+   [
+    "assets/pedro/B01-03.png",
+    "scaling-grid.png"
+   ],
+   [
+    "assets/pedro/B01-04.png",
+    "filters.png"
+   ],
+   [
+    "assets/pedro/B01-05.png",
+    "down-and-up.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Compare two integer zooms and a fractional zoom on a diagonal."
+ },
+ {
+  "code": "B02",
+  "title": "3D reference",
+  "original": "Using 3d models as pixel art reference - Saint11",
+  "page": "https://saint11.art/blog/3d-ref/",
+  "images": [
+   [
+    "assets/pedro/B02-01.png",
+    "Ecvv7mKVcAIFtKT.png"
+   ],
+   [
+    "assets/pedro/B02-02.png",
+    "mugs1.png"
+   ],
+   [
+    "assets/pedro/B02-03.gif",
+    "blender_PRB73PXw65-export.gif"
+   ],
+   [
+    "assets/pedro/B02-04.gif",
+    "mugs_wip2.gif"
+   ],
+   [
+    "assets/pedro/B02-05.gif",
+    "mugs_sign.gif"
+   ],
+   [
+    "assets/pedro/B02-06.gif",
+    "Road.Editor_cz130f17Hh.gif"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Block perspective with a simple solid and simplify the contour at final size."
+ },
+ {
+  "code": "B03",
+  "title": "Visual consistency",
+  "original": "Consistency - Saint11",
+  "page": "https://saint11.art/blog/consistency/",
+  "images": [
+   [
+    "assets/pedro/B03-01.jpeg",
+    "celeste.jpg"
+   ],
+   [
+    "assets/pedro/B03-02.png",
+    "guide0.png"
+   ],
+   [
+    "assets/pedro/B03-03.png",
+    "guide2.png"
+   ],
+   [
+    "assets/pedro/B03-04.png",
+    "towerfall.png"
+   ],
+   [
+    "assets/pedro/B03-05.png",
+    "road.png"
+   ],
+   [
+    "assets/pedro/B03-06.png",
+    "scars1.png"
+   ],
+   [
+    "assets/pedro/B03-07.png",
+    "celeste_heart.png"
+   ],
+   [
+    "assets/pedro/B03-08.gif",
+    "bof4.gif"
+   ],
+   [
+    "assets/pedro/B03-09.png",
+    "thin_pixels.png"
+   ],
+   [
+    "assets/pedro/B03-10.gif",
+    "road_slide.gif"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Compare scale, outline and lighting of three objects on one background."
+ },
+ {
+  "code": "B04",
+  "title": "Large pixel art",
+  "original": "Big Pixel Art - Saint11",
+  "page": "https://saint11.art/blog/big-pixel-art/",
+  "images": [
+   [
+    "assets/pedro/B04-01.png",
+    "dungeon_entrance.png"
+   ],
+   [
+    "assets/pedro/B04-02.png",
+    "nanas.png"
+   ],
+   [
+    "assets/pedro/B04-03.png",
+    "mockup1.png"
+   ],
+   [
+    "assets/pedro/B04-04.png",
+    "mockup2.png"
+   ],
+   [
+    "assets/pedro/B04-05.png",
+    "flashback.png"
+   ],
+   [
+    "assets/pedro/B04-06.png",
+    "little-shop.png"
+   ],
+   [
+    "assets/pedro/B04-07.gif",
+    "eileen.gif"
+   ],
+   [
+    "assets/pedro/B04-08.png",
+    "overflow_poster.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Check the thumbnail composition before detailing small surfaces."
+ },
+ {
+  "code": "B05",
+  "title": "Pixel art glossary",
+  "original": "Glossary - Saint11",
+  "page": "https://saint11.art/blog/glossary/",
+  "images": [
+   [
+    "assets/pedro/B05-01.png",
+    "cluster.png"
+   ],
+   [
+    "assets/pedro/B05-02.png",
+    "fade_color.png"
+   ],
+   [
+    "assets/pedro/B05-03.png",
+    "orphan.png"
+   ],
+   [
+    "assets/pedro/B05-04.png",
+    "regular_lines.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Connect each selected term with a visible correction on your sheet."
+ },
+ {
+  "code": "B06",
+  "title": "Daily practice",
+  "original": "Pixel Dailies - Saint11",
+  "page": "https://saint11.art/blog/pixel-dailies/",
+  "images": [
+   [
+    "assets/pedro/B06-01.png",
+    "Dailies01.png"
+   ],
+   [
+    "assets/pedro/B06-02.png",
+    "Dailies02.png"
+   ],
+   [
+    "assets/pedro/B06-03.png",
+    "Dailies03.png"
+   ],
+   [
+    "assets/pedro/B06-04.png",
+    "Dailies04.png"
+   ],
+   [
+    "assets/pedro/B06-05.png",
+    "Dailies05.png"
+   ],
+   [
+    "assets/pedro/B06-06.png",
+    "Dailies06.png"
+   ],
+   [
+    "assets/pedro/B06-07.png",
+    "Dailies07.png"
+   ],
+   [
+    "assets/pedro/B06-08.png",
+    "Dailies08.png"
+   ],
+   [
+    "assets/pedro/B06-09.png",
+    "Dailies09.png"
+   ],
+   [
+    "assets/pedro/B06-10.png",
+    "Dailies10.png"
+   ],
+   [
+    "assets/pedro/B06-11.png",
+    "Dailies11.png"
+   ],
+   [
+    "assets/pedro/B06-12.png",
+    "Dailies12.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Keep dimensions fixed and vary only the subject between studies."
+ },
+ {
+  "code": "B07",
+  "title": "Personal drawing series",
+  "original": "All The Wrong Places - Saint11",
+  "page": "https://saint11.art/blog/wrong-places/",
+  "images": [
+   [
+    "assets/pedro/B07-01.png",
+    "Bear.png"
+   ],
+   [
+    "assets/pedro/B07-02.png",
+    "Fish.png"
+   ],
+   [
+    "assets/pedro/B07-03.png",
+    "Horned_Ghost.png"
+   ],
+   [
+    "assets/pedro/B07-04.png",
+    "Witch.png"
+   ],
+   [
+    "assets/pedro/B07-05.png",
+    "Snake.png"
+   ],
+   [
+    "assets/pedro/B07-06.png",
+    "Merfolk.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Compare negative space and relative character size in two scenes."
+ },
+ {
+  "code": "B08",
+  "title": "Tiny fonts",
+  "original": "Fonts - Saint11",
+  "page": "https://saint11.art/blog/fonts/",
+  "images": [
+   [
+    "assets/pedro/B08-02.png",
+    "minimal4.png"
+   ],
+   [
+    "assets/pedro/B08-03.png",
+    "minimal5.png"
+   ],
+   [
+    "assets/pedro/B08-04.png",
+    "monocons.png"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Check similar letters at interface size and verify required accents."
+ },
+ {
+  "code": "B09",
+  "title": "Very low resolution",
+  "original": "My Thoughts on Very Low Resolution - Saint11",
+  "page": "https://saint11.art/blog/thoughts_on_low_resolution/",
+  "images": [
+   [
+    "assets/pedro/B09-01.png",
+    "image1.png"
+   ],
+   [
+    "assets/pedro/B09-02.png",
+    "image2.png"
+   ],
+   [
+    "assets/pedro/B09-03.png",
+    "image3.png"
+   ],
+   [
+    "assets/pedro/B09-04.gif",
+    "image4.gif"
+   ],
+   [
+    "assets/pedro/B09-05.png",
+    "image5.png"
+   ],
+   [
+    "assets/pedro/B09-06.png",
+    "image6.png"
+   ],
+   [
+    "assets/pedro/B09-07.png",
+    "image7.png"
+   ],
+   [
+    "assets/pedro/B09-08.png",
+    "image8.png"
+   ],
+   [
+    "assets/pedro/B09-09.png",
+    "image9.png"
+   ],
+   [
+    "assets/pedro/B09-10.png",
+    "image10.png"
+   ],
+   [
+    "assets/pedro/B09-11.png",
+    "image11.png"
+   ],
+   [
+    "assets/pedro/B09-12.gif",
+    "image12.gif"
+   ],
+   [
+    "assets/pedro/B09-13.gif",
+    "image13.gif"
+   ],
+   [
+    "assets/pedro/B09-14.png",
+    "image14.png"
+   ],
+   [
+    "assets/pedro/B09-15.gif",
+    "image15.gif"
+   ],
+   [
+    "assets/pedro/B09-16.gif",
+    "image16.gif"
+   ]
+  ],
+  "tags": "",
+  "exercise": "Reduce the pixel budget in stages. Record when the action becomes unreadable."
+ },
+ {
+  "code": "W01",
+  "title": "Autotiling a dirt path",
+  "author": "BorisTheBrave",
+  "original": "Beyond Basic Autotiling",
+  "page": "https://www.boristhebrave.com/2021/09/12/beyond-basic-autotiling/",
+  "images": [
+   [
+    "assets/studies/W01.png",
+    "Painted cells and their grass borders"
+   ]
+  ],
+  "tags": "maps tilesets terrain roads transitions seams curves corners layered borders",
+  "exercise": "Replace a straight stretch with a bend. Check the inside corner and keep grass off the path between adjacent cells."
+ },
+ {
+  "code": "W02",
+  "title": "Elevation and biomes",
+  "author": "Red Blob Games",
+  "original": "Making maps with noise functions",
+  "page": "https://www.redblobgames.com/maps/terrain-from-noise/",
+  "images": [
+   [
+    "assets/studies/W02.png",
+    "An elevation map and its island"
+   ]
+  ],
+  "tags": "maps islands terrain water mountains procedural generation heightmap noise Amit Patel",
+  "exercise": "Raise the sea level on the same height map. Check which paths to the summit flood first."
+ },
+ {
+  "code": "W03",
+  "title": "A platform tileset",
+  "author": "MortMort",
+  "original": "How To Make a Simple Tileset",
+  "page": "https://lospec.com/pixel-art-tutorials/how-to-make-a-simple-tileset-by-mortmort",
+  "images": [
+   [
+    "assets/studies/W03.png",
+    "Nine mossy brick tiles and an assembled platform"
+   ]
+  ],
+  "tags": "Lospec Photoshop side view platforms tileset tiles modular moss bricks",
+  "exercise": "Assemble a four-tile ledge. Insert a middle tile and check that the end caps stay intact."
+ },
+ {
+  "code": "W04",
+  "title": "Repeating lava",
+  "author": "Luke Sadface",
+  "original": "Creating Tiles",
+  "page": "https://lospec.com/pixel-art-tutorials/creating-tiles-by-luke-sadface",
+  "images": [
+   [
+    "assets/studies/W04.png",
+    "One lava tile and a four by four repeat"
+   ]
+  ],
+  "tags": "Lospec lava tile tileset tiles seams tiling texture repeat rocks",
+  "exercise": "Repeat a lava tile four times on each axis. Trace the cracks across the seams and vary the dark centers."
+ },
+ {
+  "code": "W05",
+  "title": "Terrain and objects",
+  "author": "Tiled",
+  "original": "Using Terrains",
+  "page": "https://doc.mapeditor.org/en/stable/manual/terrain/",
+  "images": [
+   [
+    "assets/studies/W05.png",
+    "Terrain before and after the bridge, trees and house"
+   ]
+  ],
+  "tags": "maps tilemap tile layers object layers terrain brush bridge collisions props buildings",
+  "exercise": "Place a bridge above the river. Hide it to check the water underneath. Walk both ways across the visible bridge."
+ },
+ {
+  "code": "W06",
+  "title": "Shorelines on a dual grid",
+  "author": "AdamCYounis",
+  "original": "Pixel Art Class – Top Down Tilesets",
+  "page": "https://www.youtube.com/watch?v=TxyBoDqE6Zo",
+  "images": [
+   [
+    "assets/studies/W06.png",
+    "Land and water samples at grid corners and the resulting coastline"
+   ]
+  ],
+  "tags": "terrain maps tilesets autotiling dual grid grass water coast transitions corners",
+  "exercise": "Turn one interior land point into water. Redraw only the four tiles that touch it. Check the joins along the new inlet."
+ },
+ {
+  "code": "W07",
+  "title": "Landmarks on a world map",
+  "author": "Brandon James Greer",
+  "original": "Tiling a Worldmap in Pyxel Edit (Timelapse/Commentary)",
+  "page": "https://www.youtube.com/watch?v=5f-g87aGbBc",
+  "images": [
+   [
+    "assets/studies/W07.png",
+    "One island before and after adding peaks, a village and a lighthouse"
+   ]
+  ],
+  "tags": "maps worldmap overworld tileset landmark lighthouse island RPG navigation",
+  "exercise": "Hide the dotted trail. At game size, find the village and the lighthouse. Move a tree if either landmark blends into the forest."
+ },
+ {
+  "code": "W08",
+  "title": "Grass that keeps the player visible",
+  "author": "Jason Perry",
+  "original": "Tiling Tiles",
+  "page": "https://finalbossblues.com/tiling-tiles/",
+  "images": [
+   [
+    "assets/studies/W08.png",
+    "The same fox against scattered pixels and softer clusters of grass"
+   ]
+  ],
+  "tags": "FinalBossBlues Final Boss Blues Time Fantasy maps tiles grass texture clusters noise contrast readability",
+  "exercise": "Repeat a grass tile four times in each direction. Move the fox across a seam, then check in grayscale for distracting stripes."
+ },
+ {
+  "code": "W09",
+  "title": "Rooms with a purpose",
+  "author": "Sébastien Bénard",
+  "original": "Building the Level Design of a procedurally generated Metroidvania: a hybrid approach.",
+  "page": "https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-",
+  "images": [
+   [
+    "assets/studies/W09.png",
+    "A five-room plan and a dungeon with a treasure branch off the main route"
+   ]
+  ],
+  "tags": "Dead Cells Motion Twin dungeon level design maps graph procedural generation branching doors treasure",
+  "exercise": "Replace the junction with a second layout. Keep its west, north and east doors aligned. Walk to the chest and back, then reach the exit."
+ },
+ {
+  "code": "W10",
+  "title": "A route through the caves",
+  "author": "Derek Yu",
+  "original": "Spelunky",
+  "page": "https://bossfightbooks.com/products/spelunky-by-derek-yu",
+  "related": [
+   "Darius Kazemi · Spelunky Generator Lessons",
+   "https://tinysubversions.com/spelunkyGen/"
+  ],
+  "images": [
+   [
+    "assets/studies/W10.png",
+    "A mint path through a four-by-four grid with four optional treasure rooms added"
+   ]
+  ],
+  "tags": "maps Darius Kazemi Spelunky generator solution path rooms caves dungeon route procedural generation level design",
+  "exercise": "Cover the brown passages. Follow the main route without opening a chest. Restore the branches and check every return trip."
+ },
+ {
+  "code": "W11",
+  "title": "An isometric workshop",
+  "author": "Brandon James Greer",
+  "original": "Isometric Pixel Art Practice",
+  "page": "https://www.youtube.com/watch?v=A0SvOecD5DM",
+  "images": [
+   [
+    "assets/studies/W11.png",
+    "A diamond footprint with vertical guides and the finished workshop"
+   ]
+  ],
+  "tags": "isometric iso tiles buildings footprint projection map diamond 2:1 corners roof architecture",
+  "exercise": "Hide the roof. Check that the wall bases follow the diamond and the door meets the ground. Restore the roof without moving the base."
+ },
+ {
+  "code": "W12",
+  "title": "An isometric farm kit",
+  "author": "Kenney",
+  "original": "Isometric Miniature Farm",
+  "page": "https://kenney-assets.itch.io/isometric-miniature-farm",
+  "images": [
+   [
+    "assets/studies/W12.png",
+    "Six reusable tiles assembled into a terraced farm by the water"
+   ]
+  ],
+  "tags": "isometric iso maps tilesets modular farm terrain crops water 2:1 diamond elevation",
+  "exercise": "Swap bare soil for crops. Keep the diamond fixed and check the waterline for gaps. Move a tree forward one row and check which plants it hides."
+ }
+]

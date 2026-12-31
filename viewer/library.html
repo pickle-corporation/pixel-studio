@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data:">
+<title>Pixel Studio · Study library</title>
+<style>
+@@CSS@@
+main {width:min(1460px,94%);margin:28px auto}
+#intro {margin:8px 0 22px;color:var(--soft)}
+#filters {display:grid;grid-template-columns:1fr 240px;gap:12px}
+#search {padding:12px 14px}
+#result {margin:18px 0}
+#shelf {display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px}
+#shelf button {text-align:left;background:var(--panel);overflow:hidden;border:1px solid var(--edge);padding:0 0 14px}
+#shelf button:hover{border-color:var(--mint)}
+.thumb {height:158px;display:grid;place-items:center;background:#080e13}
+.thumb img {width:100%;height:158px;object-fit:contain}
+#shelf strong,#shelf small {display:block;margin:10px 14px 0;white-space:normal}
+#shelf strong {height:42px;overflow:hidden}
+#shelf small {font-size:11px;color:var(--mint)}
+dialog {width:min(1050px,95vw);max-height:92dvh;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:16px;padding:24px}
+dialog::backdrop {background:#04080ce6}
+dialog img {display:block;max-width:100%;max-height:58dvh;margin:16px auto;object-fit:contain}
+dialog .between {flex-wrap:wrap}
+dialog p {margin:12px 0;color:var(--soft)}
+#pages {display:flex;align-items:center;justify-content:center;gap:8px}
+#pages button,#close {border:1px solid var(--edge)}
+#more {display:block;margin:24px auto;background:#1a3033;color:var(--mint)}
+@media(max-width:600px){#filters{grid-template-columns:1fr}#shelf{grid-template-columns:1fr 1fr;gap:8px}.thumb,.thumb img{height:110px}#shelf small{font-size:10px}#shelf strong{font-size:12px;height:53px}dialog{padding:10px}}
+@@PIXEL@@
+</style></head>
+<body>@@FOREST@@
+<header><div class="row">@@LOGO@@<div class="project">Library</div></div></header>
+<main><h1>Study library</h1>
+<p id="intro"></p>
+<div id="filters"><input type="search" id="search" placeholder="Search lessons, artists or keywords…" aria-label="Search"><select id="group" aria-label="Collection"><option value="">All collections</option><option value="M">Saint11 · Tutorials</option><option value="P">Saint11 · Getting started</option><option value="B">Saint11 · Articles</option><option value="S">SLYNYRD · Pixelblog</option><option value="W">Pixel Studio · Cards</option></select></div>
+<p class="mono" id="result" aria-live="polite"></p><div id="shelf"></div><button id="more">Load more</button></main>
+<dialog id="detail"><div class="between"><div><small id="author"></small><h2></h2></div><button id="close">Close</button></div>
+<div id="art"></div><div id="pages"><button id="prev">←</button><small id="number"></small><button id="next">→</button></div><p id="exercise"></p>
+<a id="origin" target="_blank" rel="noopener noreferrer">View original ↗</a></dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script></body></html>

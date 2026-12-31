@@ -1,0 +1,17 @@
+{
+  "id": "chest",
+  "kind": "objects",
+  "title": "Treasure chest",
+  "size": [
+    96,
+    96
+  ],
+  "volume": {
+    "model": "sources/volumes/chest.json",
+    "finish": {
+      "type": "chest",
+      "file": "sources/materials/chest.json"
+    },
+    "engine": "both"
+  }
+}

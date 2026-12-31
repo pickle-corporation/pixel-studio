@@ -1,0 +1,53 @@
+<section id="volumeLab" hidden>
+  <div class="between volTitle">
+    <div>
+      <h1 id="volName"></h1>
+      <small id="volSpecs"></small>
+    </div>
+    <div class="row">
+      <button id="volSnap" aria-pressed="false">Key poses</button
+      ><button id="volPivot" aria-pressed="false">Pivot</button>
+      <select id="volBg" aria-label="Background">
+        <option value="night">Night</option>
+        <option value="checks">Checkerboard</option>
+        <option value="sand">Sand</option>
+      </select>
+    </div>
+  </div>
+  <div id="volViews"></div>
+  <div id="volPanel">
+    <div class="volControl">
+      <button id="volSpin">Rotate</button><label for="volYaw">Rotation</label
+      ><input id="volYaw" type="range" min="0" max="359" step="1" /><output
+        for="volYaw"
+        id="volDegrees"
+      ></output>
+    </div>
+    <div class="volControl" id="volHinge">
+      <button id="volOpen">Open</button><label for="volAngle">Hinge</label
+      ><input id="volAngle" type="range" min="0" step="1" /><output
+        for="volAngle"
+        id="volOpening"
+      ></output>
+    </div>
+  </div>
+  <div class="between volNav">
+    <small id="volHint"></small>
+    <div class="row">
+      <select id="volSpeed" aria-label="Speed">
+        <option value=".25">¼×</option>
+        <option value=".5">½×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+      </select>
+      <button id="volReset">Reset view</button>
+    </div>
+  </div>
+  <div id="volStrip"></div>
+  <div class="between volTools">
+    <label for="volOutput">Views and PNG</label>
+    <select id="volOutput" aria-label="Export version"></select>
+    <select id="volPart" aria-label="Visible part"></select>
+    <button id="volSave">Pose PNG</button>
+  </div>
+</section>

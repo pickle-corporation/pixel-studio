@@ -1,0 +1,55 @@
+{
+  "id": "forest",
+  "title": "Rowan in the Forest",
+  "kind": "scenes",
+  "size": [
+    1664,
+    832
+  ],
+  "panorama": {
+    "layers": [
+      {
+        "name": "Horizon",
+        "file": "sources/planes/Horizon.png"
+      },
+      {
+        "name": "Road",
+        "file": "sources/planes/Road.png"
+      },
+      {
+        "name": "Street lamp",
+        "file": "sources/planes/Streetlamp.png"
+      },
+      {
+        "name": "Oaks",
+        "file": "sources/planes/Oaks.png"
+      },
+      {
+        "name": "Undergrowth",
+        "file": "sources/planes/Undergrowth.png"
+      }
+    ],
+    "selected": "b",
+    "comparison": "sources/walker/poses.json",
+    "surface": "sources/planes/Surfaces.png",
+    "fill": "sources/planes/Clearing.png",
+    "light": [
+      499,
+      394
+    ],
+    "moon": 1105,
+    "camera": 34,
+    "route": {
+      "start": [
+        799,
+        811
+      ],
+      "horizon": 418,
+      "scale": 2.72,
+      "depth": 1.86,
+      "cycles": 11,
+      "shift": 319,
+      "bend": 45
+    }
+  }
+}

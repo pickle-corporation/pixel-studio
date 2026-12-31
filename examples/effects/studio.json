@@ -1,0 +1,12 @@
+{
+  "version": 5,
+  "title": "Effects",
+  "effectBackdrop": "sources/images/dock.png",
+  "resources": [
+    "assets/effects/arcane.json",
+    "assets/effects/sparks.json",
+    "assets/effects/impact.json",
+    "assets/effects/smoke.json",
+    "assets/effects/rain.json"
+  ]
+}

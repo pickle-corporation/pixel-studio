@@ -1,0 +1,1466 @@
+{
+  "moves/arrow-shot": {
+    "slot": 0,
+    "best": 25,
+    "frames": 58,
+    "sha256": "31f06399781829defb3aeadf3be1ff90989645dbee1578b8fc8c59c83ec1f48a"
+  },
+  "moves/dash-strike": {
+    "slot": 1,
+    "best": 8,
+    "frames": 70,
+    "sha256": "9317af4c426382be9ec965d456e2361481a204c1a313dd2a8c2794bef265a40a"
+  },
+  "moves/earth-stomp": {
+    "slot": 2,
+    "best": 14,
+    "frames": 105,
+    "sha256": "3fe218fdd97908d4426ad82649a4bc3a122e9c37ca2196c8ba3f2d91d898db1c"
+  },
+  "moves/fireball-throw": {
+    "slot": 3,
+    "best": 48,
+    "frames": 205,
+    "sha256": "0b5e70d0d148245ee266c1d94fafbaf0ea8e0fc781a3f8e082eb25593ea98734"
+  },
+  "moves/ground-pound": {
+    "slot": 4,
+    "best": 19,
+    "frames": 116,
+    "sha256": "379461552ec8c71a43d5078506d2d3df0fc5c78c99c43f76498a0a4bad0e5c92"
+  },
+  "moves/holy-smite": {
+    "slot": 5,
+    "best": 18,
+    "frames": 85,
+    "sha256": "8fbad2f4afe9c3dd1f6c1174fe6b99c28bb8d89bdd1043608152859d64eed2e9"
+  },
+  "moves/ice-lance-throw": {
+    "slot": 6,
+    "best": 40,
+    "frames": 131,
+    "sha256": "3de4b2ba1cb5134c968071986f2a8de05322139f9d5d3d9dce563bb55003fb90"
+  },
+  "moves/lightning-call": {
+    "slot": 7,
+    "best": 24,
+    "frames": 91,
+    "sha256": "0a6d7dbd99a0b0e0f57df2f42c501a1b85174f5dba3cec8a9df7ada3f050b2f2"
+  },
+  "moves/meteor-call": {
+    "slot": 8,
+    "best": 62,
+    "frames": 194,
+    "sha256": "f1c8db49090b80470ec921cfdfa7623c0a483457ade9d2620ec6f39f9e8b61aa"
+  },
+  "moves/pistol-shots": {
+    "slot": 9,
+    "best": 21,
+    "frames": 79,
+    "sha256": "8575b299df0df0ee8c450ee9935c5220d06852c05551d10dbf7a04917fefdf7b"
+  },
+  "moves/rocket-launcher": {
+    "slot": 10,
+    "best": 41,
+    "frames": 198,
+    "sha256": "234d62d5e5242064216097db7637da08d0a0af4e97dd5bb273613edbca2df3e8"
+  },
+  "moves/sword-combo": {
+    "slot": 11,
+    "best": 42,
+    "frames": 90,
+    "sha256": "bc2bb41f04ad3fbc4f9e7e920de1fafd689afa4ed4e6718a1719fbfa9d0b86b0"
+  },
+  "fire/brazier": {
+    "slot": 12,
+    "best": 4,
+    "frames": 90,
+    "sha256": "975d64956548a48ffeecda97dca328cafde9aedc32b694d2ab43bd13dd58b8f4"
+  },
+  "fire/campfire": {
+    "slot": 13,
+    "best": 65,
+    "frames": 90,
+    "sha256": "56b06ab8e9657799dd0b54e188b5f75bf23007045b38656bc77137ceee6716b4"
+  },
+  "fire/candle": {
+    "slot": 14,
+    "best": 77,
+    "frames": 120,
+    "sha256": "5309d2e005b71e0335477b0ddbcdbfaf6231974ab07ce03c20ddc89df664d612"
+  },
+  "fire/fire-breath": {
+    "slot": 15,
+    "best": 34,
+    "frames": 45,
+    "sha256": "58e1dff9e6a4e14ed85cf2dab9d1efeb4becf3bf6ea7bf228e0531e300032397"
+  },
+  "fire/fire-ring": {
+    "slot": 16,
+    "best": 24,
+    "frames": 118,
+    "sha256": "418812b6c65a1b6e45c1c6dee9e9ed4127ff612dfc8002e4ad3f2ed689ca33b6"
+  },
+  "fire/fire-tornado": {
+    "slot": 17,
+    "best": 30,
+    "frames": 60,
+    "sha256": "2f756f40ddf3ad53f9ffeea8e0e832f1b2508fa64856e8f612c6c636019e50ad"
+  },
+  "fire/fireball": {
+    "slot": 18,
+    "best": 16,
+    "frames": 36,
+    "sha256": "4e97137beb9f62d0aeaffa01136e3cfe31b59b8b89300f4d3ff37bdae2558780"
+  },
+  "fire/flame-pillar": {
+    "slot": 19,
+    "best": 19,
+    "frames": 151,
+    "sha256": "d633685a0e4dfbb4b9d4b545f473d18d6d2360bd40f11655f63a508e270a4d76"
+  },
+  "fire/flamethrower": {
+    "slot": 20,
+    "best": 34,
+    "frames": 48,
+    "sha256": "29f69ac9610b16bb3f23af545afcb7a28f9d11f9415cf62906b775b2e05bd3e1"
+  },
+  "fire/meteor": {
+    "slot": 21,
+    "best": 19,
+    "frames": 151,
+    "sha256": "84b1c115ab4f338565db08ffa958e70bfa8470318f1e9202ced88fa51a7496f4"
+  },
+  "fire/spirit-flame": {
+    "slot": 22,
+    "best": 75,
+    "frames": 90,
+    "sha256": "20b57aa8c594e116b6e08143f2bc9043a7feafd691f0c3bea254d29e717d7bfe"
+  },
+  "fire/torch": {
+    "slot": 23,
+    "best": 19,
+    "frames": 60,
+    "sha256": "ea131789845aa73ad9faa1bdcf3626c4f6e27fb8ee53c17ddc939e61313c2bef"
+  },
+  "explosions/barrel-explosion": {
+    "slot": 24,
+    "best": 30,
+    "frames": 157,
+    "sha256": "b2e94675edfcd7580e293398320edfaae9253a9ec291d67f549533014910f0ff"
+  },
+  "explosions/big-explosion": {
+    "slot": 25,
+    "best": 11,
+    "frames": 217,
+    "sha256": "7b2d00386f05db80241ad1e2c2aab30d74ca56822c3f49ffb94a3fd3ae4ac7e8"
+  },
+  "explosions/cartoon-pow": {
+    "slot": 26,
+    "best": 1,
+    "frames": 33,
+    "sha256": "29115d755634c42570ee6724625419eff15c60a8419a1d063ac19482f870f4b9"
+  },
+  "explosions/dirt-explosion": {
+    "slot": 27,
+    "best": 27,
+    "frames": 109,
+    "sha256": "c13cac3843f6b8683088a757d8a68420a7988dc3fc8f6514b5a5408217471a52"
+  },
+  "explosions/firework-burst": {
+    "slot": 28,
+    "best": 13,
+    "frames": 109,
+    "sha256": "332c21456b88e98da972419e89fea26537f7bc54850639324f1e0cc270b5c085"
+  },
+  "explosions/firework-rocket": {
+    "slot": 29,
+    "best": 32,
+    "frames": 115,
+    "sha256": "15ebcb42ecfde08fe1404ff218b683f0c7b892e2833c1a73f4dddca5d2ff14f9"
+  },
+  "explosions/grenade": {
+    "slot": 30,
+    "best": 51,
+    "frames": 127,
+    "sha256": "40a34bbc18f1d5bbdf9ae14a0b579aff715bc4cba26753bee920aa52ce654c03"
+  },
+  "explosions/implosion": {
+    "slot": 31,
+    "best": 31,
+    "frames": 51,
+    "sha256": "5102754aa28119346a8d68c521431dc4a7d01a8dc10d806fbb7c0005aadf8bbc"
+  },
+  "explosions/nuke": {
+    "slot": 32,
+    "best": 0,
+    "frames": 271,
+    "sha256": "53902b48593359a2cf7774db7922c7dd5125f92fbf1a8036ff08a85916338bd9"
+  },
+  "explosions/plasma-explosion": {
+    "slot": 33,
+    "best": 0,
+    "frames": 52,
+    "sha256": "6d3f9a84bc7cc6cb11a352e0ed10e09e5e11b63ab8a1a19ea3ce1419c4c2b99e"
+  },
+  "explosions/small-explosion": {
+    "slot": 34,
+    "best": 6,
+    "frames": 163,
+    "sha256": "fa4a0303ad827bcfe92696241cd4764f07146599ed99dd6448dc2eb4b250a25e"
+  },
+  "explosions/smoke-bomb": {
+    "slot": 35,
+    "best": 89,
+    "frames": 151,
+    "sha256": "77d6cb37aaf65ae16acfc069ade6e5c7bb6ed1742ec10d306063e2c60d7c99b6"
+  },
+  "water/bubbles": {
+    "slot": 36,
+    "best": 85,
+    "frames": 120,
+    "sha256": "543e6ac57d20de1b56448baff7c21429780f55e1b6848f4596fd7524481ea6df"
+  },
+  "water/drip": {
+    "slot": 37,
+    "best": 46,
+    "frames": 48,
+    "sha256": "29e0746fcc23782dad519e303de464a9c095501f9f3e93203d4d936863d568f4"
+  },
+  "water/fountain": {
+    "slot": 38,
+    "best": 3,
+    "frames": 60,
+    "sha256": "3bfbe6c2a08a79765cd15022b5e2be7a2470722518427bcaa20a5d79d76f3853"
+  },
+  "water/geyser": {
+    "slot": 39,
+    "best": 62,
+    "frames": 151,
+    "sha256": "4681cdcec874d09db804f70d36e88e8845cea7c820c20e839cae30d3b38f5141"
+  },
+  "water/rain-splash": {
+    "slot": 40,
+    "best": 23,
+    "frames": 72,
+    "sha256": "c596bce08a61d8c1fdfcac511c9319e0b4c7e79ca6f3be91598ca45b186890a5"
+  },
+  "water/ripples": {
+    "slot": 41,
+    "best": 6,
+    "frames": 60,
+    "sha256": "925052c9719d11e41830d5748733f6c4ee2761f45d4e8e061f5f76a261f89a12"
+  },
+  "water/splash": {
+    "slot": 42,
+    "best": 9,
+    "frames": 76,
+    "sha256": "4634099996ed54c6436ff6854c33448b7af301b5f16f90aab35ba3cbbe7717a3"
+  },
+  "water/water-jet": {
+    "slot": 43,
+    "best": 21,
+    "frames": 30,
+    "sha256": "56490a280227a678a78ac91ff49f7edb45edaf0242fafbf866461dd6223093ce"
+  },
+  "water/water-orb": {
+    "slot": 44,
+    "best": 56,
+    "frames": 90,
+    "sha256": "f42c6212d89435cda47da89eb8f9d021677964c608b2ccd4c3fe117ed5ca644e"
+  },
+  "water/waterfall": {
+    "slot": 45,
+    "best": 8,
+    "frames": 60,
+    "sha256": "4e55061ef4155386f55d9b8b4122d574efd6c18ce66d930e31e031dad3385b1c"
+  },
+  "water/wave-crash": {
+    "slot": 46,
+    "best": 37,
+    "frames": 97,
+    "sha256": "70ce1968e7a2f23812633ec831a5065653e074b466a21254e0baa3cbd3ddd00f"
+  },
+  "water/whirlpool": {
+    "slot": 47,
+    "best": 38,
+    "frames": 90,
+    "sha256": "4ef0b3e7b03554b1fe383f1a19b34a0024c4fa453b48f1664be1e1f28aa6666e"
+  },
+  "ice/blizzard-vortex": {
+    "slot": 48,
+    "best": 5,
+    "frames": 60,
+    "sha256": "d99070ae8fd69ad1c65efd83004876d283c2f659df7c0978f38569382cfabdea"
+  },
+  "ice/freeze": {
+    "slot": 49,
+    "best": 76,
+    "frames": 121,
+    "sha256": "9040d0ca8b93255392282ffe8c061f272477ecaae299bed9467960838e33ebc8"
+  },
+  "ice/frost-breath": {
+    "slot": 50,
+    "best": 27,
+    "frames": 36,
+    "sha256": "814a09fb5ace310e6a1ec82b928c8bc187161e0236f4136ce9c1e259df3fe73e"
+  },
+  "ice/frost-nova": {
+    "slot": 51,
+    "best": 13,
+    "frames": 103,
+    "sha256": "4098bd5d32dcffc1c339ff46e3c5c4b0ccaabaaf3eba407fc64425dd2234de8d"
+  },
+  "ice/ice-crystal": {
+    "slot": 52,
+    "best": 3,
+    "frames": 90,
+    "sha256": "177026f1cc5cc0a54cf0f57c32d0eeda8c905053c731c4ce9b9dc74ad4447434"
+  },
+  "ice/ice-lance": {
+    "slot": 53,
+    "best": 22,
+    "frames": 24,
+    "sha256": "093e0e68d9b0718abe6760482d824b1715d37155e19a560459f650532a03afe9"
+  },
+  "ice/ice-shatter": {
+    "slot": 54,
+    "best": 21,
+    "frames": 85,
+    "sha256": "b73328432eebb94877b6030c39e4f3d9a2e925ae07f7ea73e25f0e54e2036e23"
+  },
+  "ice/ice-spikes": {
+    "slot": 55,
+    "best": 43,
+    "frames": 91,
+    "sha256": "3c8f264aeb8423c52327f6ffa7333080fff0a6b276b60f9704ebbe296e2175ac"
+  },
+  "ice/icicle-fall": {
+    "slot": 56,
+    "best": 29,
+    "frames": 79,
+    "sha256": "3189fd0c76f7183761ad478570efb2323d3fa068d3aa035770e0c85795c60ae6"
+  },
+  "ice/snowflake-burst": {
+    "slot": 57,
+    "best": 5,
+    "frames": 97,
+    "sha256": "90421441ff69c67ba7dfe31f4b730dc5cc0e43d19f2146f491463efa3f64d9e8"
+  },
+  "lightning/ball-lightning": {
+    "slot": 58,
+    "best": 62,
+    "frames": 120,
+    "sha256": "043f55830c1a039c976bc4748d56ab732fb6e277837e4eaf2f7826cbbc5a21be"
+  },
+  "lightning/chain-lightning": {
+    "slot": 59,
+    "best": 10,
+    "frames": 55,
+    "sha256": "e04a0931b9b6fe83f5145854578fb4d5b4ec875966a9d6100c082320d88cfd96"
+  },
+  "lightning/charge-up": {
+    "slot": 60,
+    "best": 49,
+    "frames": 82,
+    "sha256": "93f4be16746e860b7dac3d7d353fe7f7347ab4c4405bcf3a26be07a04f66b63e"
+  },
+  "lightning/electrified": {
+    "slot": 61,
+    "best": 4,
+    "frames": 60,
+    "sha256": "6d0a5720dc0f7ff310eb89a1b5cce9baede92d7c22c921571798f4cf349d1c65"
+  },
+  "lightning/lightning-strike": {
+    "slot": 62,
+    "best": 23,
+    "frames": 91,
+    "sha256": "310436c489ab515c8788ca2231c129896f576ee6e0454c428de2d9dd2dcf9400"
+  },
+  "lightning/plasma-ball": {
+    "slot": 63,
+    "best": 35,
+    "frames": 90,
+    "sha256": "a3a0c9fa0804e17eaa0f36079f99e4be9400e49914a4d1adec829bd8be094b23"
+  },
+  "lightning/spark-arc": {
+    "slot": 64,
+    "best": 42,
+    "frames": 60,
+    "sha256": "fb86c0de7a56663d8750c650b5276b3f052b1f80b179405a145d10ed31aa8ffd"
+  },
+  "lightning/storm-cloud": {
+    "slot": 65,
+    "best": 52,
+    "frames": 90,
+    "sha256": "c9127ccec5abe2d7d2fc845da835cea0b4312611f2bf010427f3c82adb579d4b"
+  },
+  "lightning/tesla-coil": {
+    "slot": 66,
+    "best": 14,
+    "frames": 72,
+    "sha256": "b4100f926021a93e5967374d85904315987282f43c933fe6897fec10974b4d2d"
+  },
+  "lightning/thunderclap": {
+    "slot": 67,
+    "best": 5,
+    "frames": 58,
+    "sha256": "642d08d6ccf0243f349f9c07821bdbe38263747ad90fd8b834c405493b6a70e0"
+  },
+  "lightning/zap-hit": {
+    "slot": 68,
+    "best": 2,
+    "frames": 28,
+    "sha256": "4fc0912891d16c0d767ebb3deb80020d4d33bb2d6e5ad375d59bab7ae244d0e9"
+  },
+  "scifi/emp-blast": {
+    "slot": 69,
+    "best": 15,
+    "frames": 97,
+    "sha256": "d9d5dccec32c4ef2a5866a480b84204c0a32e6854844d9f39552f2cf6ca764d3"
+  },
+  "scifi/energy-core": {
+    "slot": 70,
+    "best": 39,
+    "frames": 72,
+    "sha256": "6e787aa73b3ec2bdbb50de3e42e8d7de76cebc079e2a7952ddcbdfa7cbd3b3a7"
+  },
+  "scifi/force-field": {
+    "slot": 71,
+    "best": 16,
+    "frames": 72,
+    "sha256": "887cb7f34b8e23d27cf5d1e87b392e781d37a149c303ba88e1f9899a9b250b0b"
+  },
+  "scifi/glitch": {
+    "slot": 72,
+    "best": 55,
+    "frames": 72,
+    "sha256": "13b62d2fa15fe52ec58608e7c321cb249ba390079aca8e51a6724212803a6338"
+  },
+  "scifi/hologram": {
+    "slot": 73,
+    "best": 77,
+    "frames": 120,
+    "sha256": "9b60e7ec68fb2412476e15b5b3c3b533da840adcf099cd45ab994f8adbc1c732"
+  },
+  "scifi/jetpack": {
+    "slot": 74,
+    "best": 45,
+    "frames": 60,
+    "sha256": "2ad26557f9abe50ac8131d202684718add82098076d94da7a0fa3b6b1c344dbe"
+  },
+  "scifi/laser-grid": {
+    "slot": 75,
+    "best": 38,
+    "frames": 90,
+    "sha256": "2dba1122d45487a9d9cd34edf8dbb920083de8ec04cb9c87cfbde355c6664521"
+  },
+  "scifi/scanner": {
+    "slot": 76,
+    "best": 15,
+    "frames": 96,
+    "sha256": "2404f5259d2853750ca255557d346a2b5c687ed42305854bebb158479509b6fa"
+  },
+  "scifi/teleporter-pad": {
+    "slot": 77,
+    "best": 47,
+    "frames": 72,
+    "sha256": "f3bf9624fa07f4974f3ce7adf04bd8653372b7cb0cfb2d3efc97454e8c814a2b"
+  },
+  "scifi/tractor-beam": {
+    "slot": 78,
+    "best": 78,
+    "frames": 90,
+    "sha256": "43cf97451a4f1425e4c27d4d3032e4ed231be39fc1b7379cf926c47b225423a0"
+  },
+  "scifi/warp-in": {
+    "slot": 79,
+    "best": 12,
+    "frames": 91,
+    "sha256": "6b0bd8c2c8dd89e480a6ea48653e991b9e380f468c0e6069fc02ed1f8eb90852"
+  },
+  "scifi/warp-out": {
+    "slot": 80,
+    "best": 13,
+    "frames": 79,
+    "sha256": "6c9be5f7ceb4a6c38d989d3c64df105ea039db068c04614099a6e0f078e51542"
+  },
+  "melee/claw-swipe": {
+    "slot": 81,
+    "best": 4,
+    "frames": 28,
+    "sha256": "b59473ca4c41b374ce311bcdf583de0677e27bdba8dde08dedbff6b1c515d2a2"
+  },
+  "melee/dagger-flurry": {
+    "slot": 82,
+    "best": 13,
+    "frames": 30,
+    "sha256": "0934f1ec2f2ec1fb8d92c73af9f00edf23040cf2874c6c1db3e875a9a712b197"
+  },
+  "melee/double-slash": {
+    "slot": 83,
+    "best": 5,
+    "frames": 25,
+    "sha256": "4c6cbf1168a5feabdd02616c36c90976f2f11d930b30a1069b7c9419fae818aa"
+  },
+  "melee/hammer-smash": {
+    "slot": 84,
+    "best": 10,
+    "frames": 61,
+    "sha256": "29956447d0592bf7ca987bc1972292fdbbb9ae5c59e52937a682d661f164a913"
+  },
+  "melee/heavy-cleave": {
+    "slot": 85,
+    "best": 11,
+    "frames": 58,
+    "sha256": "b50782ac6382abcba8c3704b01cada65bd4a9218bdfe083f6b8c8a187be1fe5c"
+  },
+  "melee/scythe-reap": {
+    "slot": 86,
+    "best": 12,
+    "frames": 64,
+    "sha256": "92aad6278bcc37949bfc05a080f23128a05142dae4c1c17801e81ef04ff516ca"
+  },
+  "melee/spear-sweep": {
+    "slot": 87,
+    "best": 4,
+    "frames": 46,
+    "sha256": "551fb070d710484da9ac47ae4efc957c36a9fdfc0b68baa995fd749ae49617d5"
+  },
+  "melee/spin-slash": {
+    "slot": 88,
+    "best": 6,
+    "frames": 25,
+    "sha256": "2f587ba7a3b92d9976dcda84b557375fe6fe4d09a55f0e4dc04434d4cb43d1ed"
+  },
+  "melee/sword-slash": {
+    "slot": 89,
+    "best": 2,
+    "frames": 24,
+    "sha256": "814f266652359a116e3dfaa76804ffb18fb0742c490707fed348043ef2e68e8f"
+  },
+  "melee/thrust": {
+    "slot": 90,
+    "best": 3,
+    "frames": 24,
+    "sha256": "d40cf015e9d2404fceab777efe260ff21a108924082f63b18447cc7eba5e5387"
+  },
+  "melee/uppercut": {
+    "slot": 91,
+    "best": 3,
+    "frames": 27,
+    "sha256": "e2d5d6269cd7665e17d45686aea2e96356215a8ccecf37efff44f5fe6bb21857"
+  },
+  "melee/whip-crack": {
+    "slot": 92,
+    "best": 7,
+    "frames": 27,
+    "sha256": "0edc110797cc79528ff73b04338c4b12410ed65ac069feef1d24d3639170bb8b"
+  },
+  "impacts/blunt-hit": {
+    "slot": 93,
+    "best": 0,
+    "frames": 28,
+    "sha256": "78fbdee3fde0f72c2d3e367bdca555d3c972e781d9d00b90492f0d9eaa3275ca"
+  },
+  "impacts/bullet-impact": {
+    "slot": 94,
+    "best": 0,
+    "frames": 43,
+    "sha256": "7f053454ced14173af4415b2e61162c5a098943f49e2292bf19ac8fa6685a1d0"
+  },
+  "impacts/crit-hit": {
+    "slot": 95,
+    "best": 0,
+    "frames": 28,
+    "sha256": "5fb18be09bf7ee159ac18c599c6a966588a3525950b64f0fe806ba12d83a3e42"
+  },
+  "impacts/ground-slam": {
+    "slot": 96,
+    "best": 0,
+    "frames": 97,
+    "sha256": "4a8959bcb9531461f8be44ff3676d9aafc61d5d1fafd221ab3940d632377b0c6"
+  },
+  "impacts/heavy-landing": {
+    "slot": 97,
+    "best": 8,
+    "frames": 49,
+    "sha256": "03ab9548b3d78cb23c4bf688e73899a526fdccca4ed23e8d21e6ff98287ec2f1"
+  },
+  "impacts/hit-flash": {
+    "slot": 98,
+    "best": 0,
+    "frames": 16,
+    "sha256": "4ecdee4d59fca3544d9008c7f2784573313395c67521d27446831ce487ad4627"
+  },
+  "impacts/hit-spark": {
+    "slot": 99,
+    "best": 0,
+    "frames": 16,
+    "sha256": "c593967b99661fb8876f9196e34a09d774d09eba28d4f24bffb856847fea61b6"
+  },
+  "impacts/impact-frame": {
+    "slot": 100,
+    "best": 1,
+    "frames": 10,
+    "sha256": "cd12b3d45a830cb7cbcb1cfc82ebc4c4ae180d545a891a51b768984eb8081b09"
+  },
+  "impacts/parry": {
+    "slot": 101,
+    "best": 0,
+    "frames": 31,
+    "sha256": "d6905cedd6605aeccb19159337e90e1fe7768e1ec5d281e18c7e9b679ccf5af5"
+  },
+  "impacts/ricochet": {
+    "slot": 102,
+    "best": 2,
+    "frames": 34,
+    "sha256": "f7700b87e19194b3722ba6c324d9093f6a8dcb58fd00af4d719748c92c9508fe"
+  },
+  "impacts/shield-block": {
+    "slot": 103,
+    "best": 0,
+    "frames": 34,
+    "sha256": "af39da1551e8780caf0fe4d72547a18601430e1c0d21a2a5bbff7c27bdbdcaf7"
+  },
+  "projectiles/arrow": {
+    "slot": 104,
+    "best": 10,
+    "frames": 18,
+    "sha256": "a19d422a28cb48da7c3008a2baed438e3b8852a08be3b1878b8ec7c3e006cd0d"
+  },
+  "projectiles/bullet-tracer": {
+    "slot": 105,
+    "best": 6,
+    "frames": 18,
+    "sha256": "f44aee32fd6b3d0d6d42f73ff23fbac6167bf8016e018ae6293b3a7d66b9737b"
+  },
+  "projectiles/cannonball": {
+    "slot": 106,
+    "best": 35,
+    "frames": 115,
+    "sha256": "22d3f8fa03c0e6b17184660dea10fe8b801d7b25571e46f690092d7a37b4b8a9"
+  },
+  "projectiles/energy-disc": {
+    "slot": 107,
+    "best": 0,
+    "frames": 15,
+    "sha256": "4ef5d0d3c90d05a646b943ab664f89e3138854e826a9dea945cfe7c9d7c440d2"
+  },
+  "projectiles/flare": {
+    "slot": 108,
+    "best": 26,
+    "frames": 151,
+    "sha256": "b3551da3b0b5d548c53b89897dd5a1e1da57d1227dbab3acad62c516022bc63a"
+  },
+  "projectiles/homing-missile": {
+    "slot": 109,
+    "best": 41,
+    "frames": 115,
+    "sha256": "801c8cd918c725dfde8c78d543ca4e8a577beb49fb92c01c17b1203d12fb8515"
+  },
+  "projectiles/laser-bolt": {
+    "slot": 110,
+    "best": 9,
+    "frames": 15,
+    "sha256": "8a792a2e671e24184e45a9675026f6c136b9b1b1ee988ee3c53e6081c8c4fd18"
+  },
+  "projectiles/magic-missile": {
+    "slot": 111,
+    "best": 25,
+    "frames": 58,
+    "sha256": "0ef5f04140c541bfa4c090bfb65e18874db106467929120f41bb1a91b6abb092"
+  },
+  "projectiles/muzzle-pistol": {
+    "slot": 112,
+    "best": 0,
+    "frames": 55,
+    "sha256": "599b3156cd98c8108bc1fede864cccc45817ceb0fe256153b00fe863ddbc5be6"
+  },
+  "projectiles/muzzle-shotgun": {
+    "slot": 113,
+    "best": 0,
+    "frames": 97,
+    "sha256": "2aafc54ccbb287bb5cc290a228e091e0add16d00b0fa2616a71427cfb06da51b"
+  },
+  "projectiles/muzzle-smg": {
+    "slot": 114,
+    "best": 0,
+    "frames": 30,
+    "sha256": "a339cb31d6f81bd92c79fc22a1ea9be028ee85044f34e821fb65cb88d798be3b"
+  },
+  "projectiles/plasma-shot": {
+    "slot": 115,
+    "best": 2,
+    "frames": 24,
+    "sha256": "ed39f7d46ce8f73d85228ba01cb1335987316765906e1df0c673036584415559"
+  },
+  "projectiles/rocket": {
+    "slot": 116,
+    "best": 25,
+    "frames": 36,
+    "sha256": "01d9461b54bfbb80a4d13720788e4a4df28f86c02352cba119071822462e803f"
+  },
+  "spawn/coin-drop": {
+    "slot": 117,
+    "best": 12,
+    "frames": 91,
+    "sha256": "66cb6057522e6536bffbde661b1afdcc2b7bd2ed57468f1b8bbe688d489f1a90"
+  },
+  "spawn/disintegrate": {
+    "slot": 118,
+    "best": 13,
+    "frames": 103,
+    "sha256": "e49eff29fecccfa6d6e5ac5a6dc038fb7d903ac8f2e4f42a89fe8b009fc6fd5c"
+  },
+  "spawn/dissolve-burn": {
+    "slot": 119,
+    "best": 49,
+    "frames": 109,
+    "sha256": "b0d7f5ebde82071d7d2d60be1266e5f65ccbd913af6802bd23a1cdf617e290c0"
+  },
+  "spawn/egg-hatch": {
+    "slot": 120,
+    "best": 60,
+    "frames": 94,
+    "sha256": "5eaa6c7641c5414a605a8ce51215756550df91989db25bf89b1e3576321ffa41"
+  },
+  "spawn/poof": {
+    "slot": 121,
+    "best": 5,
+    "frames": 49,
+    "sha256": "a3fce0d18c4a38fb51005138206b303c4f15b9979c6b5b2206c8f82a9b0fa630"
+  },
+  "spawn/respawn-beam": {
+    "slot": 122,
+    "best": 10,
+    "frames": 76,
+    "sha256": "44cf5b41bff2971d4d14d74fbae5ef2fc5da3e4ef36175057393d336c9c5282a"
+  },
+  "spawn/shatter-death": {
+    "slot": 123,
+    "best": 43,
+    "frames": 100,
+    "sha256": "cb1db99e360658abf1dfa3936c8cef44e1bdf270daf92ddf0cc25578c3667218"
+  },
+  "spawn/soul-rise": {
+    "slot": 124,
+    "best": 11,
+    "frames": 97,
+    "sha256": "e035c0d89b14f04678ab0f269de83021c3792473a3eb12cc69bbb1c6f8258915"
+  },
+  "spawn/spawn-portal": {
+    "slot": 125,
+    "best": 31,
+    "frames": 115,
+    "sha256": "4eab7d4c00de0141e5e3124645ebf32e77e8fc547db28357a18782210d45c122"
+  },
+  "spawn/summon-rise": {
+    "slot": 126,
+    "best": 32,
+    "frames": 139,
+    "sha256": "39304dbb62a935dbe6bb7a885a1c2fea2a2a900c4f18b4888866f7d6d171c985"
+  },
+  "arcane/arcane-beam": {
+    "slot": 127,
+    "best": 10,
+    "frames": 36,
+    "sha256": "e4944ea86196bdc34601f112b2c57f5cd5f38abf0eaf180de3e8c2902e6b868f"
+  },
+  "arcane/arcane-missiles": {
+    "slot": 128,
+    "best": 26,
+    "frames": 54,
+    "sha256": "6484114e4d8f7f101289f391bd93b854c0979b6622bc261d8505e71344981927"
+  },
+  "arcane/arcane-orb": {
+    "slot": 129,
+    "best": 53,
+    "frames": 72,
+    "sha256": "3e296605c45342ab1941b52de07caf6ccac7501eafbd2a107e8226a1ddf40a1a"
+  },
+  "arcane/blink-in": {
+    "slot": 130,
+    "best": 15,
+    "frames": 43,
+    "sha256": "7208dfb75824b4c0213b999df1e4f8fe5afc7e892603488a4e80e88701ca6d9c"
+  },
+  "arcane/blink-out": {
+    "slot": 131,
+    "best": 10,
+    "frames": 49,
+    "sha256": "b12fc4c7993a6d6507a2565604b039bf5e28b6b04c4e1f41102db651c25bce97"
+  },
+  "arcane/magic-circle-cast": {
+    "slot": 132,
+    "best": 47,
+    "frames": 118,
+    "sha256": "fc082c1d1f7858927f1390a621fd979c2bea4a3c864bc739db66c970f7316c01"
+  },
+  "arcane/mana-burst": {
+    "slot": 133,
+    "best": 7,
+    "frames": 55,
+    "sha256": "782381417c93f1ed7fb62539f1d5318ffaf29acf918cb24e1ec76eb83c4d1819"
+  },
+  "arcane/portal": {
+    "slot": 134,
+    "best": 44,
+    "frames": 72,
+    "sha256": "7e86acb4305810d54a9a347c1f124b684d78cac8f77df3a30aac897a1a31f124"
+  },
+  "arcane/rune-circle": {
+    "slot": 135,
+    "best": 96,
+    "frames": 120,
+    "sha256": "d7ac3a5131a5cb31f9eb1071d08299bcace279bfe546f7f2fa28f3ba97e02aed"
+  },
+  "arcane/spell-charge": {
+    "slot": 136,
+    "best": 15,
+    "frames": 48,
+    "sha256": "bd4359b612c1ae1ea894f83205307afb7379a57aa7d7f666a0371bed1c5e34f3"
+  },
+  "arcane/star-fall": {
+    "slot": 137,
+    "best": 31,
+    "frames": 76,
+    "sha256": "171f0168a658a545638c55c816740d05264a589d97f6042c9bed9136f2b3a8e6"
+  },
+  "arcane/time-stop": {
+    "slot": 138,
+    "best": 73,
+    "frames": 109,
+    "sha256": "36e10bd058d3e58eb5c04c7a98a146fcaaffb10ed2e432e6ad56711af71dcff1"
+  },
+  "holy/blessing": {
+    "slot": 139,
+    "best": 41,
+    "frames": 90,
+    "sha256": "4749e5058b414e6f108bfb5707c7a887744d02b3ee18b36cf597c90c176bd2ba"
+  },
+  "holy/divine-shield": {
+    "slot": 140,
+    "best": 16,
+    "frames": 72,
+    "sha256": "979cdb9d39fadc6fbd28b4c4c47616fb4f161f8eaaee54730fc2815d92bff495"
+  },
+  "holy/feather-burst": {
+    "slot": 141,
+    "best": 9,
+    "frames": 91,
+    "sha256": "806f3512d345d59abe4a4b21d8907019a8883108f39213a6ddbf02de34c71fd6"
+  },
+  "holy/halo": {
+    "slot": 142,
+    "best": 6,
+    "frames": 60,
+    "sha256": "f9ae55edd118f06cdbc958ea48d6a8d78c0ef55316e8344282b4e0e144e34d0d"
+  },
+  "holy/heal": {
+    "slot": 143,
+    "best": 23,
+    "frames": 58,
+    "sha256": "0345868eb1f4e3507ec6a7b7e6ab140a8dc93f572ef36e3359be2d7b799372b2"
+  },
+  "holy/heal-aoe": {
+    "slot": 144,
+    "best": 22,
+    "frames": 88,
+    "sha256": "46c756914e3958d985119192c5ed2c95131193f04be40c4ed181eb638e2a73cd"
+  },
+  "holy/holy-pillar": {
+    "slot": 145,
+    "best": 20,
+    "frames": 106,
+    "sha256": "c7dcd166799f5545310e07f55e6e355ba7b47838e5c8d8e4709b01d8ee1bb216"
+  },
+  "holy/resurrection": {
+    "slot": 146,
+    "best": 71,
+    "frames": 145,
+    "sha256": "1be1d6f79d76a823de0cc5a3d0acc06783c2374ca5f18318affbe11612b238bf"
+  },
+  "holy/smite": {
+    "slot": 147,
+    "best": 18,
+    "frames": 85,
+    "sha256": "eb7f4d70641be29e94edc7c13a9d183788342dac8d5d01973b29dcbd2159da0d"
+  },
+  "holy/sunburst": {
+    "slot": 148,
+    "best": 17,
+    "frames": 120,
+    "sha256": "b5a2ac160065f047428fda7c6684702cf2b38124eb9b3423d88b91204421f1b0"
+  },
+  "shadow/black-hole": {
+    "slot": 149,
+    "best": 0,
+    "frames": 120,
+    "sha256": "f9ad8e0843f34ff3a580fe4fc80dc0912ab8c842c8009636af8129fa33a1afa1"
+  },
+  "shadow/curse": {
+    "slot": 150,
+    "best": 17,
+    "frames": 103,
+    "sha256": "7b5b12a7dd7dded7b32125d1f0957c229eccaab37aa2d34fc548a4cc85bd1591"
+  },
+  "shadow/dark-explosion": {
+    "slot": 151,
+    "best": 56,
+    "frames": 115,
+    "sha256": "ef0ee38119c3dd31071eb0212be692b32ef890e6b542e2bb1e978b355b4d2def"
+  },
+  "shadow/eclipse": {
+    "slot": 152,
+    "best": 7,
+    "frames": 120,
+    "sha256": "cf36f07d139702f3eb16553c4b9b3ca57fe63a4e35acf88922d7b423598724b0"
+  },
+  "shadow/grasping-hands": {
+    "slot": 153,
+    "best": 26,
+    "frames": 94,
+    "sha256": "67daf2cf072ae426d02ee8f5fe9e1c32ef6454c880321b22b15163ae65bd1aed"
+  },
+  "shadow/hex-sigil": {
+    "slot": 154,
+    "best": 79,
+    "frames": 127,
+    "sha256": "8e93b2f8daa99145bc522ffcc7809767023891d609f934abf75b981ba23986ca"
+  },
+  "shadow/life-steal": {
+    "slot": 155,
+    "best": 1,
+    "frames": 67,
+    "sha256": "662ee05b65b75faf28db8ac73ea48875f3bef2ca5921627651dda988bb4064de"
+  },
+  "shadow/necro-skulls": {
+    "slot": 156,
+    "best": 0,
+    "frames": 90,
+    "sha256": "c334ad2fbdfb5c21d682319e3852e8d70db14a679e46f9ff763f9df192065978"
+  },
+  "shadow/shadow-flames": {
+    "slot": 157,
+    "best": 71,
+    "frames": 72,
+    "sha256": "a32aef94186904eca160f73923c54ed078e7afd49e074ab1e0477ec1edca403b"
+  },
+  "shadow/shadow-tendrils": {
+    "slot": 158,
+    "best": 19,
+    "frames": 97,
+    "sha256": "1ee3d1b5067a6b90e987836ef9f4b2f28976c9f1be14ff3c79ce685eb2993fa8"
+  },
+  "shadow/soul-drain": {
+    "slot": 159,
+    "best": 5,
+    "frames": 96,
+    "sha256": "eab5e9e30a773a7506ea2975dd293ea8be91bb85b6d8695721f18fab350f97e2"
+  },
+  "shadow/void-orb": {
+    "slot": 160,
+    "best": 20,
+    "frames": 96,
+    "sha256": "5c98f0a75bbc08fdcac8d0a05d67477239d6405f6fd37b4a2fa294a783574864"
+  },
+  "status/bleeding": {
+    "slot": 161,
+    "best": 0,
+    "frames": 72,
+    "sha256": "c04f6b83688f86d6b0665f10810a8f78968f030f497b6cad6d10639367ff144c"
+  },
+  "status/burning": {
+    "slot": 162,
+    "best": 18,
+    "frames": 36,
+    "sha256": "4cab36c8ed4642a457970a22f9b7cd5a28ba23ffac4adb4a90d2cb9c3d83a665"
+  },
+  "status/charmed": {
+    "slot": 163,
+    "best": 37,
+    "frames": 72,
+    "sha256": "0eefd41f8e6741d45bb85f8ebbaadd78ee622cc4982c0b9d00d864327c363b77"
+  },
+  "status/confused": {
+    "slot": 164,
+    "best": 25,
+    "frames": 72,
+    "sha256": "a449c9d0ba994f964283e06755fa96c509b72a20a6e8462fe23ea3735313674f"
+  },
+  "status/cursed": {
+    "slot": 165,
+    "best": 17,
+    "frames": 72,
+    "sha256": "b89112a6c2e9d5c5fdcce9776df77fab1e30821e309056cacbb08d1cbc05cbb9"
+  },
+  "status/frozen": {
+    "slot": 166,
+    "best": 0,
+    "frames": 60,
+    "sha256": "0bf5869d4b7eca353ec900976d8d6daafa3ec819d161e483aa032ef78cd59388"
+  },
+  "status/haste": {
+    "slot": 167,
+    "best": 26,
+    "frames": 36,
+    "sha256": "604a37a209b9bb2f24a2b51a4ddcd82f840ecf83c039e83c4206fde6728cb624"
+  },
+  "status/petrified": {
+    "slot": 168,
+    "best": 67,
+    "frames": 115,
+    "sha256": "b663c433822e4b10094549ed9ac6ccea9d0f653e7847d97cf327fc67759f3e1a"
+  },
+  "status/poisoned": {
+    "slot": 169,
+    "best": 3,
+    "frames": 48,
+    "sha256": "dd1b5282ddc02f14043bbf3eed3597a333e24aa6020eb16e3b7815f5a14b2b8c"
+  },
+  "status/rage": {
+    "slot": 170,
+    "best": 2,
+    "frames": 36,
+    "sha256": "79b3c9d353bd1a801bb1361c279c5759718943faaa8ac37d3e36765470014742"
+  },
+  "status/sleep": {
+    "slot": 171,
+    "best": 8,
+    "frames": 72,
+    "sha256": "d167763b4040accb56901a3791b15a783de951cf701542babe3ddd5eefecaba9"
+  },
+  "status/slowed": {
+    "slot": 172,
+    "best": 49,
+    "frames": 72,
+    "sha256": "e9ae5b2cb0c6bef7f0ca4775487987e48b5050bcbce5888cd519b337c8274acf"
+  },
+  "status/stunned": {
+    "slot": 173,
+    "best": 43,
+    "frames": 60,
+    "sha256": "0b136d92a70373aa6086695a331844f0f2ca9df93799d1fe20f964373cdbad4a"
+  },
+  "nature/acid-splash": {
+    "slot": 174,
+    "best": 9,
+    "frames": 85,
+    "sha256": "c462503c4719240f8ec22ec587542621141473a73095905fc1b8ef3046945d68"
+  },
+  "nature/boulder": {
+    "slot": 175,
+    "best": 15,
+    "frames": 70,
+    "sha256": "64d6179725846b1d72f89a2f80ff80f8f7a50e47aab7ab0b44c16f79d8a2e398"
+  },
+  "nature/earth-spike": {
+    "slot": 176,
+    "best": 12,
+    "frames": 103,
+    "sha256": "4bef0f14da810b601b2c3ce1b7dc2e2e05d93b18e71320b05671903109e9f763"
+  },
+  "nature/healing-bloom": {
+    "slot": 177,
+    "best": 28,
+    "frames": 100,
+    "sha256": "91fd4ef4f59e48cdb3fe4a345c9c0582ccf7d5ca1ef723932cbc6c41cce71b0e"
+  },
+  "nature/leaf-storm": {
+    "slot": 178,
+    "best": 1,
+    "frames": 72,
+    "sha256": "eac5e7bac87e0218e27636eb37c730b8e1dd64d1d7612f02c50252cca57eaa6e"
+  },
+  "nature/poison-cloud": {
+    "slot": 179,
+    "best": 10,
+    "frames": 120,
+    "sha256": "b0bf05c523cbd983695f9024165f4c171a5a6f73937ed50ba03ad7986912bb8f"
+  },
+  "nature/quake": {
+    "slot": 180,
+    "best": 28,
+    "frames": 94,
+    "sha256": "7d7ac61aef58e8a58b0500091d4c9abefe9149a2b6d1b4290abaf3a2f6c7707f"
+  },
+  "nature/root-snare": {
+    "slot": 181,
+    "best": 19,
+    "frames": 82,
+    "sha256": "3050964364b67d6d2c22f2eb27b4f9b13c305a3f3c7b51fef129ebe1fbb143ce"
+  },
+  "nature/spore-burst": {
+    "slot": 182,
+    "best": 51,
+    "frames": 97,
+    "sha256": "fbdb233ae6e6dfc8dca3683264879d31bbb421c062f5c3b8534648e98016374b"
+  },
+  "nature/thorns": {
+    "slot": 183,
+    "best": 15,
+    "frames": 73,
+    "sha256": "93d798915d3699868769b9beba4340a7edad7438c0f8fbf1835194f1b4a87664"
+  },
+  "nature/tornado": {
+    "slot": 184,
+    "best": 37,
+    "frames": 60,
+    "sha256": "fdc4de13e59ddb5bb9c5f2a2a37625c0e20cea0a5cb0d59dcc868f173dbf7b80"
+  },
+  "nature/toxic-puddle": {
+    "slot": 185,
+    "best": 78,
+    "frames": 120,
+    "sha256": "6d9f1fe8bf3549c523460e4c80a372f9f8b18366515094c555069339d27a9d1f"
+  },
+  "nature/vine-whip": {
+    "slot": 186,
+    "best": 17,
+    "frames": 43,
+    "sha256": "5ac88310cb107c41132ffc4319a5b0a6b9b73e57b66e2f18ee661979655be32e"
+  },
+  "weather/aurora": {
+    "slot": 187,
+    "best": 133,
+    "frames": 360,
+    "sha256": "11e6a3bf49f29bff6a55e9fc652096794a270a5ebd2e4c9b51dc869b5857a9ec"
+  },
+  "weather/blizzard": {
+    "slot": 188,
+    "best": 142,
+    "frames": 240,
+    "sha256": "c3d27f66f9f3d23c96f2c9fa6194caf4a3441aa086cc9dbe110176c5ab270b32"
+  },
+  "weather/cherry-blossoms": {
+    "slot": 189,
+    "best": 252,
+    "frames": 300,
+    "sha256": "e8fdaccfa9ae2e42be3439ae6919f2acec3534e8ed8dcae5174d6d984fe64578"
+  },
+  "weather/clouds": {
+    "slot": 190,
+    "best": 189,
+    "frames": 360,
+    "sha256": "2696d4a3c5b0e2f7d87f4d97d4756636e9a76cb21983ca88d00092addebb37fd"
+  },
+  "weather/falling-leaves": {
+    "slot": 191,
+    "best": 189,
+    "frames": 300,
+    "sha256": "690995196b516c3e8d68fb915afa1fbd150af2f03cf06991c4cfbaa2a4a7c9ba"
+  },
+  "weather/fireflies": {
+    "slot": 192,
+    "best": 222,
+    "frames": 360,
+    "sha256": "ed646fffaa2868b518a3e1c6a635729a3273b0c3897aa02cc8cbee161598fbb3"
+  },
+  "weather/fog": {
+    "slot": 193,
+    "best": 266,
+    "frames": 360,
+    "sha256": "f24abc2cbca6422510e2fb5773c73f46d2ea0022249ecfca05be781d6b1bbce8"
+  },
+  "weather/god-rays": {
+    "slot": 194,
+    "best": 131,
+    "frames": 300,
+    "sha256": "314094c7434c51b390176d5df5b0d124e39e366a497172ae881bdca69d8357d8"
+  },
+  "weather/rain": {
+    "slot": 195,
+    "best": 193,
+    "frames": 240,
+    "sha256": "be5405fd71744cf3ec24a190267786a0f91d1f28536084f49482705d5fed6522"
+  },
+  "weather/shooting-stars": {
+    "slot": 196,
+    "best": 167,
+    "frames": 300,
+    "sha256": "1b544e92aaf639477a0f19a588c80a6daf50e1784cacf09986e9355492d1d145"
+  },
+  "weather/snow": {
+    "slot": 197,
+    "best": 89,
+    "frames": 360,
+    "sha256": "cf910dffa453185bd0c439fcb308166917895092903c46e723bccb24bc81f95a"
+  },
+  "weather/storm": {
+    "slot": 198,
+    "best": 90,
+    "frames": 300,
+    "sha256": "e521d08d7d4fb0f7680616e42a2cddd7f92f987ed0f1a64491b8719fecd083a7"
+  },
+  "ui/achievement": {
+    "slot": 199,
+    "best": 8,
+    "frames": 73,
+    "sha256": "9f72cda49c955e63c2480b5a6ea63c4c1a56705cf3506edffe8bada73e620d61"
+  },
+  "ui/coin-collect": {
+    "slot": 200,
+    "best": 9,
+    "frames": 75,
+    "sha256": "540792e05bd1725125cc78929872dbad320dd34b692f2f7a0426fada8d1afae4"
+  },
+  "ui/combo-counter": {
+    "slot": 201,
+    "best": 4,
+    "frames": 45,
+    "sha256": "4807ec9a2d21794872cee72a92999e6561c896d0f1777f9b54614ec163625558"
+  },
+  "ui/confetti": {
+    "slot": 202,
+    "best": 8,
+    "frames": 103,
+    "sha256": "b48bc75bcc20507e7e2f89df4884ef207f38b4bfa6b27cfa10904e68cf815731"
+  },
+  "ui/countdown": {
+    "slot": 203,
+    "best": 56,
+    "frames": 94,
+    "sha256": "ac1433bcdb5f963cf735c567c318c9c8e3e524cebe38816505c82bc9d6e084c8"
+  },
+  "ui/crit-number": {
+    "slot": 204,
+    "best": 0,
+    "frames": 46,
+    "sha256": "daca9dea0a47342d964316a29a5f4ec6fffa4e7d4cbe2fd9ef9c70edb26835f0"
+  },
+  "ui/damage-number": {
+    "slot": 205,
+    "best": 0,
+    "frames": 33,
+    "sha256": "5f4d62a8a3a3b914d8e3cf19753f5765a85ecbe9323f5fa2eefa10cc8f5e7b7b"
+  },
+  "ui/exclamation": {
+    "slot": 206,
+    "best": 2,
+    "frames": 43,
+    "sha256": "10ac9dad320511df916a1629e1f0b5e87d95f27ff15f74076de8be0e00d25359"
+  },
+  "ui/health-bar-hit": {
+    "slot": 207,
+    "best": 7,
+    "frames": 61,
+    "sha256": "1259c63f74d28db8cc5d1fadc9ac323b02444cc72807436b38d9b3b53862572a"
+  },
+  "ui/heart-lost": {
+    "slot": 208,
+    "best": 15,
+    "frames": 46,
+    "sha256": "ca1bc95286043a323ca04f329059de0dbe5a672649af296621acedd07f478d2b"
+  },
+  "ui/level-up": {
+    "slot": 209,
+    "best": 9,
+    "frames": 97,
+    "sha256": "e49208debf842e5b9409a857e65a8b06ba83c49416270582dae1b1a6f050a009"
+  },
+  "ui/quest-complete": {
+    "slot": 210,
+    "best": 25,
+    "frames": 79,
+    "sha256": "8c54b785a2e014cc2c182079b80b3984780657c2ee9365930fc412df3b34fa9f"
+  },
+  "pickups/chest-open": {
+    "slot": 211,
+    "best": 25,
+    "frames": 139,
+    "sha256": "64a51df0fa2aff82aa5a1dde0e245a7ff9f65fe657648f0a38b754b3f3f5e814"
+  },
+  "pickups/coin-spin": {
+    "slot": 212,
+    "best": 46,
+    "frames": 48,
+    "sha256": "21355cc19cc236d85ed017364fb375061e58aeade2a62c233f51f1d8f11a6a34"
+  },
+  "pickups/collect-burst": {
+    "slot": 213,
+    "best": 0,
+    "frames": 42,
+    "sha256": "48fcb42ee69c701351faf680f6f8ff7daa2e47a8c1b098d11bb04428f18da9c3"
+  },
+  "pickups/crystal-shard": {
+    "slot": 214,
+    "best": 39,
+    "frames": 96,
+    "sha256": "142f1dc425e591c037054bade35f7715b7ddb40db23563f4a77c3a41df283d75"
+  },
+  "pickups/gem-spin": {
+    "slot": 215,
+    "best": 54,
+    "frames": 72,
+    "sha256": "76d8d61bad7784e4cb67641d855e22b78a18b3eee6fdce8073ad62742e9cf635"
+  },
+  "pickups/heart-pickup": {
+    "slot": 216,
+    "best": 2,
+    "frames": 36,
+    "sha256": "d287d7701664a4b94e6d55ca32ec10f41ded95eb873c7e0686629dfcd78a8f3a"
+  },
+  "pickups/key-glint": {
+    "slot": 217,
+    "best": 29,
+    "frames": 60,
+    "sha256": "9a87aa42af7ba78a9ae14d21a0bf53cca1983fa7eb8757484b773bdcb32f33b9"
+  },
+  "pickups/loot-beam": {
+    "slot": 218,
+    "best": 42,
+    "frames": 72,
+    "sha256": "d390349afa878034cf2fd60dce31734f6649581485e8344572328c259406008d"
+  },
+  "pickups/potion": {
+    "slot": 219,
+    "best": 60,
+    "frames": 72,
+    "sha256": "3d072f4faf6f20ca5b218b041b6cfff2602fe3da46280daf0ac4f39377655a12"
+  },
+  "pickups/power-star": {
+    "slot": 220,
+    "best": 36,
+    "frames": 48,
+    "sha256": "508c2a726bc16b08007ba9dbe59808db6afe61e531383856f2bf8ebfa56b30ac"
+  },
+  "pickups/xp-orb": {
+    "slot": 221,
+    "best": 5,
+    "frames": 54,
+    "sha256": "8090c146268ee6688df65548cf4bae8d555b62e1823894045659479521c5f1a2"
+  },
+  "transitions/blinds": {
+    "slot": 222,
+    "best": 30,
+    "frames": 61,
+    "sha256": "102f7f95b990fea15b41afebdc33c8f804191062f9dc7ca12b89ae724886a509"
+  },
+  "transitions/burn-away": {
+    "slot": 223,
+    "best": 45,
+    "frames": 91,
+    "sha256": "576ab1385999bfb105d9d9a11edff7c75b9988b4672141d7d72057e7519aaa42"
+  },
+  "transitions/crt-off": {
+    "slot": 224,
+    "best": 30,
+    "frames": 61,
+    "sha256": "3b1d51d22b0f5a909158c4fb37a788239d0a727b3df9ea1a7fbd23b11ca0e136"
+  },
+  "transitions/diamond-wipe": {
+    "slot": 225,
+    "best": 30,
+    "frames": 61,
+    "sha256": "88e23deafdfea5a1c39ddb69bee63095dbcf150be3eb99bf63f2a82117e52e8e"
+  },
+  "transitions/glitch-wipe": {
+    "slot": 226,
+    "best": 27,
+    "frames": 55,
+    "sha256": "616db05bc06b4d021c579fc5dfbb2d8791b87d3e1d19d1655fe318388ea9bb3f"
+  },
+  "transitions/iris": {
+    "slot": 227,
+    "best": 33,
+    "frames": 67,
+    "sha256": "c3ab6e69829e96917d24b65a88e175cb538573eb4974c541b381baf6717445ed"
+  },
+  "transitions/pixel-dissolve": {
+    "slot": 228,
+    "best": 33,
+    "frames": 67,
+    "sha256": "236ad64c5482b999ad68fc45ed87eb94ef8529a6aaca33766e4e4c3dee94d832"
+  },
+  "transitions/shatter-wipe": {
+    "slot": 229,
+    "best": 42,
+    "frames": 85,
+    "sha256": "0f5ad0bd98ea843126f6682ccd50039ee936608a532faf7944ba3251fbbfa0d1"
+  },
+  "transitions/slash-wipe": {
+    "slot": 230,
+    "best": 25,
+    "frames": 52,
+    "sha256": "cf5e1ba7c0efb0f5781b2f607ad32ff315ac3e3daa347012df7c199d06ba4af2"
+  },
+  "transitions/star-iris": {
+    "slot": 231,
+    "best": 33,
+    "frames": 67,
+    "sha256": "166e4519a64bfcba37ad4af2cccdab189988a5f2a009ef30816c294a6a3dcabb"
+  },
+  "critters/bat": {
+    "slot": 232,
+    "best": 43,
+    "frames": 72,
+    "sha256": "251d922285fb91357c9d55372189dd4db023d60470a1be7f4eb90b444bb3c89e"
+  },
+  "critters/bird": {
+    "slot": 233,
+    "best": 45,
+    "frames": 72,
+    "sha256": "9291f2807bc3ed25d1a87f32ac0801e063d5883aab2245e5a9886a21b95ea198"
+  },
+  "critters/butterfly": {
+    "slot": 234,
+    "best": 0,
+    "frames": 96,
+    "sha256": "dcd91d9c2d055212b8a2e84532810d10e11630a867ae20dd02bde578f273671d"
+  },
+  "critters/eyeball": {
+    "slot": 235,
+    "best": 1,
+    "frames": 96,
+    "sha256": "533487f6b39cce23c89328a662c974098f62afd6d79ad240997971f4beb6d066"
+  },
+  "critters/fish-school": {
+    "slot": 236,
+    "best": 86,
+    "frames": 144,
+    "sha256": "3d8f90218c5098dbd6a3552d6b084d0c6c8f33cc09466c543db9ed41c3a6ed53"
+  },
+  "critters/flying-skull": {
+    "slot": 237,
+    "best": 41,
+    "frames": 72,
+    "sha256": "3b3b0090c35a84af8ee387ceadd3cd685319b7d3a9d87af355fc74a28ec9f9f0"
+  },
+  "critters/frog": {
+    "slot": 238,
+    "best": 64,
+    "frames": 78,
+    "sha256": "dbe57513f62e1c493285c5539d3295d23d8b62aa3ce8d48d967c7ad40d1d6fb9"
+  },
+  "critters/ghost": {
+    "slot": 239,
+    "best": 63,
+    "frames": 72,
+    "sha256": "50882b6d15469f32c83c0607ff3d2711770a26a6b75b8c9972255c244062d321"
+  },
+  "critters/jellyfish": {
+    "slot": 240,
+    "best": 22,
+    "frames": 96,
+    "sha256": "c260af120b134d5771e9e4966b21731bcaf3ad41f5548cdd713ac1f8e75e359f"
+  },
+  "critters/slime": {
+    "slot": 241,
+    "best": 44,
+    "frames": 54,
+    "sha256": "9369695a1331bba7068838acc2a838e315a4138b63f16c9f469ec6ef7cca1810"
+  },
+  "critters/snake": {
+    "slot": 242,
+    "best": 21,
+    "frames": 72,
+    "sha256": "15aa37b0d6514b20fd62c29614e0b72cca66428b5323ced1a6773b993d4a9527"
+  },
+  "critters/wisp": {
+    "slot": 243,
+    "best": 78,
+    "frames": 96,
+    "sha256": "dcaef0c0a2be00c407504ad5840519d9a3d9f18be23941fc63bb27b07c6a56c7"
+  }
+}

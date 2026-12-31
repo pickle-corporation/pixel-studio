@@ -1,0 +1,126 @@
+{
+  "id": "forest",
+  "digest": "949063c55bfbc8981eafcaf02ff57c006be5ccfb91953cc6f04870c092f86baf",
+  "shots": [
+    {
+      "rain": 0.38,
+      "wind": 0.33,
+      "reflection": 1,
+      "lum": 1.08,
+      "fog": 0.62,
+      "detail": 0,
+      "id": "departure",
+      "title": "Departure",
+      "ms": 455,
+      "reference": "b4038dc0c1f1cdd3a43c35269ae73b5fdcbf2cf9b2aad89dda460bcfec89d7fb",
+      "godot": {
+        "max": 1,
+        "mean": 0.20704352926220415,
+        "pixels": "01a1d86b440b5f0ff935754e56d3b52cac0e0da20027528120b51248791ee499",
+        "hash": "ea224abcb20f4210138357f82fc4ede4c0eb6356c04d7fa4526f84fffcf10ef3"
+      },
+      "unity": {
+        "max": 1,
+        "mean": 0.000007463865261341223,
+        "pixels": "7abb4f4802d3a76e099aeff838cb8f445d678151bacaab0825a2d9309aa9bfa6",
+        "hash": "b21bdce92fb462d30cdb1ce352f4465141c93b6ff5b16e7f00832298c41dc3c8"
+      }
+    },
+    {
+      "rain": 1,
+      "wind": 0.84,
+      "reflection": 1,
+      "lum": 1.08,
+      "fog": 0.62,
+      "detail": 0,
+      "id": "downpour",
+      "title": "Downpour",
+      "ms": 2100,
+      "reference": "7e707f8be090b77b9312949192e197628348a26eb54d211ce0d93847b108de6b",
+      "godot": {
+        "max": 1,
+        "mean": 0.20864801952354536,
+        "pixels": "b1abe7243e0672c2ca0101f882955be2858ca1b95b7bee722f5d74ec80cd078e",
+        "hash": "dc9e68abf249b33792e5236221fd6b812c1746b932bc4c5d1e0145b73ee81023"
+      },
+      "unity": {
+        "max": 1,
+        "mean": 0.000025521603796844183,
+        "pixels": "23e394c27d62562e93bd490073d91e9726517f4160d2c95816da8597fa3bb9b1",
+        "hash": "c6cee8e3d326e20a91aa668dd6bea9a744f5367a286d9a25e638bb6f9d7d7e44"
+      }
+    },
+    {
+      "rain": 1,
+      "wind": 0.84,
+      "reflection": 1,
+      "lum": 0,
+      "fog": 0.62,
+      "detail": 0,
+      "id": "night",
+      "title": "Lights out",
+      "ms": 2100,
+      "reference": "81bad1f31b782ea4bb1879fd4ace1d0233eef6e17c5e2ee996a4117978ba8e81",
+      "godot": {
+        "max": 1,
+        "mean": 0.22084975383690827,
+        "pixels": "e880d360f1502b5219cd8be8bf314c6fbf0ab88f1741215765465a478c18123d",
+        "hash": "5113dddce57979dd185aa9ae4ecf6ee4048e85432b59b066441ad102cab0d71e"
+      },
+      "unity": {
+        "max": 1,
+        "mean": 0.00002263236563116371,
+        "pixels": "402147f2e960804e1299d815370923893ea6968a14c73e25517870d8f81be962",
+        "hash": "7b19ba7653655d39340fdbc0bf7df85a1e36dfbee15193261bcef66e9f344b28"
+      }
+    },
+    {
+      "rain": 0,
+      "wind": 0.33,
+      "reflection": 0,
+      "lum": 1.08,
+      "fog": 1,
+      "detail": 0,
+      "id": "mist",
+      "title": "Mist",
+      "ms": 5880,
+      "reference": "b13ae5324e1b34909af785bd79a582575529fc08e14231e34b1bce9847f23586",
+      "godot": {
+        "max": 1,
+        "mean": 0.20624393259985208,
+        "pixels": "959445381af20cde4b5e496ae0249cfaf0b415f99ecba1bf5570c67339627a0f",
+        "hash": "90a110660a26a246c0387859765396ba1f780249e323012820c4b893e73131d8"
+      },
+      "unity": {
+        "max": 1,
+        "mean": 0.00001300157174556213,
+        "pixels": "2cd7c5c30e26c52b2d53d5902020739d32b1c36f1b1d75c564d1afb129539cbb",
+        "hash": "4fd7b91d431e66b68c7e0aafd215614f7dfe8496bda1c366e57652f56eabc951"
+      }
+    },
+    {
+      "rain": 0,
+      "wind": 0.33,
+      "reflection": 1,
+      "lum": 1.08,
+      "fog": 0.1,
+      "detail": 0,
+      "id": "arrival",
+      "title": "Arrival",
+      "ms": 11970,
+      "reference": "eca3a645ea322957dddc2769b29a3e8b9c5c3e7ebae42d245650567642a2ff7d",
+      "godot": {
+        "max": 1,
+        "mean": 0.21825136564657296,
+        "pixels": "d978617d97e048e6e033b3f5b99f4ebdb11c748a95672e1be8ede85459f02b55",
+        "hash": "8cc16bc9b2d2b2253b4f639a85982bac634ec13473b2146b650b9311ce01dcfa"
+      },
+      "unity": {
+        "max": 1,
+        "mean": 0.000005778476331360947,
+        "pixels": "e9383ade06e7d23f158acedc03e5781474a95f9625c8bf6e202b8ef5b36fab5e",
+        "hash": "66c6e81a20dc274c0ad9ed99579a1dd820e7d40bdae245007d7cbed3ddb30421"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<section id="mapStudio" class="portPanel" hidden>
+  <div class="between portHead">
+    <div><h1 id="mapTitle"></h1><small id="mapSize"></small></div>
+    <nav id="mapModes" aria-label="Building style"></nav>
+  </div>
+  <div class="mapFrame">
+    <div id="mapWindow"><canvas id="harbour" tabindex="0" aria-label="District map. Click an open tile to move. Press Space to pause."></canvas></div>
+    <div id="mapControls" class="between">
+      <div class="row"><button id="sailPause"></button><button id="sailRestart" title="Return to start">↺ Restart</button><small id="mapProgress"></small></div>
+      <div id="mapTools" class="row">
+        <label id="shadowControl" hidden>Shadows
+          <select id="mapShadows" title="Building and mailbox shadows">
+            <option value="both">Contact + cast</option>
+            <option value="contact">Contact only</option>
+            <option value="cast">Cast only</option>
+            <option value="off">No shadows</option>
+            <option value="before">Before</option>
+          </select>
+        </label>
+        <button id="landGrid">Grid</button><button id="landPath">Path</button><button id="propsToggle">Scenery</button><button id="mapScale">2×</button></div>
+    </div>
+    <div id="mapTrack"><div></div></div>
+  </div>
+  <div class="between mapInfo"><div id="mapHint">Click an open tile to move Marlow.</div><span class="mono" id="landPosition"></span></div>
+</section>
+<section id="tileStudio" class="portPanel" hidden>
+  <div class="between portHead"><div><h1 id="tilesTitle"></h1><small id="tileTotal"></small></div><select id="tileFamily" aria-label="Tile family"></select></div>
+  <div id="tileLayout">
+    <div id="tileGallery"></div>
+    <section id="tileInspector">
+      <div class="eyebrow">Selected tile</div>
+      <canvas id="singleTile" width="40" height="52"></canvas>
+      <h2 id="tileName"></h2>
+      <div id="tileKey" class="mono"></div>
+      <hr>
+      <div class="eyebrow">Exposed edges</div>
+      <div id="tileSides"></div>
+      <small id="tileNote"></small>
+    </section>
+  </div>
+</section>

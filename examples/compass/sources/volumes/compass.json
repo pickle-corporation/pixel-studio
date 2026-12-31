@@ -1,0 +1,135 @@
+{
+  "type": "chart-shop",
+  "origin": [
+    101,
+    116
+  ],
+  "ramps": {
+    "stone": [
+      "#171628",
+      "#302a40",
+      "#494561",
+      "#63637b",
+      "#8588a0",
+      "#bbb5ae",
+      "#e5d4bd"
+    ],
+    "wood": [
+      "#180f21",
+      "#341927",
+      "#572730",
+      "#804036",
+      "#ac6044",
+      "#e09358",
+      "#f5bc72"
+    ],
+    "copper": [
+      "#28162a",
+      "#502135",
+      "#903b34",
+      "#be5536",
+      "#e58642",
+      "#ffbd60",
+      "#ffe3a1"
+    ],
+    "sun": [
+      "#3c1922",
+      "#7e3828",
+      "#ba652e",
+      "#f79d35",
+      "#ffc357",
+      "#ffe687",
+      "#fff5c9"
+    ],
+    "tile": [
+      "#0a1125",
+      "#102038",
+      "#153147",
+      "#1b4557",
+      "#256068",
+      "#41817d",
+      "#7cb99a"
+    ],
+    "red": [
+      "#1b1123",
+      "#42132c",
+      "#721b2d",
+      "#a92a30",
+      "#d74332",
+      "#ff7741",
+      "#ffb65c"
+    ],
+    "blue": [
+      "#101329",
+      "#131d38",
+      "#192c4b",
+      "#204568",
+      "#34617b",
+      "#658999",
+      "#96b8ba"
+    ],
+    "plaster": [
+      "#352035",
+      "#634045",
+      "#90595a",
+      "#bf8764",
+      "#e5bc85",
+      "#ffdfa0",
+      "#fff4c3"
+    ]
+  },
+  "parts": [
+    {
+      "id": "foundation",
+      "title": "Base"
+    },
+    {
+      "id": "interior",
+      "title": "Interior"
+    },
+    {
+      "id": "timber",
+      "title": "Facade"
+    },
+    {
+      "id": "windows",
+      "title": "Windows",
+      "control": "light"
+    },
+    {
+      "id": "frames",
+      "title": "Posts"
+    },
+    {
+      "id": "door",
+      "title": "Door",
+      "control": "door"
+    },
+    {
+      "id": "roof",
+      "title": "Roof"
+    },
+    {
+      "id": "sign",
+      "title": "Sign",
+      "control": "sign"
+    }
+  ],
+  "hinge": {
+    "control": "door",
+    "angles": [
+      0,
+      7,
+      23,
+      45,
+      67,
+      83,
+      90
+    ],
+    "ms": 80
+  },
+  "cutaway": [
+    "foundation",
+    "interior"
+  ]
+}

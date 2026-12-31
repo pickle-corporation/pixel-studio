@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>Pixel Studio · Viewer</title>
+<style>
+@@CSS@@
+main {display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100dvh - 64px)}
+aside {background:var(--panel);border-right:1px solid var(--edge);padding:24px 12px}
+aside .between {padding:0 10px 15px}
+#list {display:grid;gap:4px}
+#list button {display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:10px;border:1px solid transparent}
+#list button[aria-pressed=true] {border-color:#375858;background:#1a3033}
+#list canvas {background:#0b111a;border-radius:6px;width:51px;height:46px;flex-shrink:0}
+#list span {display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+#list small {display:block;font:12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+article {min-width:0;padding:24px clamp(18px,2.45vw,52px);max-width:1780px;width:100%;margin:auto}
+.head {display:flex;align-items:center;justify-content:space-between;gap:13px;margin-bottom:18px;flex-wrap:wrap}
+#dimensions {display:block;margin-top:5px}
+nav {display:flex;align-items:center;background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:4px;gap:3px}
+nav button {font-size:13px;font-weight:520;color:var(--soft)}
+#viewer {border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--panel)}
+#viewport {position:relative;display:grid;place-items:center;isolation:isolate;overflow:auto;background:#080e15;min-height:200px;height:clamp(340px,min(53vw - 150px,100dvh - 333px),920px)}
+#viewer:has(#transport:not([hidden])) #viewport{height:clamp(300px,min(53vw - 150px,100dvh - 398px),920px)}
+#viewport.neutral {background:#879298}
+#viewport.tiles {background:repeating-conic-gradient(#1b252f 0 25%,#131c25 0 50%) 0 0/24px 24px}
+#picture {position:relative;line-height:0;overflow:hidden}
+#image {display:block;width:100%;height:100%}
+#seam {position:absolute;inset:0 auto 0 50%;background:#ffe5b6;box-shadow:0 0 4px #0009;width:2px;pointer-events:none}
+#seam span {position:absolute;top:17%;left:50%;transform:translate(-50%,-50%);background:#ffe5b6;color:#11171c;display:grid;place-items:center;border-radius:100%;width:35px;height:35px;font-size:18px;font-weight:600;letter-spacing:.08em}
+#slider {margin:0;appearance:none;position:absolute;inset:0;height:100%;width:100%;opacity:0;touch-action:none;cursor:ew-resize}
+#slider::-webkit-slider-thumb {appearance:none;height:100%;width:1px}
+#slider:focus-visible + #seam span {outline:3px solid var(--mint)}
+.tag {position:absolute;top:14px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 12px;background:#0c141ced;border:1px solid #ffffff36;border-radius:7px;color:white;font:12px ui-monospace,monospace;pointer-events:none}
+#picture.compact .tag,#picture.compact #seam span {display:none}
+#la {left:14px}#lb {right:14px}
+#transport {border-top:1px solid var(--edge);padding:12px 15px;flex-wrap:wrap}
+#transport select {max-width:180px}
+#play {border-radius:50%;background:var(--mint);color:#132126;width:32px;height:32px;padding:0}
+#seek {accent-color:var(--mint);flex:1;min-width:54px}
+#frame {white-space:nowrap}
+#evidence {border-top:1px solid var(--edge);padding:13px 15px;color:var(--soft);font-size:13px;flex-wrap:wrap}
+#evidence b {color:var(--amber);font-weight:600}
+#tools {margin-top:13px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:13px}
+#tools .row {gap:7px;flex-wrap:wrap}
+#tools button {border:1px solid var(--edge)}
+#hint {margin-top:16px;font-size:12px;color:var(--soft)}
+#empty {padding:48px}
+#viewer:has(#transport:not([hidden])) #seam span {top:12%}
+@media(max-width:1050px){
+main{display:block;min-height:0}aside{padding:9px 14px;overflow:auto;border-bottom:1px solid var(--edge)}aside .between{display:none}
+#list{display:flex}#list button{width:auto;padding:6px 9px;gap:7px;flex:none}#list canvas{width:36px;height:34px}
+article{padding:17px}main #viewer #viewport{height:min(57vw,64dvh)}.head{margin-bottom:12px}#tools .row{gap:5px}
+}
+@media(max-width:600px){
+article{padding:12px}nav{width:100%;justify-content:space-between}nav button{padding:7px 8px;font-size:12px}main #viewer #viewport{height:55vw;min-height:190px}
+#transport,#evidence{padding:9px;gap:6px}#transport select{max-width:115px}#transport button{padding:6px}#transport .mono{font-size:11px}
+.tag{top:6px;padding:5px 7px;font-size:10px}#la{left:6px}#lb{right:6px}#hint{display:none}#tools select,#tools button{padding:6px}
+}
+#overview{margin:0 0 16px;width:100%;display:flex;align-items:center;gap:12px;padding:12px;font-weight:600}
+#overview svg{width:20px;fill:currentColor}
+#series{padding:clamp(20px,4vw,70px) clamp(18px,3vw,54px);max-width:1600px;min-width:0;width:100%;margin:0 auto}
+#series .between{flex-wrap:wrap}
+#series .eyebrow{color:var(--mint)}
+#series h1{margin:8px 0;font-size:clamp(26px,3vw,42px)}
+#format,#advice,#profile{color:var(--soft);font-size:13px}
+#series-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin:26px 0 20px}
+#cards button{padding:0;overflow:hidden;text-align:left;background:var(--panel);border:1px solid var(--edge);border-radius:13px;white-space:normal;min-width:0}
+#cards button:hover{border-color:var(--mint);background:#16242d}
+.artboard{display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 43%,#20323e,#0c131d 86%);height:clamp(245px,24vw,390px);border-bottom:1px solid var(--edge)}
+.artboard canvas{max-width:100%;max-height:100%;object-fit:contain;position:absolute}
+.artboard .mono{position:absolute;top:15px;left:16px;color:#90a5b1;font-size:11px}
+.legend{display:grid;gap:7px;padding:15px 18px}
+.legend strong{font-size:18px;font-weight:560}
+.legend .between{gap:4px}
+.indicator{color:var(--mint);font-size:12px}
+.indicator.warn{color:var(--amber)}
+#swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(14px,1fr));gap:3px;margin:12px 0 5px}
+#swatches button{border:1px solid #ffffff0f;height:36px;border-radius:4px;padding:0}
+#swatches button:hover{outline:2px solid white;outline-offset:1px}
+#palette{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px 18px}
+#series details,#sourceInfo{margin:20px 0}
+summary{cursor:pointer;color:var(--ink);font-weight:550}
+#profile,#prompt{margin-top:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#prompt{color:var(--soft);font-size:13px}
+#advice{margin:16px 0 0}
+@media(max-width:1050px){aside:has(#overview:not([hidden])){display:flex;align-items:center}#overview{width:auto;margin:0 6px 0 0;flex-shrink:0}#series{padding-top:24px}}
+@media(max-width:660px){#cards{grid-template-columns:1fr;gap:12px;margin:15px 0}#series-tools{margin:6px 0}#series-tools button{font-size:12px;padding:8px}#series-tools{gap:4px}.artboard{height:225px}#swatches{grid-template-columns:repeat(12,1fr)}}
+@@PIXEL@@
+</style></head>
+<body>@@FOREST@@
+<header><div class="row">@@LOGO@@<div class="project" id="project"></div></div></header>
+<main><aside><button id="overview" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>Series</button><div class="between"><span class="eyebrow">Assets</span><small id="count"></small></div><div id="list"></div></aside>
+<section id="series" hidden>
+<div class="between"><div><div class="eyebrow">Art direction</div><h1 id="styleTitle"></h1><p id="format"></p></div>
+<div id="series-tools"><nav aria-label="Processing"><button id="sample">Sample</button><button id="mapped" aria-pressed="true">Shared palette</button></nav>
+<button id="native" aria-pressed="false">1×</button></div></div>
+<div id="cards"></div>
+<div id="palette"><div class="between"><strong id="colorCount"></strong><small id="hex">Hover over a color</small></div><div id="swatches"></div></div>
+<p id="advice">Select an item to compare versions. Checks cover format, palette, transparency, margins and alignment.</p>
+<details><summary>Art guidelines</summary><div id="profile"></div></details>
+</section>
+@@PANELS@@
+<article hidden>
+<div class="head"><div><h1></h1><small id="dimensions"></small></div>
+<nav aria-label="Display"><button data-mode="left">Left</button><button data-mode="split">Compare</button><button data-mode="right">Right</button><button data-mode="diff">Changes</button></nav></div>
+<div id="viewer">
+<div id="viewport"><div id="picture">
+<canvas id="image"></canvas><input id="slider" type="range" min="0" max="1000" value="500" aria-label="Split"><div id="seam"><span>‹ ›</span></div>
+<div id="la" class="tag"></div><div id="lb" class="tag"></div>
+</div></div>
+<div id="transport" class="row">
+<select id="clip" aria-label="Animation"></select><button id="prev" title="Previous frame">◀</button><button id="play" title="Play or pause">▶</button><button id="next" title="Next frame">▶</button>
+<input type="range" min="0" max="0" value="0" id="seek" aria-label="Frame"><small id="frame" class="mono"></small>
+</div>
+<div id="evidence" class="between"><span id="delta"></span><small id="details"></small></div>
+</div>
+<div id="tools">
+<div class="row"><select id="left" aria-label="Left version"></select><select id="right" aria-label="Right version"></select><button id="markers">Anchors</button></div>
+<div class="row"><select id="back" aria-label="Background"><option value="">Dark</option><option value="tiles">Checkerboard</option><option value="neutral">Gray</option></select>
+<select id="zoom" aria-label="Zoom"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><button id="save">Save PNG</button></div>
+</div>
+<p id="hint">Differences are measured before overlays. Press Space to play and use the arrow keys to step through frames.</p>
+<details id="sourceInfo" hidden><summary>Image brief and reference</summary><div id="prompt"></div></details></article><section id="empty">Opening project…</section></main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script></body></html>

@@ -1,0 +1,7 @@
+{
+  "version": 5,
+  "title": "Harbor Chest",
+  "resources": [
+    "assets/objects/chest.json"
+  ]
+}

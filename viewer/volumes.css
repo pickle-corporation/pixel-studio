@@ -1,0 +1,203 @@
+#volumeLab {
+  width: 100%;
+  max-width: 1480px;
+  min-width: 0;
+  margin: auto;
+  padding: 20px clamp(16px, 2.4vw, 48px);
+}
+#volumeLab .between,
+#volumeLab .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.volTitle small {
+  display: block;
+  margin-top: 5px;
+}
+#volViews {
+  display: flex;
+  gap: 14px;
+  margin: 16px 0 12px;
+}
+#volViews figure {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: radial-gradient(ellipse at 50% 60%, #293748, #121c28 77%);
+}
+#volViews.checks figure {
+  background: repeating-conic-gradient(#27323e 0 25%, #18202a 0 50%) 0 0/24px 24px;
+}
+#volViews.sand figure {
+  background: #d7b993;
+}
+#volViews figcaption {
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#volViews select {
+  font-weight: 600;
+  color: var(--mint);
+  padding: 5px 8px;
+}
+#volViews select:disabled {
+  opacity: 1;
+}
+#volumeLab canvas {
+  display: block;
+  image-rendering: pixelated;
+  margin: auto;
+}
+#volViews canvas {
+  width: min(100%, clamp(280px, 100dvh - 550px, 576px));
+  cursor: grab;
+  touch-action: none;
+}
+#volViews canvas:active {
+  cursor: grabbing;
+}
+#volPanel {
+  background: var(--panel);
+  border-radius: 11px;
+  padding: 10px 16px;
+  border: 1px solid var(--edge);
+}
+.volControl {
+  display: grid;
+  grid-template-columns: 94px 80px 1fr 46px;
+  align-items: center;
+  gap: 18px;
+}
+.volControl + .volControl {
+  margin-top: 7px;
+}
+.volControl button,
+.volTitle button,
+#volReset {
+  border: 1px solid var(--edge);
+  padding: 6px 12px;
+}
+.volControl label {
+  color: var(--soft);
+}
+.volControl output {
+  text-align: right;
+  font:
+    14px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--mint);
+}
+.volControl input {
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.volNav {
+  margin: 8px 0;
+}
+#volStrip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+#volStrip button {
+  padding: 0 0 4px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  color: var(--soft);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+#volStrip canvas {
+  width: min(100%, 9vh, 96px);
+}
+#volStrip button[aria-pressed='true'],
+#volStrip button:hover {
+  border-color: var(--mint);
+  background: #193238;
+  color: var(--mint);
+}
+.volTools {
+  margin-top: 14px;
+}
+.volTools label {
+  color: var(--soft);
+}
+#volSave {
+  margin-left: auto;
+  background: var(--mint);
+  color: #132723;
+  font-weight: 600;
+}
+#volSave:hover {
+  background: #b4f4e1;
+}
+@media (max-width: 700px) {
+  #volumeLab {
+    padding: 12px;
+    font-size: 12px;
+  }
+  #volViews {
+    gap: 6px;
+    margin: 10px 0;
+  }
+  #volViews figcaption {
+    flex-direction: column;
+    padding: 6px;
+    gap: 3px;
+  }
+  #volViews select {
+    max-width: 100%;
+    padding: 5px 2px;
+  }
+  #volPanel {
+    padding: 8px;
+  }
+  .volControl {
+    grid-template-columns: 68px 60px 1fr 34px;
+    gap: 5px;
+  }
+  .volControl button,
+  .volTitle button,
+  #volReset {
+    padding: 6px 4px;
+  }
+  .volControl output {
+    font-size: 12px;
+  }
+  #volStrip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  #volStrip canvas {
+    width: min(100%, 64px);
+  }
+  #volumeLab small {
+    font-size: 11px;
+  }
+  #volumeLab .volNav {
+    flex-wrap: nowrap;
+  }
+  .volNav .row {
+    justify-content: end;
+  }
+  #volSave {
+    margin: 0;
+    width: 100%;
+  }
+  .volTools label {
+    width: 100%;
+  }
+  .volTools select {
+    flex: 1;
+  }
+}

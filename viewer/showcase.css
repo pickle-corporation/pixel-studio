@@ -1,0 +1,321 @@
+:root {
+  --ink: #fff9d9;
+  --night: #090422;
+  --gold: #ffc649;
+  --lit: #66ffbd;
+  --step: polygon(
+    0 10px,
+    5px 10px,
+    5px 5px,
+    10px 5px,
+    10px 0,
+    calc(100% - 10px) 0,
+    calc(100% - 10px) 5px,
+    calc(100% - 5px) 5px,
+    calc(100% - 5px) 10px,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 5px) calc(100% - 10px),
+    calc(100% - 5px) calc(100% - 5px),
+    calc(100% - 10px) calc(100% - 5px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    10px calc(100% - 5px),
+    5px calc(100% - 5px),
+    5px calc(100% - 10px),
+    0 calc(100% - 10px)
+  );
+}
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #100e2a;
+  color: var(--ink);
+  font:
+    400 24px/1 Jersey,
+    monospace;
+}
+main {
+  width: min(90%, 880px, max(650px, 95svh));
+  padding: 20px 0 max(42px, 6svh);
+}
+h1 {
+  margin: 0 auto clamp(12px, 2.4svh, 32px);
+  width: fit-content;
+}
+h1 .studio-logo {
+  width: min(440px, 74vw, max(325px, 48svh));
+  filter: drop-shadow(0 5px #09042299);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.8svh, 26px) clamp(16px, 2.4vw, 25px);
+  filter: drop-shadow(0 6px #080320cc) drop-shadow(0 10px 18px #09042260);
+}
+.tile {
+  --frame: #7674ba;
+  --rim: #b1aaee;
+  position: relative;
+  display: block;
+  clip-path: var(--step);
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+  padding: 7px;
+  background: var(--night);
+  border: 0;
+  white-space: normal;
+}
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--rim) 0 4px,
+    var(--frame) 4px calc(100% - 5px),
+    #464072 0
+  );
+  clip-path: var(--step);
+}
+.art {
+  position: relative;
+  aspect-ratio: 2.13;
+  overflow: hidden;
+  border: 3px solid var(--night);
+  border-bottom-width: 4px;
+  background: #161438;
+}
+.art img,
+.art canvas {
+  display: block;
+  image-rendering: pixelated;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.art canvas {
+  object-fit: contain;
+  margin: auto;
+}
+.detective {
+  background: radial-gradient(ellipse at 50% 76%, #365672, #202947 58%, #161934);
+}
+.treasure {
+  background: radial-gradient(ellipse at 50% 68%, #704065, #382450 56%, #21153a);
+}
+.ring {
+  background: radial-gradient(ellipse at 50% 70%, #512039, #20152e 55%, #130e28);
+}
+.detective canvas {
+  height: 102%;
+  top: -1%;
+}
+.treasure canvas {
+  height: 94%;
+  top: -4%;
+}
+.ring canvas {
+  height: 112%;
+  top: -10%;
+}
+.detective::before,
+.treasure::before {
+  content: '';
+  position: absolute;
+  left: 35%;
+  width: 30%;
+  bottom: 5%;
+  height: 8%;
+  background: #0c092967;
+  clip-path: polygon(
+    0 30%,
+    14% 30%,
+    14% 0,
+    86% 0,
+    86% 30%,
+    100% 30%,
+    100% 70%,
+    86% 70%,
+    86% 100%,
+    14% 100%,
+    14% 70%,
+    0 70%
+  );
+}
+.tile span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 17px 12px;
+  font-size: clamp(28px, 3.8svh, 36px);
+  text-shadow: 0 3px var(--night);
+  background: #29234e;
+  box-shadow:
+    inset 0 3px #473c75,
+    inset 0 -4px #191638;
+}
+.tile span::after,
+dialog a::after {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 20px;
+  background: var(--gold);
+  clip-path: polygon(
+    0 0,
+    33.3% 0,
+    33.3% 20%,
+    66.6% 20%,
+    66.6% 40%,
+    100% 40%,
+    100% 60%,
+    66.6% 60%,
+    66.6% 80%,
+    33.3% 80%,
+    33.3% 100%,
+    0 100%
+  );
+}
+.tile:is(:hover, :focus-visible) {
+  --rim: #bbffdf;
+  --frame: var(--lit);
+  background: var(--night);
+  outline: none;
+}
+.tile:is(:hover, :focus-visible) span {
+  color: var(--lit);
+  background: #343064;
+}
+.tile:active {
+  transform: translateY(4px);
+}
+dialog {
+  width: min(93%, 460px);
+  max-height: 90svh;
+  background: #171437;
+  border: 4px solid #8782cb;
+  padding: 18px;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 4px var(--night),
+    0 8px 0 4px #09051b;
+}
+dialog::backdrop {
+  background: #06041acc;
+}
+dialog h2 {
+  font:
+    400 36px/1 Jersey,
+    monospace;
+  color: var(--lit);
+}
+dialog button {
+  color: var(--ink);
+  font-size: 32px;
+  padding: 0 8px 4px;
+  border-radius: 0;
+}
+dialog button:hover {
+  background: #433c71;
+}
+dialog a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 8px 8px;
+  margin-top: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: #28244f;
+  border: 2px solid #51487d;
+  font-size: 26px;
+}
+dialog a:hover,
+dialog a:focus-visible {
+  border-color: var(--lit);
+  background: #342e61;
+}
+dialog a::after {
+  margin-left: auto;
+}
+dialog small {
+  display: block;
+  color: #c6c1ed;
+  margin-top: 4px;
+  font:
+    400 18px/1 Jersey,
+    monospace;
+}
+dialog img {
+  width: 25%;
+  aspect-ratio: 1.35;
+  object-fit: contain;
+  background: #15122e;
+  image-rendering: pixelated;
+}
+dialog .scene {
+  object-fit: cover;
+}
+@media (max-width: 680px) {
+  main {
+    width: min(92%, 500px);
+  }
+  .grid {
+    gap: 14px 9px;
+  }
+  .art {
+    aspect-ratio: 1.13;
+  }
+  .tile span {
+    font-size: clamp(20px, 5.75vw, 28px);
+    padding: 10px 7px 12px;
+  }
+  .tile span::after {
+    width: 8px;
+    height: 15px;
+  }
+  .ring canvas {
+    width: 112%;
+    left: -6%;
+  }
+  .detective::before {
+    bottom: 5%;
+    width: 45%;
+    left: 28%;
+  }
+  .treasure::before {
+    bottom: 5%;
+    width: 54%;
+    left: 23%;
+  }
+  dialog {
+    padding: 12px;
+  }
+  dialog a {
+    gap: 9px;
+    font-size: 23px;
+  }
+  dialog img {
+    width: 22%;
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 365px) {
+  .tile span::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition: transform 130ms steps(3);
+  }
+  .tile:is(:hover, :focus-visible):not(:active) {
+    transform: translateY(-4px);
+  }
+}

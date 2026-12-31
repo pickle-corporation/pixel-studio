@@ -1,0 +1,146 @@
+#lightNav {
+  margin-left: auto;
+}
+#lightControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 9px 16px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--edge);
+}
+#lightControls .row {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#lightControls .row:first-child {
+  flex: 1;
+}
+#lightControls .row:first-child input {
+  flex: 1;
+  max-width: 260px;
+}
+#mapStudio.lit #mapControls select {
+  padding: 7px;
+  font-size: 13px;
+}
+#mapStudio.lit #mapControls button[aria-pressed='true'] {
+  color: var(--amber);
+  background: #403329;
+}
+#mapStudio.lit #mapWindow {
+  background: #071425;
+}
+#mapStudio.lit:has(#lightSplit:not([hidden])) #mapWindow {
+  height: clamp(335px, min(100dvh - 380px, 66vw - 194px), 920px);
+}
+#lightControls button,
+#lightControls select {
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  padding: 7px 10px;
+}
+#lightControls button[aria-pressed='true'],
+#litView[aria-pressed='true'] {
+  color: var(--amber);
+  background: #403329;
+}
+#lightControls label {
+  color: var(--soft);
+  font-size: 13px;
+}
+#lightControls output {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--amber);
+  display: inline-block;
+  min-width: 45px;
+}
+#lightControls input {
+  width: 112px;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+#lightSplit {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+#lightSplit input {
+  flex: 1;
+}
+#mapStudio.lit #harbour {
+  touch-action: none;
+  cursor: crosshair;
+}
+#mapStudio.lit #mapTools {
+  display: none;
+}
+#mapStudio.lit #mapWindow {
+  height: clamp(335px, min(100dvh - 384px, 66vw - 194px), 920px);
+}
+@media (min-width: 1350px) {
+  #mapStudio.lit #mapWindow {
+    height: clamp(366px, min(100dvh - 343px, 66vw - 194px), 920px);
+  }
+}
+@media (max-width: 1050px) {
+  #mapStudio.lit #mapWindow {
+    height: min(64vw, 68dvh);
+  }
+}
+@media (max-width: 680px) {
+  #lightControls {
+    padding: 9px;
+  }
+  #lightNav {
+    margin-left: 0;
+  }
+  #lightControls button,
+  #lightControls select {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  #lightControls input {
+    width: 90px;
+  }
+  #lightControls .row,
+  #lightControls .row:first-child {
+    width: 100%;
+    flex: auto;
+  }
+  #lightControls .row:first-child input {
+    min-width: calc(100% - 102px);
+  }
+  #mapStudio.lit:has(#lightSplit:not([hidden])) #mapWindow {
+    height: 62vw;
+  }
+  #lampControls,
+  #shadeTools {
+    flex: 1;
+    justify-content: space-between;
+  }
+  #shadeTools {
+    min-width: 100%;
+  }
+  #mapStudio.lit #mapControls select {
+    font-size: 12px;
+  }
+  #mapStudio.lit #mapControls button {
+    padding: 6px 8px;
+  }
+  #lampControls {
+    min-width: 132px;
+  }
+  #lightControls .meter + input {
+    flex: auto;
+  }
+  #lightControls .row button {
+    flex: 1;
+  }
+  #mapStudio.lit #mapWindow {
+    height: 62vw;
+  }
+}

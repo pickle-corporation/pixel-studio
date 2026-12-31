@@ -1,0 +1,279 @@
+main:has(#character:not([hidden])):has(#list button:only-child) {
+  display: block;
+}
+main:has(#character:not([hidden])) aside:has(#list button:only-child) {
+  display: none;
+}
+#character {
+  max-width: 1390px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 22px clamp(14px, 3vw, 54px);
+}
+.rigHead {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+#actions,
+#rigBar,
+#footing,
+.rigPanel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+#actions {
+  border-radius: 11px;
+  padding: 4px;
+  display: flex;
+}
+#actions button {
+  flex: 1 0 auto;
+}
+.rigLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 18px;
+}
+.testBench {
+  min-width: 0;
+}
+#stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  border: 1px solid #344552;
+  background: radial-gradient(ellipse at 30% 67%, #415263, #202c39 70%);
+}
+#stage > div {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: relative;
+  padding: 15px 0 0;
+}
+#stage > div + div {
+  background:
+    linear-gradient(#8fd3de0c 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(90deg, #8fd3de0c 1px, transparent 1px) center/24px 24px,
+    #0b161f;
+  border-left: 1px solid #344552;
+}
+#stage span {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  color: #e3edf6;
+}
+#stage canvas {
+  width: min(100%, clamp(345px, 100dvh - 455px, 576px));
+  display: block;
+  aspect-ratio: 1;
+}
+#rigBar {
+  border-top: none;
+  border-bottom: none;
+  padding: 12px;
+  gap: 7px;
+}
+#rigBar button {
+  padding: 7px;
+}
+#rigPlay {
+  background: var(--mint);
+  color: var(--bg);
+  height: 34px;
+  width: 34px;
+  flex-shrink: 0;
+  border-radius: 100%;
+}
+#strip,
+#facings {
+  display: flex;
+  gap: 5px;
+}
+#strip {
+  flex: 1;
+  overflow: auto;
+}
+#strip button,
+#facings button {
+  flex: 1;
+  min-width: 23px;
+  border: 1px solid var(--edge);
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--soft);
+  background: #16222d;
+}
+#strip button[data-event='true'] {
+  box-shadow: inset 0 -3px #ffbd7d;
+}
+#strip button[aria-pressed='true'],
+#facings button[aria-pressed='true'] {
+  border-color: var(--mint);
+  background: #1b3a3f;
+  color: var(--mint);
+}
+#footing {
+  padding: 11px 16px;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--soft);
+  border-radius: 0 0 10px 10px;
+  flex-wrap: wrap;
+}
+#foot {
+  color: #ffa5a1;
+}
+#event {
+  color: var(--amber);
+}
+#facings {
+  margin-top: 16px;
+  gap: 8px;
+}
+#facings button {
+  padding: 3px 1px 9px;
+}
+#facings canvas {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-width: 128px;
+}
+.rigPanel {
+  padding: 17px;
+  border-radius: 12px;
+  font-size: 13px;
+  align-self: start;
+}
+.rigPanel select {
+  display: block;
+  width: 100%;
+  margin: 5px 0 14px;
+  background: #0a131b;
+}
+#xyz {
+  color: var(--mint);
+  margin: -7px 0 14px;
+  min-height: 18px;
+  font-size: 11px;
+}
+.rigPanel .between {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+}
+#resetLayers {
+  padding: 4px 7px;
+  font-size: 12px;
+  color: var(--mint);
+}
+#parts {
+  display: grid;
+  gap: 5px;
+  margin: 6px 0 15px;
+}
+#parts label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+#parts label:has(input:disabled) {
+  opacity: 0.42;
+}
+#parts input {
+  accent-color: var(--mint);
+  width: 15px;
+  height: 15px;
+  margin: 2px;
+}
+@media (max-width: 930px) {
+  .rigLayout {
+    grid-template-columns: 1fr;
+  }
+  .rigPanel {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .rigPanel > *:nth-child(n + 5) {
+    grid-column: span 2;
+  }
+  .rigPanel select {
+    margin: 0;
+  }
+  #parts {
+    grid-template-columns: 1fr 1fr;
+  }
+  #xyz {
+    margin: 8px 0 0;
+  }
+  #readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  #stage span {
+    font-size: 9px;
+    top: 9px;
+    left: 10px;
+  }
+}
+@media (max-width: 620px) {
+  #character {
+    padding: 14px 10px;
+  }
+  #actions {
+    width: 100%;
+  }
+  #actions button {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+  #facings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+  }
+  #facings canvas {
+    max-width: 72px;
+  }
+  #rigBar {
+    padding: 9px 5px;
+    gap: 1px;
+  }
+  #strip {
+    gap: 1px;
+  }
+  #rigBar button {
+    padding: 6px 2px;
+  }
+  #rigBack,
+  #rigNext {
+    min-width: 20px;
+  }
+  #strip button {
+    min-width: 18px;
+    font-size: 11px;
+  }
+  #rigBar select {
+    padding: 5px;
+  }
+  #footing {
+    font-size: 10px;
+    padding: 8px;
+    gap: 6px;
+  }
+  #stage > div {
+    padding-top: 22px;
+  }
+  .rigPanel {
+    padding: 12px;
+  }
+}

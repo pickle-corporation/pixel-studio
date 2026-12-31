@@ -1,0 +1,10 @@
+{
+  "version": 5,
+  "title": "Courier Island",
+  "resources": [
+    "scenes/island.json",
+    "assets/tilesets/harbor-tiles.json",
+    "assets/objects/sedge.json",
+    "assets/objects/bloom.json"
+  ]
+}

@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+import { demo, inspect, marketplace } from './core/distribution.mjs'
+import { edit, retouch } from './core/retouch.mjs'
+import { nativeExport } from './exporters/panorama/index.mjs'
+import { setStyle, brief, collect, anchor } from './core/direction.mjs'
+import { setMode, character, init, add, addVariant, loadProject } from './core/project.mjs'
+import { build, verify } from './core/build.mjs'
+import { bakeVolume } from './core/volumes.mjs'
+import { buildLibrary } from './core/library.mjs'
+
+const [command, root, ...args] = process.argv.slice(2)
+const count = (n) => n + (n === 1 ? ' asset' : ' assets')
+const usage = [
+  'node studio.mjs init DIR [TITLE]',
+  'node studio.mjs add DIR ID IMAGE.png [TITLE]',
+  'node studio.mjs variant DIR ID VERSION IMAGE.png [TITLE]',
+  'node studio.mjs check|build|verify DIR',
+  'node studio.mjs style DIR PROFILE.json',
+  'node studio.mjs brief DIR ID TITLE SUBJECT [GUIDE]',
+  'node studio.mjs collect DIR ID IMAGE.png',
+  'node studio.mjs anchor DIR ID',
+  'node studio.mjs mode DIR ID layers|volume|both',
+  'node studio.mjs character DIR ID',
+  'node studio.mjs volume DIR ID',
+  'node studio.mjs edit DIR ID DESTINATION',
+  'node studio.mjs retouch DIR ID WORKSHOP',
+  'node studio.mjs native DIR ID DESTINATION',
+  'node studio.mjs library [LIBRARY_DIR]',
+  'node studio.mjs doctor',
+  'node studio.mjs marketplace',
+  'node studio.mjs demo NEW_DIR',
+].join('\n')
+
+try {
+  if (command === 'marketplace' && !root) {
+    console.log(marketplace())
+  } else if (command === 'doctor' && !root) {
+    const info = inspect()
+    console.log(
+      'Pixel Studio ' +
+        info.version +
+        ' · Node ' +
+        process.versions.node +
+        ' · ' +
+        info.files.length +
+        ' files ' +
+        (info.installed ? 'verified' : 'in repository') +
+        ' · 7 projects',
+    )
+  } else if (command === 'demo' && root && !args.length) {
+    console.log(demo(root))
+  } else if (command === 'edit' && root && args.length === 2) {
+    verify(root)
+    console.log(edit(root, ...args))
+  } else if (command === 'retouch' && root && args.length === 2) {
+    console.log(retouch(root, ...args))
+  } else if (command === 'native' && root && args.length === 2) {
+    console.log(nativeExport(root, ...args))
+  } else if (command === 'volume' && root && args.length === 1) {
+    console.log(bakeVolume(root, args[0]))
+  } else if (command === 'mode' && root && args.length === 2) {
+    setMode(root, ...args)
+    console.log(args[0] + ' · ' + args[1])
+  } else if (command === 'character' && root && args.length === 1) {
+    console.log(character(root, args[0]))
+  } else if (command === 'style' && root && args.length === 1) {
+    setStyle(root, args[0])
+    console.log(root + '/art-direction/style.json')
+  } else if (command === 'brief' && root && [3, 4].includes(args.length)) {
+    console.log(JSON.stringify(brief(root, ...args)))
+  } else if (command === 'collect' && root && args.length === 2) {
+    console.log(collect(root, ...args))
+  } else if (command === 'anchor' && root && args.length === 1) {
+    console.log(JSON.stringify(anchor(root, args[0])))
+  } else if (command === 'library' && !args.length) {
+    const data = buildLibrary(root)
+    console.log(
+      (root ?? 'library') +
+        '/index.html · ' +
+        data.courses.length +
+        ' lessons · ' +
+        data.files +
+        ' verified files',
+    )
+  } else if (command === 'init' && root && args.length <= 1) {
+    init(root, args[0])
+    console.log(root + '/studio.json')
+  } else if (command === 'add' && root && [2, 3].includes(args.length)) {
+    add(root, ...args)
+    console.log(root + '/assets/objects/' + args[0] + '.json')
+  } else if (command === 'variant' && root && [3, 4].includes(args.length)) {
+    addVariant(root, ...args)
+    console.log('Version added · ' + args[1])
+  } else if (command === 'check' && root && !args.length) {
+    const { project } = loadProject(root)
+    console.log(project.title + ' · ' + count(project.assets.length) + ' · checks passed')
+  } else if (['build', 'verify'].includes(command) && root && !args.length) {
+    const report = command === 'build' ? build(root) : verify(root)
+    console.log(
+      root + '/reviews/index.html · ' + count(report.resources.length) + ' · ' + report.sha256,
+    )
+  } else {
+    console.log(usage)
+    if (command && command !== '--help') process.exitCode = 1
+  }
+} catch (error) {
+  console.error('Pixel Studio · ' + error.message)
+  process.exitCode = 1
+}

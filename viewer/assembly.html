@@ -1,0 +1,21 @@
+<section id="assembly" hidden>
+  <div class="between shopHeading">
+    <div><h1 id="shopName"></h1><small id="shopSize"></small></div>
+    <nav id="shopModes" aria-label="Views"></nav>
+  </div>
+  <div id="plates"></div>
+  <div id="switches"></div>
+  <div id="shopBar">
+    <div class="row" id="hinge">
+      <button id="swing">▶ Door</button>
+      <input id="degrees" type="range" min="0" step="1" aria-label="Door angle">
+      <output for="degrees" id="angle"></output>
+    </div>
+    <button id="sectionView">Cutaway</button>
+    <button id="shopDiff" title="Highlight changes from the initial state">Changes</button>
+    <button id="shopGrid">2:1 grid</button>
+    <button id="shopScale">1×</button>
+    <button id="shopReset">Reset</button>
+  </div>
+  <div id="shopNote" role="status"></div>
+</section>

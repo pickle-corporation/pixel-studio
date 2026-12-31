@@ -1,0 +1,118 @@
+{
+  "id": "harbor-tiles",
+  "kind": "tilesets",
+  "title": "Harbor tiles",
+  "size": [640, 676],
+  "terrain": {
+    "palette": {
+      "rock": ["#141c32", "#282b40", "#383a54", "#515068", "#696882", "#878395", "#b6a9a9", "#e7ccae"],
+      "dark": ["#091d33", "#0c2a43", "#103951", "#10465d", "#14586a", "#1b7081", "#388597", "#66bbae", "#a2ded0"],
+      "pine": ["#0d2032", "#0d3244", "#124854", "#136462", "#2d8272", "#61a571", "#abca74", "#e7d486"],
+      "brass": ["#3f2030", "#763735", "#a75232", "#da7937", "#ffa841", "#ffc852", "#ffe491", "#fff8c8"],
+      "wood": ["#20172a", "#362035", "#552e39", "#78403f", "#9c5750", "#c17555", "#e6a56b", "#f7ca89"]
+    },
+    "props": {
+      "mailbox": {
+        "file": "sources/harbor/mailbox-volume.png",
+        "anchor": [24, 44],
+        "shadow": { "base": [12, 34], "reach": 6 },
+        "footprint": [1, 1],
+        "kind": "prop"
+      },
+      "maple": {
+        "file": "sources/harbor/maple.png",
+        "anchor": [45, 110],
+        "footprint": [1, 1],
+        "kind": "tree"
+      },
+      "laurel": {
+        "file": "sources/harbor/laurel.png",
+        "anchor": [45, 108],
+        "footprint": [1, 1],
+        "kind": "tree"
+      },
+      "bloom": {
+        "foliage": true,
+        "file": "sources/harbor/bloom.png",
+        "anchor": [22, 25],
+        "footprint": [1, 1],
+        "kind": "prop"
+      },
+      "sedge": {
+        "foliage": true,
+        "file": "sources/harbor/sedge.png",
+        "anchor": [22, 22],
+        "footprint": [1, 1],
+        "kind": "prop"
+      },
+      "inn": {
+        "windows": [[-20, -74, 53], [21, -52, 57], [-35, 13, 52], [61, -6, 64]],
+        "file": "sources/harbor/inn.png",
+        "anchor": [73, 141],
+        "shadow": { "base": [2, 155], "reach": 12 },
+        "footprint": [4, 3],
+        "kind": "building"
+      },
+      "bakery": {
+        "windows": [[-26, -47, 41], [-9, 29, 47], [57, 13, 61]],
+        "file": "sources/harbor/bakery.png",
+        "anchor": [73, 105],
+        "shadow": { "base": [2, 155], "reach": 8 },
+        "footprint": [4, 3],
+        "kind": "building"
+      },
+      "crate": {
+        "file": "sources/harbor/crate.png",
+        "anchor": [21, 30],
+        "footprint": [1, 1],
+        "kind": "prop"
+      },
+      "barrel": {
+        "file": "sources/harbor/barrel.png",
+        "anchor": [14, 30],
+        "footprint": [1, 1],
+        "kind": "prop"
+      },
+      "post": {
+        "lamp": true,
+        "file": "sources/harbor/post.png",
+        "anchor": [9, 22],
+        "footprint": [1, 1],
+        "kind": "prop"
+      },
+      "sail": {
+        "file": "sources/harbor/sail.png",
+        "anchor": [55, 128],
+        "footprint": [1, 1],
+        "kind": "boat"
+      },
+      "skiff": {
+        "file": "sources/harbor/skiff.png",
+        "anchor": [55, 39],
+        "footprint": [1, 1],
+        "kind": "boat"
+      },
+      "sail-y": {
+        "file": "sources/harbor/sailY.png",
+        "anchor": [55, 128],
+        "footprint": [1, 1],
+        "kind": "boat"
+      },
+      "skiff-y": {
+        "file": "sources/harbor/skiffY.png",
+        "anchor": [55, 39],
+        "footprint": [1, 1],
+        "kind": "boat"
+      },
+      "compass": {
+        "windows": [[-13, 47, 68], [39, 18, 75]],
+        "file": "sources/harbor/compass-volume.png",
+        "anchor": [101, 116],
+        "shadow": { "base": [22, 198], "reach": 10 },
+        "footprint": [5, 4],
+        "kind": "building"
+      }
+    },
+    "actor": "sources/harbor/marlow.json"
+  }
+}
