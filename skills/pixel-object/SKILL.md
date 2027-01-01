@@ -3,6 +3,8 @@ name: pixel-object
 description: Create pixel art props, inventory icons, coherent sprite sets and interactive or pre-rendered 2.5D objects. Compare human scale, metal reflections, worn surfaces and wheel blur in interactive scenes.
 ---
 
+For visual polish of an existing result, or if the first preview shows a problem with silhouette, shading or scale, use [Enhance](../enhance/SKILL.md) before delivery. Compare at game scale. Skip this pass for gameplay-only changes or when the approved visuals already meet the brief.
+
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
 For [playable examples](../../docs/studies.md), choose titan for human scale, mirror for polished armor, relic for rust and paint wear or velocity for blurred wheels.

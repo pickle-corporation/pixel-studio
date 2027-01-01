@@ -3,6 +3,8 @@ name: pixel-character
 description: Research visual references and generate original animated pixel art characters from natural language prompts, directional sprite sheets, walk cycles, equipment layers and attachment points.
 ---
 
+For visual polish of an existing result, or if the first preview shows a problem with silhouette, joints or animation, use [Enhance](../enhance/SKILL.md) before delivery. Compare at game scale. Skip this pass for gameplay-only changes or when the approved visuals already meet the brief.
+
 For any new protagonist start with [one-prompt generation](../../docs/generation.md). Follow the visual reference workflow below before drawing. Use cast for a standalone character or play for a scene. Handle the ImageGen request and response exchange yourself. Keep the same actor across poses. Inspect the six side-view clips or eight directional views before submitting. Use the explicit design and skeleton workflow below for existing rigs, approved designs and requests for skeleton validation. Never add a named anatomy or a role-specific asset to the plugin.
 
 For a new Godot or Unity scene with eight-way animation, lighting and parallax follow [Playable worlds](../../docs/play.md). Choose the layout and interactions from the prompt. Use [Animated crossings](../../docs/passage.md) for a requested filmed traversal.

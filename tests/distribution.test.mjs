@@ -33,8 +33,8 @@ test('Distribution · versions, sources and agent references', () => {
     ['README.md', 'inventory.json', ...Object.keys(inventory)].map((name) => 'library/' + name).sort(),
   )
   const commands = [...intro.matchAll(/\$pixel-studio:([\w-]+)/g)].map((m) => m[1]).sort()
-  const creators = skills.filter((name) => name !== 'pixel-gallery')
-  assert.deepEqual(commands, creators)
+  const creators = skills.filter((name) => name !== 'pixel-gallery' && name !== 'enhance')
+  assert.deepEqual(commands, ['enhance', ...creators])
   const demos = [...intro.matchAll(/src="(docs\/demos\/[^"]+)"/g)].map((m) => m[1])
   assert.equal(demos.length, creators.length)
   assert.equal(new Set(demos).size, creators.length)
@@ -46,11 +46,14 @@ test('Distribution · versions, sources and agent references', () => {
   for (const skill of skills) {
     const folder = join('skills', skill)
     const source = fs.readFileSync(join(folder, 'SKILL.md'), 'utf8')
+    if (creators.includes(skill)) assert.ok(source.includes('../enhance/SKILL.md'), skill)
     for (const [, target] of source.matchAll(/\]\(([^)]+\.md)\)/g))
       assert.ok(list.includes(join(folder, target)), skill + ' · missing ' + target)
   }
   for (const name of projects) assert.ok(list.includes('examples/' + name + '/studio.json'))
   for (const name of [
+    'skills/enhance/references/graphics-vocabulary.md',
+    'skills/enhance/agents/openai.yaml',
     'adapters/pixelfx/LICENSE',
     'adapters/ply2d/LICENSE',
     'adapters/spritekiln/LICENSE',

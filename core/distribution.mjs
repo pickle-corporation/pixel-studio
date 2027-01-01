@@ -11,7 +11,7 @@ const read = (dir, key) => fs.readFileSync(local(dir, key))
 const load = (dir, key) => JSON.parse(read(dir, key))
 export const projects = ['forest', 'marlow', 'compass', 'harbor', 'chest', 'effects', 'outpost', 'crossing']
 
-export const skills = ['pixel-character', 'pixel-effects', 'pixel-environment', 'pixel-gallery', 'pixel-object', 'pixel-scene']
+export const skills = ['enhance', 'pixel-character', 'pixel-effects', 'pixel-environment', 'pixel-gallery', 'pixel-object', 'pixel-scene']
 
 // Release from tracked sources only. A copy installed by Codex carries
 // its own inventory, so the end user never needs Git to open the demos.

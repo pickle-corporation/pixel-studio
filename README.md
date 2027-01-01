@@ -77,6 +77,10 @@ Add snowfall, reflections and a campfire. Export to Godot and Unity.
 </tr>
 </table>
 
+## Visual refinement
+
+Use `$pixel-studio:enhance` on an existing render, sprite or animation. Pixel Studio also calls [Enhance](skills/enhance/SKILL.md) when a preview reveals a visual problem. Compare the same camera and action before and after the change.
+
 ## Playable worlds
 
 [Build a world from a prompt](docs/play.md) with original locations, free movement, eight-view character animation, atmospheric lighting, foreground depth and exits between locations. Includes matching Godot and Unity projects.
