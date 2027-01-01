@@ -1,0 +1,119 @@
+body {
+  background: transparent;
+}
+main {
+  max-width: 1280px;
+  width: calc(100% - 84px);
+  margin: 26px auto 48px;
+  font:
+    22px/1.1 Jersey,
+    monospace;
+}
+#grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+#grid article {
+  box-shadow: var(--frame);
+  background: #191535;
+  overflow: hidden;
+}
+#grid a {
+  text-decoration: none;
+}
+#grid a:focus-visible {
+  outline-offset: -3px;
+}
+#grid .cover {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  aspect-ratio: 16/9;
+}
+.cover img,
+.cover iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover img {
+    transition: transform 0.28s steps(6);
+  }
+  .cover:hover img {
+    transform: scale(1.045);
+  }
+}
+#grid h2 {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px 15px 11px;
+  background: linear-gradient(transparent, #0b081dd9 78%);
+  font-size: 30px;
+  color: var(--ink);
+}
+#grid h2::after {
+  content: '';
+  float: right;
+  background: var(--mint);
+  width: 14px;
+  height: 18px;
+  margin: 6px 0;
+  clip-path: polygon(
+    0 0,
+    25% 0,
+    25% 15%,
+    50% 15%,
+    50% 30%,
+    75% 30%,
+    75% 42%,
+    100% 42%,
+    100% 58%,
+    75% 58%,
+    75% 70%,
+    50% 70%,
+    50% 85%,
+    25% 85%,
+    25% 100%,
+    0 100%
+  );
+}
+#grid .cover:is(:hover, :focus-visible) h2,
+#grid .link:is(:hover, :focus-visible) {
+  color: var(--mint);
+}
+#grid .link,
+#grid .about {
+  display: block;
+  color: var(--soft);
+  border-top: 2px solid #342e5a;
+  padding: 11px 15px;
+}
+#grid .link:is(:hover, :focus-visible) {
+  background: #29234e;
+}
+@media (max-width: 980px) {
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+  }
+  main {
+    width: calc(100% - 48px);
+  }
+}
+@media (max-width: 620px) {
+  main {
+    width: calc(100% - 34px);
+    margin-top: 17px;
+  }
+  #grid {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+}

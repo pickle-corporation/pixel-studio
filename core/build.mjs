@@ -3,12 +3,16 @@ import path from 'node:path'
 import { check, hash, json, local, replace } from './io.mjs'
 import { effectScript, effectFiles } from './effects.mjs'
 import { volumeScript, volumeFiles } from './volumes.mjs'
+import { fieldFiles } from '../exporters/field/atlas.mjs'
 import { proof } from '../exporters/panorama/proof.mjs'
 import { panoramaFiles } from './panorama.mjs'
 import { mapFiles } from './maps.mjs'
 import { assemblyFiles } from './assemblies.mjs'
 import { characterFiles } from './characters.mjs'
 import { loadProject } from './project.mjs'
+import { scenes } from './scenes.mjs'
+import { material } from '../exporters/scenes/materials.mjs'
+import { playback } from './playback.mjs'
 import { decodeRGBA, encodeRGBA } from './png.mjs'
 
 const template = (name) => fs.readFileSync(new URL('../viewer/' + name, import.meta.url), 'utf8')
@@ -18,15 +22,16 @@ const template = (name) => fs.readFileSync(new URL('../viewer/' + name, import.m
 let scenery
 function forest() {
   if (scenery) return scenery
-  const width = 512, height = 256
+  const width = 512,
+    height = 256
   const layers = ['Horizon', 'Oaks', 'Undergrowth'].map((name) => {
     const file = new URL('../examples/forest/sources/planes/' + name + '.png', import.meta.url)
     const source = decodeRGBA(fs.readFileSync(file), name)
     const pixels = Buffer.alloc(width * height * 4)
     for (let y = 0; y < height; y++) {
-      const row = Math.floor((y + 0.5) * source.height / height) * source.width
+      const row = Math.floor(((y + 0.5) * source.height) / height) * source.width
       for (let x = 0; x < width; x++) {
-        const pos = (row + Math.floor((x + 0.5) * source.width / width)) * 4
+        const pos = (row + Math.floor(((x + 0.5) * source.width) / width)) * 4
         const dst = (y * width + x) * 4
         if (!source.pixels[pos + 3]) continue
         for (let c = 0; c < 3; c++) pixels[dst + c] = source.pixels[pos + c] & 0xf0
@@ -69,7 +74,38 @@ export function page(name, data, home) {
   }
   const include = (ext) => panels.map((p) => template(p + '.' + ext)).join('\n')
   const runtime = panels.includes('effects') ? effectScript(data.assets) : ''
+  const sceneryScripts =
+    name === 'field' || data.renderer === 'courtyard'
+      ? ['field-distance.js', 'field-plants.js', 'field-light.js']
+      : []
+  const fieldCode =
+    name === 'field' || name === 'study'
+      ? (name === 'field' || data.field ? ['motion', 'ground'] : [])
+          .map((key) =>
+            fs
+              .readFileSync(new URL('./' + key + '.mjs', import.meta.url), 'utf8')
+              .replaceAll('export function ', 'function '),
+          )
+          .concat(['field-input.js', ...sceneryScripts].map(template))
+          .join('\n') + '\n'
+      : ''
+  const renderer = data.renderer ?? data.id
   const js =
+    (name === 'study' && data.subject === 'knight' ? template('studies/knight.js') + '\n' : '') +
+    (name === 'study' && ['titan', 'relic', 'sanctum'].includes(renderer)
+      ? template('studies/occlusion.js') + '\n'
+      : '') +
+    (name === 'study' && (['snow', 'composition'].includes(renderer) || data.id === 'forge')
+      ? template('flame.js') + '\n'
+      : '') +
+    (name === 'study'
+      ? template('studies/' + renderer + '.js') +
+        '\nconst createScene = create' +
+        renderer[0].toUpperCase() +
+        renderer.slice(1) +
+        '\n'
+      : '') +
+    fieldCode +
     runtime +
     (panels.includes('volumes') ? volumeScript(data.assets) : '') +
     include('js')
@@ -77,7 +113,10 @@ export function page(name, data, home) {
       .replace("'@@LIGHT_SHADER@@'", () => JSON.stringify(template('surfaces.frag')))
   // Reviews travel as a single HTML file, even outside the gallery.
   const logo = fs.readFileSync(new URL('../viewer/pixel-studio.png', import.meta.url), 'base64')
-  const font = fs.readFileSync(new URL('../viewer/fonts/Jersey10-Regular.ttf', import.meta.url), 'base64')
+  const font = fs.readFileSync(
+    new URL('../viewer/fonts/Jersey10-Regular.ttf', import.meta.url),
+    'base64',
+  )
   const theme = template('theme.css')
     .replace('pixel-studio.png', 'data:image/png;base64,' + logo)
     .replace('fonts/Jersey10-Regular.ttf', 'data:font/ttf;base64,' + font)
@@ -86,7 +125,14 @@ export function page(name, data, home) {
     .replace('@@FOREST@@', forest)
     .replace('@@PIXEL@@', () => template('pixel.css'))
     .replace('@@PANELS@@', () => include('html'))
-    .replace('@@CSS@@', () => theme + include('css'))
+    .replace(
+      '@@CSS@@',
+      () =>
+        theme +
+        include('css') +
+        (fieldCode ? template('field-input.css') : '') +
+        (['field', 'studies', 'study'].includes(name) ? template(name + '.css') : ''),
+    )
     .replace('@@JS@@', () => js + '\n' + template(name + '.js') + '\n' + template('parallax.js'))
     .replace('@@DATA@@', () => safe)
 }
@@ -111,7 +157,47 @@ function render(root, gallery = false) {
         })
       }
     }
-  const html = page('review', project, home)
+  const first = project.assets[0]
+  let html
+  if (first?.studies) {
+    const { studies, ...night } = first
+    const nestedHome = home === 'index.html' ? '../index.html' : '../' + home
+    const cards = []
+    function preview(id) {
+      const file = new URL('../viewer/studies/' + id + '.preview.png', import.meta.url)
+      return fs.existsSync(file) ? fs.readFileSync(file, 'base64') : null
+    }
+    function addScene(id, body) {
+      comparisons.push({ file: 'reviews/scenes/' + id + '.html', bytes: Buffer.from(body) })
+    }
+    const recipes = scenes(first)
+    for (const study of studies) {
+      const { id, title, effects, custom } = study
+      const primary = Object.keys(effects)[0]
+      cards.push({
+        id,
+        title,
+        effects: { [primary]: effects[primary] },
+        poster: custom ? null : preview(id),
+      })
+      const actor = !study.subject || study.subject === 'rowan' ? first.variants[0] : undefined
+      const recipe = recipes.find((scene) => scene.id === id)
+      const components = recipe.renderer === 'composition' ? playback(recipe).fx : undefined
+      const artwork = { ...study.artwork }
+      if (components && effects.wear) {
+        const surface = { ...recipe, effects: { wear: 1 } }
+        artwork.weathered = material(
+          surface,
+          playback(recipe).layers[0],
+          Buffer.from(artwork.land, 'base64'),
+        ).toString('base64')
+      }
+      addScene(id, page('study', { ...study, artwork, actor, components }, nestedHome))
+    }
+    cards.push({ id: 'night', title: first.title, effects: {}, poster: preview('night') })
+    addScene('night', page('field', { ...project, assets: [night], back: true }, nestedHome))
+    html = page('studies', { cards }, home)
+  } else html = page(first?.field ? 'field' : 'review', project, home)
   const report = {
     version: 5,
     title: project.title,
@@ -179,6 +265,7 @@ function render(root, gallery = false) {
       const v = a.variants.find((v) => v.id === 'palette')
       return { file: 'reviews/sprites/' + a.id + '.png', bytes: Buffer.from(v.png, 'base64') }
     })
+  for (const asset of project.assets) if (asset.field) sprites.push(...fieldFiles(asset))
   for (const asset of project.assets) if (asset.panorama) sprites.push(...panoramaFiles(asset))
   for (const asset of project.assets) if (asset.volume) sprites.push(...volumeFiles(asset))
   for (const asset of project.assets) if (asset.effect) sprites.push(...effectFiles(asset))

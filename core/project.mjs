@@ -2,6 +2,7 @@ import * as fs from 'node:fs'
 import path from 'node:path'
 import { check, hash, json, local, replace, snapshot } from './io.mjs'
 import { makeEffect, backdrop } from './effects.mjs'
+import { makeField } from './field.mjs'
 import { makePanorama } from './panorama.mjs'
 import { makeVolume } from './volumes.mjs'
 import { makeScene } from './maps.mjs'
@@ -221,6 +222,10 @@ export function loadProject(root) {
       kinds.includes(a.kind) && text(a.title) && point(a.size) && a.size.every(positive),
       file + ' · invalid description',
     )
+    if(a.field!==undefined){
+      check(resources.length===1 && id(a.id) && file==='scenes/'+a.id+'.json','A field needs its own scene project')
+      return makeField(snap,a)
+    }
     if (a.panorama !== undefined) {
       check(id(a.id) && file === 'scenes/' + a.id + '.json', 'Invalid panorama path')
       return makePanorama(snap, a)

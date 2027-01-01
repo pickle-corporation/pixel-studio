@@ -27,6 +27,9 @@ try {
       throw new Error('Unexpected gallery link · ' + url)
     files.add(file)
   }
+  const scenes = 'examples/crossing/reviews/scenes'
+  for (const file of fs.readdirSync(local(gallery, scenes)))
+    if (file.endsWith('.html')) files.add(scenes + '/' + file)
   fs.mkdirSync(destination)
   for (const file of files) {
     const target = local(destination, file)

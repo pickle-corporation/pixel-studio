@@ -1,0 +1,5 @@
+{
+  "version": 5,
+  "title": "Night Crossing",
+  "resources": ["scenes/crossing.json"]
+}

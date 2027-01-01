@@ -1,19 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pixel-studio",
-  "version": "1.0.0",
-  "description": "Create and animate 2D and 2.5D game art with Codex and local tools. Export PNG, JSON and Aseprite files, or open the forest in Godot and Unity.",
+  "version": "1.1.0",
+  "description": "Create pixel art, animate characters and build playable scenes for the web, Godot and Unity. Export PNG, JSON and Aseprite files.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Pixel Studio",
         "shortDescription": "2D and 2.5D game art",
-        "longDescription": "Create and animate 2D and 2.5D game art with Codex and local tools. Export PNG, JSON and Aseprite files, or open the forest in Godot and Unity.",
+        "longDescription": "Create pixel art, animate characters and build playable scenes for the web, Godot and Unity. Export PNG, JSON and Aseprite files.",
         "developerName": "craft-man",
         "category": "Productivity",
         "defaultPrompt": [
           "Open the Pixel Studio gallery.",
-          "Create a set of original sprites with a shared palette.",
+          "Build a playable snowy pass with a knight, firelight and footprints for Godot and Unity.",
           "Compare Rowan in Godot and Unity."
         ]
       }

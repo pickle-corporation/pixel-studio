@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { check, json } from '../../core/io.mjs'
 import { loadProject } from '../../core/project.mjs'
 import { encodeRGBA } from '../../core/png.mjs'
+import { exportField } from '../field/index.mjs'
 import { godotShader, unityShader, textures } from './shader.mjs'
 export const shots = [
   { id: 'departure', title: 'Departure', ms: 455 },
@@ -57,7 +58,9 @@ export function nativeData(asset) {
   return { travel, maps }
 }
 export function nativeExport(root, id, dest) {
-  const asset = loadProject(root).project.assets.find((a) => a.id === id)
+  const { assets } = loadProject(root).project
+  if (assets[0]?.field) return exportField(assets[0], dest, id)
+  const asset = assets.find((a) => a.id === id)
   const { travel, maps } = nativeData(asset)
   const base = dest
   mkdirSync(base)

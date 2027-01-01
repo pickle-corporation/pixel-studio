@@ -9,9 +9,9 @@ import { build, homeLogo, verify } from './build.mjs'
 export const root = fileURLToPath(new URL('../', import.meta.url))
 const read = (dir, key) => fs.readFileSync(local(dir, key))
 const load = (dir, key) => JSON.parse(read(dir, key))
-export const projects = ['forest', 'marlow', 'compass', 'harbor', 'chest', 'effects', 'outpost']
+export const projects = ['forest', 'marlow', 'compass', 'harbor', 'chest', 'effects', 'outpost', 'crossing']
 
-export const skills = ['pixel-character', 'pixel-effects', 'pixel-environment', 'pixel-gallery', 'pixel-object']
+export const skills = ['pixel-character', 'pixel-effects', 'pixel-environment', 'pixel-gallery', 'pixel-object', 'pixel-scene']
 
 // Release from tracked sources only. A copy installed by Codex carries
 // its own inventory, so the end user never needs Git to open the demos.

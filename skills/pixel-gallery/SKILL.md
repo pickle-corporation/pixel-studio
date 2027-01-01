@@ -1,7 +1,13 @@
 ---
 name: pixel-gallery
-description: Open the interactive Pixel Studio gallery or a specific example to explore characters, environments, objects and effects.
+description: Open the Pixel Studio gallery, playable scenes or a specific example to compare characters, environments, objects and effects.
 ---
+
+For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
+
+For playable examples, open `examples/crossing/reviews/index.html` in the generated gallery. Use the [scene guide](../../docs/studies.md) to link directly to the requested principle.
+
+For Night Crossing, open `examples/crossing/reviews/scenes/night.html`. For a user project, open its verified `reviews/index.html`. Use **Auto** and **Run** to show tree depth. See the [field controls](../../docs/crossing.md).
 
 Open the gallery when invoked without arguments. Reuse an existing generated gallery in the workspace when available. Otherwise, from the plugin root two levels above this file, run `node studio.mjs doctor` and `node studio.mjs demo NEW_DIR` with a fresh absolute destination outside the plugin cache.
 

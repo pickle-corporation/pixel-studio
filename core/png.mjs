@@ -64,17 +64,29 @@ function paeth(a, b, c) {
 }
 
 export function decodeRGBA(bytes, file, maxPixels) {
-  const { width, height, stride, raw } = unpack(bytes, file, maxPixels)
-  check(stride === 1 + width * 4, file + ' · image generation requires a transparent RGBA PNG')
-  const pixels = Buffer.alloc(width * height * 4)
+  const image = unpack(bytes, file, maxPixels)
+  check(
+    image.stride === 1 + image.width * 4,
+    file + ' · image generation requires a transparent RGBA PNG',
+  )
+  return unfilter(image)
+}
+
+export function decodeImage(bytes, file, maxPixels) {
+  return unfilter(unpack(bytes, file, maxPixels))
+}
+
+function unfilter({ width, height, stride, raw }) {
+  const channels = (stride - 1) / width
+  const pixels = Buffer.alloc(width * height * 4, channels === 3 ? 255 : 0)
   const line = width * 4
   for (let y = 0; y < height; y++) {
     const filter = raw[y * stride]
-    for (let i = 0; i < line; i++) {
-      const j = y * line + i
-      const a = i >= 4 ? pixels[j - 4] : 0,
+    for (let i = 0, j = y * line; i < stride - 1; i++, j++) {
+      if (channels === 3 && j % 4 === 3) j++
+      const a = i >= channels ? pixels[j - 4] : 0,
         b = y ? pixels[j - line] : 0,
-        c = y && i >= 4 ? pixels[j - line - 4] : 0
+        c = y && i >= channels ? pixels[j - line - 4] : 0
       const prediction =
         filter === 1
           ? a

@@ -1,0 +1,155 @@
+body {
+  background: transparent;
+}
+main {
+  width: min(1100px, calc(100% - 44px), max(650px, calc((100svh - 270px) * 1.78)));
+  margin: 16px auto 30px;
+  font:
+    22px/1.1 Jersey,
+    monospace;
+}
+main h1 {
+  margin: 0;
+  font: 40px/1 Jersey;
+  color: #fff4cc;
+}
+.bar,
+.group,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bar {
+  margin: 14px 0;
+  justify-content: space-between;
+}
+#stage {
+  position: relative;
+  box-shadow: var(--frame);
+  background: #12132c;
+  margin: 18px 0 21px;
+}
+#screen {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+}
+#status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  color: var(--mint);
+  background: #0b0b22bd;
+  font: 19px Jersey;
+  pointer-events: none;
+}
+#compass button {
+  min-width: 36px;
+  padding: 8px;
+}
+#frame {
+  flex: 1;
+  accent-color: var(--mint);
+}
+#count {
+  min-width: 63px;
+  text-align: center;
+}
+.hint,
+.touch {
+  color: #e2dafa;
+}
+.touch,
+[hidden] {
+  display: none !important;
+}
+nav {
+  padding: 3px;
+}
+button,
+select {
+  font: 21px/1 Jersey;
+  min-height: 39px;
+  border-radius: 0;
+}
+@media (pointer: coarse) {
+  .touch {
+    display: inline !important;
+  }
+  .hint {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  main {
+    width: calc(100% - 26px);
+    font-size: 19px;
+  }
+  header {
+    height: 56px;
+    padding: 0 12px;
+  }
+  .studio-logo {
+    width: 117px;
+  }
+  .project {
+    display: none;
+  }
+  button,
+  select,
+  nav button {
+    font-size: 18px;
+    padding: 7px 9px;
+  }
+  main h1 {
+    font-size: 29px;
+  }
+  #compass {
+    gap: 3px;
+  }
+  #compass button {
+    min-width: 30px;
+  }
+  #status {
+    font-size: 16px;
+    left: 5px;
+    top: 5px;
+  }
+  .hint {
+    font-size: 16px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  header {
+    display: none;
+  }
+  main {
+    margin: 2px auto;
+    width: calc((100svh - 100px) * 1.78);
+  }
+  main h1 {
+    font-size: 26px;
+  }
+  .bar {
+    margin: 4px 0;
+  }
+  #stage {
+    margin: 8px 0 10px;
+  }
+  button,
+  nav button {
+    font-size: 17px;
+    min-height: 30px;
+    padding: 5px;
+  }
+  .hint {
+    font-size: 14px;
+  }
+}
+#back {font:20px/1 Jersey;text-decoration:none}

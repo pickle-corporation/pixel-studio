@@ -1,5 +1,13 @@
 # Aseprite, Godot and Unity
 
+## Play a scene
+
+Run `node studio.mjs native PROJECT crossing DEST` from the plugin root. Choose a new destination. Replace `crossing` with a [scene ID](studies.md) or your [composition ID](scenes.md) for a single scene.
+
+Open `Godot/project.godot` or open `Unity` and play `Assets/PixelStudio/Crossing.unity`. Use the arrows and Shift. Press Tab for the next scene or R to restart. The two projects run independently.
+
+## Compare the forest panorama
+
 Work from a gallery copy. Build and verify the forest before exporting.
 
 ```sh

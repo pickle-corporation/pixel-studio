@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowan · Pixel Studio</title>
+<style>@@CSS@@</style><style>@@PIXEL@@</style></head>
+<body>@@FOREST@@
+<header><div class="row">@@LOGO@@<span class="project" id="title"></span></div><div class="row"><a hidden id="back" href="../index.html">All scenes</a><button id="full">Fullscreen</button></div></header>
+<main>
+<div class="bar"><h1>Rowan</h1><nav aria-label="View"><button data-view="scene">Forest</button><button data-view="close">Close-up</button><button data-view="grid">8 directions</button></nav></div>
+<div id="stage">
+<canvas id="screen" width="480" height="270" aria-label="Rowan in the forest"></canvas>
+<output id="status"></output>
+<div id="stick" hidden><i></i></div>
+</div>
+<div id="roam" class="bar"><div class="group"><button id="auto">Auto</button><button id="run">Run</button><button id="reset">Reset</button></div><span class="hint">Arrows · WASD / ZQSD &nbsp; + &nbsp; Shift to run</span><span class="touch">Drag to move</span></div>
+<div id="inspect" hidden>
+<div class="bar"><div class="group"><button data-action="idle">Idle</button><button data-action="walk">Walk</button><button data-action="run">Run</button></div><div class="group" id="compass"></div></div>
+<div class="bar"><button id="play">Pause</button><input id="frame" aria-label="Animation frame" type="range" min="0" max="15"><span id="count"></span><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select></div>
+</div>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script type="module">@@JS@@</script>
+</body></html>

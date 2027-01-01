@@ -1,0 +1,93 @@
+{
+  "id": "crossing",
+  "kind": "scenes",
+  "title": "Night Crossing",
+  "size": [768, 384],
+  "studies": {
+    "pass": {},
+    "titan": {},
+    "mirror": {},
+    "relic": {},
+    "summit": {},
+    "snow": {},
+    "spire": {},
+    "sanctum": {},
+    "forge": {},
+    "lantern": {},
+    "velocity": {},
+    "canopy": {},
+    "grove": {}
+  },
+  "field": {
+    "source": "sources/images/clearing.png",
+    "backpack": true,
+    "footsteps": true,
+    "fireflies": true,
+    "route": [
+      [484, 234],
+      [584, 207],
+      [633, 244],
+      [505, 286],
+      [383, 302],
+      [290, 290],
+      [244, 218],
+      [159, 208],
+      [62, 203],
+      [67, 263],
+      [146, 261],
+      [221, 261],
+      [265, 236]
+    ],
+    "spawn": [254, 241],
+    "bounds": [
+      [25, 167, 272],
+      [80, 166, 290],
+      [164, 157, 332],
+      [270, 168, 325],
+      [360, 158, 343],
+      [425, 151, 309],
+      [530, 163, 318],
+      [650, 169, 299],
+      [743, 160, 271]
+    ],
+    "rocks": [],
+    "plants": [
+      [163, 223, 54, 46, 263],
+      [250, 322, 54, 42, 354],
+      [635, 285, 56, 60, 333]
+    ],
+    "light": [232, 234, 103],
+    "trees": [
+      {
+        "source": "sources/objects/pine.png",
+        "x": 112,
+        "y": 240,
+        "width": 158,
+        "height": 237,
+        "pivot": [0.421, 0.956],
+        "radius": [15, 7],
+        "parallax": 0.046
+      },
+      {
+        "source": "sources/objects/oak.png",
+        "x": 390,
+        "y": 278,
+        "width": 192,
+        "height": 288,
+        "pivot": [0.505, 0.947],
+        "radius": [30, 10],
+        "parallax": 0.065
+      },
+      {
+        "source": "sources/objects/ivy.png",
+        "x": 573,
+        "y": 382,
+        "width": 275,
+        "height": 454,
+        "pivot": [0.5, 0.917],
+        "radius": [52, 17],
+        "parallax": 0.2
+      }
+    ]
+  }
+}

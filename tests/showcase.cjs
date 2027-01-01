@@ -39,15 +39,27 @@ async function run() {
         ), null, { timeout: 3000 })
     }
     const animated = () => p.locator('.spirit').evaluate((el) => getComputedStyle(el).animationName)
+    const sceneMotion = () => p.locator('.strip div').evaluateAll((panels) =>
+      panels.map((panel) => getComputedStyle(panel, '::after').animationName !== 'none'),
+    )
+    assert.deepEqual(await sceneMotion(), [true, true, true])
     assert.equal(await animated(), 'float-spirit')
     await checkParallax()
     assert.equal(await animated(), 'none')
+    assert.deepEqual(await sceneMotion(), [false, false, false])
     await p.mouse.move(720, 500)
     await p.emulateMedia({ reducedMotion: 'no-preference' })
     const home = p.getByRole('link', { name: 'Pixel Studio home', exact: true })
     assert.equal(await home.evaluate((a) => a.href), url)
     const tiles = p.locator('.grid .tile')
+    await p.getByRole('link', { name: 'Playable scenes', exact: true }).focus()
+    await p.keyboard.press('Enter')
+    await p.waitForURL(new URL('examples/crossing/reviews/index.html', url).href)
+    await home.click()
+    await p.waitForURL(url)
+    await p.waitForFunction(() => document.querySelectorAll('canvas[data-ready]').length === 3)
     assert.deepEqual(await tiles.allInnerTexts(), [
+      'Playable scenes',
       'Character',
       'Environments',
       'Objects',
@@ -93,6 +105,7 @@ async function run() {
       Character: '#figure',
       'The Compass': '#assembly',
       'Courier Island': '#harbour',
+      'Playable scenes': '#grid a.cover',
       'Rowan in the Forest': '#panoPlayer[data-view="one"]',
       'Godot and Unity': '#status:not(:empty)',
       'Treasure chest': '#volViews canvas',
@@ -109,6 +122,10 @@ async function run() {
     for (const [name, dest] of links) {
       await p.goto(dest)
       await p.waitForSelector(selectors[name], { timeout: 10000 })
+      if (name === 'Playable scenes') {
+        assert.equal(await p.textContent('h1'), name)
+        assert.equal(await p.locator('#grid a.cover').count(), 14)
+      }
       if (name === 'Mailbox' || name === 'The Compass')
         assert.equal(await p.textContent('#shopName'), name)
       assert.equal(await p.getAttribute('html', 'lang'), 'en')
@@ -136,7 +153,7 @@ async function run() {
       await tiles.first().waitFor()
     }
     assert.deepEqual(errors, [])
-    console.log('Gallery · 4 categories · 9 offline views · 5 widths')
+    console.log('Gallery · 5 tiles · 10 offline views · 5 widths')
   } finally {
     await b.close()
   }

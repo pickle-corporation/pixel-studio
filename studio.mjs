@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-import { demo, inspect, marketplace } from './core/distribution.mjs'
+import { demo, inspect, marketplace, projects } from './core/distribution.mjs'
+import { selectStudies } from './core/studies.mjs'
+import { createCompositions, createField } from './core/field.mjs'
 import { edit, retouch } from './core/retouch.mjs'
 import { nativeExport } from './exporters/panorama/index.mjs'
 import { setStyle, brief, collect, anchor } from './core/direction.mjs'
@@ -11,6 +13,9 @@ import { buildLibrary } from './core/library.mjs'
 const [command, root, ...args] = process.argv.slice(2)
 const count = (n) => n + (n === 1 ? ' asset' : ' assets')
 const usage = [
+  'node studio.mjs compose NEW_DIR RECIPE.json',
+  'node studio.mjs studies NEW_DIR [SCENE ...]',
+  'node studio.mjs field NEW_DIR [LANDSCAPE.png] [--trees]',
   'node studio.mjs init DIR [TITLE]',
   'node studio.mjs add DIR ID IMAGE.png [TITLE]',
   'node studio.mjs variant DIR ID VERSION IMAGE.png [TITLE]',
@@ -45,7 +50,9 @@ try {
         info.files.length +
         ' files ' +
         (info.installed ? 'verified' : 'in repository') +
-        ' · 7 projects',
+        ' · ' +
+        projects.length +
+        ' projects',
     )
   } else if (command === 'demo' && root && !args.length) {
     console.log(demo(root))
@@ -82,6 +89,23 @@ try {
         data.files +
         ' verified files',
     )
+  } else if (
+    (command === 'compose' && root && args.length === 1) ||
+    (command === 'studies' && root)
+  ) {
+    if (command === 'compose') createCompositions(root, args[0])
+    else createField(root, undefined, false, selectStudies(args))
+    build(root)
+    verify(root)
+    console.log(root + '/reviews/index.html')
+  } else if (command === 'field' && root) {
+    const trees = args.at(-1) === '--trees'
+    if (trees) args.pop()
+    if (args.length > 1 || args[0]?.startsWith('--'))
+      throw new Error('Expected [LANDSCAPE.png] [--trees]')
+    createField(root, args[0], trees)
+    build(root)
+    console.log(root + '/reviews/index.html')
   } else if (command === 'init' && root && args.length <= 1) {
     init(root, args[0])
     console.log(root + '/studio.json')
@@ -94,6 +118,16 @@ try {
   } else if (command === 'check' && root && !args.length) {
     const { project } = loadProject(root)
     console.log(project.title + ' · ' + count(project.assets.length) + ' · checks passed')
+    const field = project.assets[0]?.field
+    for (const tree of field?.passes ?? []) {
+      const sides = [tree.behind && 'behind', tree.front && 'in front'].filter(Boolean)
+      const label = `${tree.source} (${tree.x}, ${tree.y})`
+      console.log(label + ' · Auto · ' + (sides.join(' + ') || 'no crossing'))
+    }
+    for (const { x, y, brushed, blocked } of field?.flowers ?? []) {
+      const status = blocked ? 'blocked by an obstacle' : brushed ? 'crossed' : 'no crossing'
+      console.log(`Flowers (${x}, ${y}) · Auto · ${status}`)
+    }
   } else if (['build', 'verify'].includes(command) && root && !args.length) {
     const report = command === 'build' ? build(root) : verify(root)
     console.log(

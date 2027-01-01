@@ -1,0 +1,122 @@
+body {
+  background: transparent;
+}
+header a,
+#back {
+  font: 22px/1 Jersey;
+  text-decoration: none;
+}
+main {
+  width: min(calc(100% - 46px), 1120px, max(660px, calc((100svh - 358px) * 1.778)));
+  margin: 18px auto 32px;
+  font:
+    21px/1.12 Jersey,
+    monospace;
+}
+main .row {
+  gap: 6px;
+}
+#stage {
+  position: relative;
+  overflow: hidden;
+  margin: 16px 0;
+  box-shadow: var(--frame);
+  background: var(--night);
+}
+canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+#tips .row {
+  flex-shrink: 0;
+}
+#tips {
+  margin: 15px 0 12px;
+  color: var(--soft);
+}
+section {
+  background: #171333f5;
+  box-shadow: 0 0 0 2px #625a99;
+  padding: 12px 15px;
+}
+nav,
+#compare {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+nav {
+  flex-wrap: wrap;
+}
+nav a {
+  color: var(--soft);
+  padding: 4px 8px;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+nav [aria-current] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+p {
+  margin: 10px 0 13px;
+}
+#compare input {
+  flex: 1;
+  min-width: 40px;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+output {
+  color: var(--mint);
+  width: 45px;
+  text-align: right;
+}
+:fullscreen {
+  background: #090522;
+}
+:fullscreen canvas {
+  height: 100%;
+  object-fit: contain;
+}
+body.poster :is(header, .landscape, main > div:not(#stage), section) {
+  display: none;
+}
+body.poster main,
+body.poster #stage {
+  margin: 0;
+  width: 100%;
+  box-shadow: none;
+}
+@media (max-width: 650px) {
+  main {
+    width: calc(100% - 28px);
+    font-size: 19px;
+    margin-top: 14px;
+  }
+  main .between {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  #tips {
+    flex-wrap: nowrap;
+  }
+  main button {
+    padding: 9px;
+  }
+  section {
+    padding: 11px 8px;
+  }
+  #compare {
+    gap: 3px;
+  }
+  nav a {
+    padding: 6px;
+  }
+  #stage {
+    margin: 13px 0;
+  }
+}

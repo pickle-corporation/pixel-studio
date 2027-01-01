@@ -1,7 +1,13 @@
 ---
 name: pixel-effects
-description: Browse the Pixel Studio effects catalog or create, tune and export pixel art effects such as sparks, storms, magic and impacts.
+description: Browse the effects catalog or create and export pixel art effects. Compare persistent tracks, fire bloom, vignettes, light shafts and motion blur in interactive scenes.
 ---
+
+For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
+
+For playable lighting, reflections or movement, follow the [scene guide](../../docs/studies.md). Use `mirror` to move the knight in reflective armor or `velocity` to steer a motorcycle with motion blur. Use `grove` for puddle splashes on foot contact. Use `forge` for bloom, `lantern` for a vignette or `snow` for a campfire. Check each effect while moving and paused.
+
+For tree transparency, depth, contact shadows, footstep dust or fireflies in a playable scene, run the [field workflow](../../docs/crossing.md) directly. Keep the reveal local to the character. Check dust at landings and shadows during flight.
 
 Follow the [project workflow](../../docs/workflow.md) for new effects. Start with the built-in renderer unless the user selects a catalog preset. Preserve the renderer key, preset ID and seed when editing a recipe. Check the first and last frames, transparency and loop timing.
 

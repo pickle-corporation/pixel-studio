@@ -1,0 +1,18 @@
+#stick {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border: 2px solid #afffdf99;
+  border-radius: 50% !important;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: #0d133263;
+}
+#stick i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: var(--mint);
+  margin: 27px;
+  border-radius: 50%;
+}

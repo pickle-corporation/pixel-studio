@@ -1,6 +1,6 @@
 # ![Pixel Studio](docs/pixel-studio.gif)
 
-A Codex plugin for creating and animating 2D and 2.5D game assets.
+Create game art and playable scenes for the web, Godot and Unity with Codex.
 
 [Open the gallery](https://craft-man.github.io/pixel-studio/)
 
@@ -59,6 +59,18 @@ $pixel-studio:pixel-effects
 Create a looping pixel art
 black hole with a cyan and
 pink accretion disk.
+```
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<p><img src="docs/demos/winter-watch.png" alt="A knight crosses a frozen lake by a campfire" width="640"></p>
+
+```text
+$pixel-studio:pixel-scene
+Create a playable knight on a frozen lake at sunset.
+Add snowfall, reflections and a campfire. Export to Godot and Unity.
 ```
 
 </td>

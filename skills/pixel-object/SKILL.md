@@ -1,7 +1,13 @@
 ---
 name: pixel-object
-description: Create pixel art props, inventory icons, coherent sprite sets and interactive or pre-rendered 2.5D objects.
+description: Create pixel art props, inventory icons, coherent sprite sets and interactive or pre-rendered 2.5D objects. Compare human scale, metal reflections, worn surfaces and wheel blur in interactive scenes.
 ---
+
+For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
+
+For [playable examples](../../docs/studies.md), choose titan for human scale, mirror for polished armor, relic for rust and paint wear or velocity for blurred wheels.
+
+For interactive trees, use the [field workflow](../../docs/crossing.md) directly. Keep each tree as its own transparent PNG. Place the pivot between its roots. Match the collision ellipse to the trunk and verify both sides in Auto. For a sprite alone, deliver the PNG and pivot.
 
 Follow the [project workflow](../../docs/workflow.md). For [2D props](../../docs/direction.md), set the requested canvas in the style profile before generating a brief. Verify the final frame dimensions, transparent padding and silhouette at native size. Keep the same viewing angle and light direction across a set.
 

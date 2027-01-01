@@ -24,4 +24,4 @@ Keep your projects outside the plugin folder. Run `node studio.mjs doctor` to ch
 - Codex image generation for [new artwork](direction.md).
 - Aseprite for animation edits. Set `ASEPRITE` if the executable is outside your PATH.
 - Python for rebuilding [characters](characters.md) or [volumes](volumes.md).
-- [Godot or Unity](native.md) for running the forest scene.
+- [Godot or Unity](native.md) for playing the exported scenes.

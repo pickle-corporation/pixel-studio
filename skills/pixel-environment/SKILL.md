@@ -1,8 +1,12 @@
 ---
 name: pixel-environment
-description: Build pixel art environments, isometric tiles, maps, buildings, layered forest scenes and dynamic lighting.
+description: Create playable pixel art forests, layered parallax, foreground trees, isometric maps, buildings and lighting. Build interactive scenes with snow tracks, sunbeams, translucent leaves, golden hour, haze and depth of field.
 ---
 
-Follow the [project workflow](../../docs/workflow.md). For [maps and tiles](../../docs/maps.md), match the project grid and ground anchors. Check tile edges and separate contact shadows from cast shadows. Use the [assembly guide](../../docs/assemblies.md) for buildings and [surface lighting](../../docs/surfaces.md) for day and night views.
+For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
-For [parallax scenes](../../docs/panorama.md), check both camera extremes for uncovered edges. Use the [engine guide](../../docs/native.md) for forest exports.
+For playable examples, follow the [scene guide](../../docs/studies.md). Keep each location distinct. Let the player control the main subject, such as the knight in `mirror` or the motorcycle in `velocity`. For perspective in `pass` and `relic`, match the horizon, stride, footprints and landmarks at near and far distances. Check the route, collisions and depth on both sides of obstacles. Share direct links.
+
+For free movement, Rowan, foreground trees or a playable forest, run the [field workflow](../../docs/crossing.md) directly. Build and verify a new project unless the user named an existing one. Keep trees separate, mark violet flowers as flexible plants and map any distant stream. Check the Auto route and compare the result with Night Crossing before presenting it. Fix visibility or placement issues and repeat.
+
+For a fixed camera path, use the [panorama guide](../../docs/panorama.md). For [maps and tiles](../../docs/maps.md), follow the [project workflow](../../docs/workflow.md) and match the grid and ground anchors. See [assemblies](../../docs/assemblies.md) for buildings and [lighting](../../docs/surfaces.md) for day and night views.
