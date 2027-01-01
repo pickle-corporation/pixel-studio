@@ -77,6 +77,10 @@ Add snowfall, reflections and a campfire. Export to Godot and Unity.
 </tr>
 </table>
 
+## Animated crossings
+
+Ask Pixel Studio for a character moving through a place. Codex creates the art, animates the character and renders the light, fog and near foliage at game scale. [Workflow and offline examples](docs/passage.md).
+
 ## References
 
 [ply2d](https://github.com/danielwh2/ply2d) · [SpriteKiln](https://github.com/LucasJRamos/spritekiln) · [PixelFX](https://github.com/patch-gg/pixelfx) · [Saint11](https://saint11.art/blog/pixel-art-tutorials/) · [SLYNYRD](https://www.slynyrd.com/pixelblog-catalogue) · [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10)

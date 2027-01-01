@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { passagePlan } from './core/passage/plan.mjs'
+import { passage, verifyPassage } from './core/passage/index.mjs'
 import { characterStudies } from './core/character-studies.mjs'
 import { createCast } from './core/cast.mjs'
 import { demo, inspect, marketplace, projects } from './core/distribution.mjs'
@@ -15,6 +17,9 @@ import { buildLibrary } from './core/library.mjs'
 const [command, root, ...args] = process.argv.slice(2)
 const count = (n) => n + (n === 1 ? ' asset' : ' assets')
 const usage = [
+  'node studio.mjs passage-plan PROMPT',
+  'node studio.mjs passage NEW_DIR PROMPT [DIRECTION.json] [--preview]',
+  'node studio.mjs verify-passage DIR',
   'node studio.mjs compose NEW_DIR RECIPE.json',
   'node studio.mjs studies NEW_DIR [SCENE ...]',
   'node studio.mjs field NEW_DIR [LANDSCAPE.png] [--trees]',
@@ -41,7 +46,16 @@ const usage = [
 ].join('\n')
 
 try {
-  if (command === 'marketplace' && !root) {
+  if (command === 'passage-plan' && root && !args.length) {
+    console.log(JSON.stringify(passagePlan(root), null, 2))
+  } else if (command === 'passage' && root && args.length) {
+    const preview = args.at(-1) === '--preview'
+    if (preview) args.pop()
+    if (!args.length || args.length > 2) throw Error('Expected PROMPT [DIRECTION.json] [--preview]')
+    console.log(await passage(root, args[0], args[1], preview))
+  } else if (command === 'verify-passage' && root && !args.length) {
+    console.log(JSON.stringify(verifyPassage(root)))
+  } else if (command === 'marketplace' && !root) {
     console.log(marketplace())
   } else if (command === 'doctor' && !root) {
     const info = inspect()

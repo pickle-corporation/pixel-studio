@@ -3,6 +3,8 @@ name: pixel-character
 description: Research visual references and generate original animated pixel art characters from natural language prompts, directional sprite sheets, walk cycles, equipment layers and attachment points.
 ---
 
+For a game-scale animation of a character crossing a setting with light and parallax, follow [Animated crossings](../../docs/passage.md) from the same prompt. Use the playable scene workflow for interactive or native exports.
+
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
 For every new character, follow [automatic visual research](../../docs/cast.md#automatic-visual-research) before drawing. Run `node studio.mjs study-cast "PROMPT"`. Use web image search and visually inspect two complementary sources, unless offline or forbidden. Open the selected local lessons too. Turn the observations into specific design changes in the studies file. Do all this yourself. Reuse an approved cast unchanged. Build the directional animations automatically. Read the brief as art direction. Preserve the user's character, palette, important negative constraints and posture. Leave out unrequested props. Use the approved aviator as the benchmark for articulated bipeds and the Coursier for wheel-driven characters and the copper-haired witch for humans. Preserve the subject's own silhouette and outfit.

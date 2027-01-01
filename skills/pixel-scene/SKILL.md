@@ -1,7 +1,9 @@
 ---
 name: pixel-scene
-description: Turn a natural-language request into a playable pixel art scene for the web, Godot or Unity. Combine a character, terrain, weather, lighting and interactive surfaces, or export a gallery scene.
+description: Generate a pixel art animation from one prompt with a rigged character, original location, volumetric light, mist and foreground parallax. Build playable scenes for web, Godot and Unity.
 ---
+
+For a moving character in a new setting, an atmospheric traversal, or an animation preview at game scale, use [Animated crossings](../../docs/passage.md) by default. Run passage-plan on the original prompt, research the design, automatically generate any new setting and humanoid costume with ImageGen, then run passage and verify-passage. Return the animated result directly. Make all art, lighting and parallax decisions from the one prompt. Use the playable workflows below for interactive or engine requests.
 
 Build the requested scene directly. Run commands from the plugin root, two levels above this skill. Keep project files outside the plugin.
 

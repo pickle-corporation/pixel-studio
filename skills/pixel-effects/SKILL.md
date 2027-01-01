@@ -3,6 +3,8 @@ name: pixel-effects
 description: Browse the effects catalog or create and export pixel art effects. Compare persistent tracks, fire bloom, vignettes, light shafts and motion blur in interactive scenes.
 ---
 
+For a game-scale animation of a character crossing a setting with light and parallax, follow [Animated crossings](../../docs/passage.md) from the same prompt. Use the playable scene workflow for interactive or native exports.
+
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
 New playable compositions include automatic atmosphere. Use the [scene recipe](../../docs/scenes.md) for drifting mist, rays, painted light sources and character lighting. Check the Atmosphere slider before adding extra lights.

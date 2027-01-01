@@ -3,6 +3,8 @@ name: pixel-environment
 description: Create playable pixel art forests, layered parallax, foreground trees, isometric maps, buildings and lighting. Build interactive scenes with snow tracks, sunbeams, translucent leaves, golden hour, haze and depth of field.
 ---
 
+For a game-scale animation of a character crossing a setting with light and parallax, follow [Animated crossings](../../docs/passage.md) from the same prompt. Use the playable scene workflow for interactive or native exports.
+
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
 For playable examples, follow the [scene guide](../../docs/studies.md). Keep each location distinct. Let the player control the main subject, such as the knight in `mirror` or the motorcycle in `velocity`. For perspective in `pass` and `relic`, match the horizon, stride, footprints and landmarks at near and far distances. Check the route, collisions and depth on both sides of obstacles. Share direct links.
