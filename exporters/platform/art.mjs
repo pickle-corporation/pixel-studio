@@ -321,10 +321,11 @@ export function props(tex, world, seed, art) {
     lamp.end('soleil')
   }
   if (!art || world.hot || world.falls.length) effects()
-  const { glow, vignette, flame } = brushes()
+  const { glow, vignette, flame, rays } = brushes()
   for (const [name, data] of Object.entries({
     glow,
     vignette,
+    ...(world.back.some((l) => l.file === 'rays') ? { rays } : {}),
     ...(world.hot ? { flame } : {}),
     mist: mistTexture(),
   }))

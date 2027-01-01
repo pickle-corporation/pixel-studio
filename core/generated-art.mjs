@@ -93,7 +93,7 @@ export function cells(bytes, name, cols, rows) {
   }
   return result
 }
-function blit(frame, out, left, top, w, h) {
+function blit(frame, out, left, top, w, h, soft = false) {
   const { src, x, y, width, height } = frame
   for (let j = 0; j < h; j++)
     for (let i = 0; i < w; i++) {
@@ -104,6 +104,10 @@ function blit(frame, out, left, top, w, h) {
         v = y + floor(((j + 0.5) * height) / h)
       const a = 4 * (u + v * src.width),
         b = 4 * (dx + dy * out.width)
+      if (soft) {
+        out.pixels.writeUInt32LE(src.pixels.readUInt32LE(a), b)
+        continue
+      }
       if (src.pixels[a + 3] < 112) continue
       out.pixels.writeUInt32LE(src.pixels.readUInt32LE(a), b)
       out.pixels[b + 3] = 255
@@ -174,6 +178,20 @@ export function foreground(bytes) {
     return encodeRGBA(img)
   })
 }
+export function depthSprites(bytes, front, texture) {
+  return cells(bytes, 'depth', 3, 2)
+    .slice(0, front ? 6 : 3)
+    .map((f, i) => {
+      const file = 'depth' + i,
+        scale = Math.min(192 / f.width, 160 / f.height)
+      const w = Math.max(1, round(scale * f.width)),
+        h = Math.max(1, round(scale * f.height))
+      const out = canvas(w, h)
+      blit(f, out, 0, 0, w, h, true)
+      texture(file, encodeRGBA(out))
+      return { file, w, h }
+    })
+}
 export function scenery(bytes, world, texture) {
   const [fixed, moving, gate, near] = cells(bytes, 'props', 2, 2)
   const painted = new Set()
@@ -190,7 +208,7 @@ export function scenery(bytes, world, texture) {
   }
   for (const [name, f, w, h] of [
     ['soleil', gate, 62, 80],
-    ['near', near, 128, 128],
+    ...(world.front.length ? [['near', near, 128, 128]] : []),
   ]) {
     const img = canvas(w, h),
       scale = min(w / f.width, h / f.height)
@@ -199,5 +217,4 @@ export function scenery(bytes, world, texture) {
     blit(f, img, round((w - sw) / 2), h - sh, sw, sh)
     texture(name, encodeRGBA(img))
   }
-  world.near = world.parallax
 }

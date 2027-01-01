@@ -4,6 +4,7 @@ import { check, json, local } from '../../core/io.mjs'
 import { decodeImage } from '../../core/png.mjs'
 import { characterStudies, resolveStudies } from '../../core/character-studies.mjs'
 import { templates } from '../field/index.mjs'
+import { stageDepth } from './depth.mjs'
 import { platformPlan, course } from './plan.mjs'
 import { profileSheet } from '../../core/generated-art.mjs'
 import { castSheet, props } from './art.mjs'
@@ -78,7 +79,8 @@ function scene(plan, backWidth) {
   return {
     ...level,
     backWidth,
-    near: false,
+    back: [],
+    front: [],
     parallax: plan.parallax,
     hot,
     snow,
@@ -91,14 +93,15 @@ function scene(plan, backWidth) {
 
 export function exportPlatform(dest, prompt, file, input, files) {
   check(
-    Object.keys(input).every((k) => ['landscape', 'sheet', 'design', 'poses', 'props'].includes(k)),
+    Object.keys(input).every((k) => ['landscape', 'sheet', 'design', 'poses', 'props', 'depth'].includes(k)),
     'Unsupported platform option',
   )
   const plan = platformPlan(prompt)
   const read = (name) => fs.readFileSync(local(path.dirname(file), name))
   check(files || input.landscape, 'Generate artwork with play or supply landscape')
   const panorama = files ? files.landscape : read(input.landscape)
-  const { width, height } = decodeImage(panorama, 'landscape', 16000000)
+  const source = decodeImage(panorama, 'landscape', 16000000)
+  const { width, height } = source
   check(width >= height, 'Expected a wide platform panorama')
   check([input.design, input.sheet, input.poses].filter(Boolean).length <= 1, 'Incompatible platform design')
   const actor = files
@@ -120,6 +123,8 @@ export function exportPlatform(dest, prompt, file, input, files) {
     save('', 'plan.json', json(plan))
     tex('panorama', panorama)
     tex('hero', actor)
+    const depth = files?.depth ?? (input.depth ? read(input.depth) : null)
+    stageDepth(world, plan, source, depth, !!propArt, tex)
     props(tex, world, plan.seed, propArt)
     const data = json(world)
     save('Godot', 'world.txt', data)

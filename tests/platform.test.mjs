@@ -36,7 +36,7 @@ function fixture(job) {
       height: 480,
       pixels: Buffer.alloc(720 * 480 * 4, Buffer.from(key.slice(0, 6) + 'ff', 'hex')),
     })
-  const cols = id === 'landscape' ? 1 : ['props', 'near'].includes(id) ? 2 : 4,
+  const cols = id === 'depth' ? 3 : ['props', 'near'].includes(id) ? 2 : 4,
     rows = id === 'poses' ? 4 : id === 'landscape' ? 1 : 2
   const width = cols * 48,
     height = rows * 32,
@@ -68,7 +68,7 @@ test('Known and unseen subjects request original images through the identical pi
     assert.equal(plan.actor, null)
     assert.deepEqual(
       plan.jobs.map((j) => j.id),
-      ['landscape', 'poses', 'props'],
+      ['landscape', 'poses', 'props', 'depth'],
     )
     for (const j of plan.jobs) assert.ok(j.request.prompt.includes(story))
   }
@@ -109,6 +109,55 @@ test('One input generates shared clips for cast, Godot and Unity and respects ex
   for (const name of ['hero', 'panorama'])
     assert.ok(!read(cold, 'Godot/' + name + '.png').equals(read(out, 'Godot/' + name + '.png')))
   await assert.rejects(build(out, prompt), /fresh/)
+})
+test('Distinct front and back sprites scroll at different depths and honor exclusions', async (t) => {
+  const root = scratch(t)
+  const game = await build(join(root, 'depth'), unfamiliar)
+  const { front, back, backWidth, span } = world(game)
+  const unique = (items) =>
+    new Set(items.map((l) => read(game, 'Godot/' + l.file + '.png').toString('base64'))).size
+  assert.ok(unique(front) >= 4)
+  assert.ok(unique(back) >= 3)
+  assert.ok(front.every((l) => l.rate > 1))
+  assert.ok(back.some((l) => l.rate > (backWidth - 512) / span && l.rate < 1))
+  for (let i = 1; i < front.length; i++) assert.notEqual(front[i].file, front[i - 1].file)
+  const off = world(await build(join(root, 'off'), unfamiliar + ' No parallax. No light.'))
+  assert.deepEqual(off.front, [])
+  assert.deepEqual(off.back, [])
+  const clear = world(await build(join(root, 'clear'), unfamiliar + ' Sans premier plan.'))
+  assert.deepEqual(clear.front, [])
+  assert.ok(clear.back.length)
+})
+test('Light follows the brightest coherent area and ignores isolated pixels', async (t) => {
+  const root = scratch(t)
+  const render = async (name, x, options = '') => {
+    const pixels = Buffer.alloc(960 * 400 * 4, Buffer.from([16, 21, 32, 255]))
+    pixels.fill(255, 4 * 960 * 51, 4 * 960 * 51 + 4)
+    if (x)
+      for (let y = 132; y < 170; y++)
+        pixels.fill(Buffer.from([255, 229, 169, 255]), 4 * (960 * y + x - 24), 4 * (960 * y + x + 24))
+    const output = await generate(join(root, name), unfamiliar + options, {
+      images: (jobs) =>
+        collect(jobs, (j) =>
+          j.id === 'landscape' ? encodeRGBA({ width: 960, height: 400, pixels }) : fixture(j),
+        ),
+    })
+    return world(output)
+  }
+  const left = await render('left', 200),
+    right = await render('right', 760)
+  for (const [world, x] of [
+    [left, 200],
+    [right, 760],
+  ]) {
+    const glow = world.back.find((l) => l.file === 'glow')
+    assert.ok(Math.abs((glow.x + glow.w / 2) / world.backWidth - x / 960) < 0.04)
+    assert.ok(glow.r > glow.b && glow.pulse > 0)
+    assert.equal(glow.rate, (world.backWidth - 512) / world.span)
+    assert.ok(world.back.some((l) => l.file === 'rays'))
+  }
+  for (const level of [await render('dark', 0), await render('off', 760, ' Sans effets de lumière.')])
+    assert.ok(!level.back.some((l) => l.file === 'rays' || l.file === 'glow'))
 })
 test('Host responses are bound to exact jobs and no failed render leaves a partial project', async (t) => {
   const dir = scratch(t),

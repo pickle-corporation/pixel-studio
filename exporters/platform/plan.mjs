@@ -1,5 +1,5 @@
 import { check, hash } from '../../core/io.mjs'
-import { artRequests } from '../../core/art-requests.mjs'
+import { artRequests, depthOptions } from '../../core/art-requests.mjs'
 const fold = (p) => p.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 export const sideView = (p) =>
   typeof p === 'string' &&
@@ -29,7 +29,7 @@ export function platformPlan(prompt) {
         positive,
       ),
     count: /\b(court|short|courte)\b/.test(positive) ? 7 : /\b(long|longue)\b/.test(positive) ? 15 : 11,
-    parallax: !/sans (?:parallaxe|premier plan)|no (?:foreground|parallax)/.test(s),
+    ...depthOptions(prompt),
   }
 }
 

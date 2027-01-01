@@ -12,6 +12,16 @@ const platforms =
   'Square prop sheet. Exactly 2 equal columns by 2 equal rows of four isolated game objects in the SAME world from the brief. Side elevation. Top left: a wide fixed floating ledge. Top right: a matching moving ledge with its own distinct silhouette. Both ledges have a flat walkable horizontal upper edge and a beautifully detailed underside, about three times wider than tall. Bottom left: a distinctive upright finish arch or beacon rooted in this world. Bottom right: a striking foreground object from this world for framing the lower screen. No character or scenery.'
 const views =
   'Wide 4 columns by 2 rows sheet, eight full-body views in exact reading order: facing RIGHT, down-right, FRONT, down-left, LEFT, up-left, BACK, up-right. Camera slightly above, keep this angle throughout. '
+export function depthOptions(prompt) {
+  const s = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  const parallax = !/\b(?:sans|no|without) (?:effet de )?parallax/.test(s)
+  return {
+    parallax,
+    front: parallax && !/\b(?:sans premier plan|(?:no|without) foreground)/.test(s),
+    light: !/\b(?:sans (?:effets? de )?(?:lumiere|eclairage)|(?:no|without) (?:dynamic )?light)/.test(s),
+    rays: !/\b(?:sans rayons|(?:no|without) (?:light )?(?:rays|beams))/.test(s),
+  }
+}
 export function artRequests(prompt, mode) {
   check(typeof prompt === 'string' && prompt.trim() && prompt.length <= 4000, 'Expected a prompt')
   const jobs = []
@@ -63,7 +73,14 @@ export function artRequests(prompt, mode) {
             ? ''
             : ' Keep the exact same actor and directions as in the reference image. Redraw only the stance for this animation phase.'),
       )
-  if (mode === 'platformer') add('props', platforms)
+  if (mode === 'platformer') {
+    add('props', platforms)
+    if (depthOptions(prompt).parallax)
+      add(
+        'depth',
+        'Wide 3:2 sheet of SIX isolated scenic cutouts for a side-scrolling game, arranged in EXACTLY THREE COLUMNS and TWO ROWS. All six are different kinds of things belonging to the location in the brief, not variations of one prop. TOP ROW: three airy distant motifs in delicate, soft low-contrast pastel hues, left to right a horizontal wisp of atmosphere, a small group of distant flying or drifting silhouettes, a distant landmark with a soft hazy base. BOTTOM ROW: three distinct foreground framing elements in saturated, deep shadow colours with luminous rim light: a sweeping natural branch or tendril, a bold architectural fragment, a small cluster of characteristic handmade objects. Each has a solid base for framing the lower edge. Strongly different heights and outlines. No player, creatures, text, platforms, panels, tiles or background scenery. Isolate all six silhouettes with wide transparent gaps.',
+      )
+  }
   if (
     !side &&
     mode !== 'character' &&

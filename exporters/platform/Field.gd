@@ -31,7 +31,8 @@ func _ready():
     if world.falls.size(): assets.append("chute")
     for name in assets:
         read_texture(name)
-    if world.near: read_texture("near")
+    for layer in world.back + world.front:
+        read_texture(layer.file)
     for p in platforms:
         read_texture(deck_name(p))
     if not capture.is_empty():
@@ -142,10 +143,27 @@ func chain(u:float,v:float,w:float,a:float,col:Color):
     draw_texture_rect_region(textures.chaine,Rect2(-w/2,0,w,h),Rect2(0,0,14,minf(479,h*14/w)),col)
     draw_set_transform(Vector2.ZERO)
 
+func draw_layers(layers:Array,cam:float,front:bool):
+    var ax:=roundf(x-cam)
+    var ay:=roundf(y)-18
+    for layer in layers:
+        var u:=roundf(layer.x-cam*layer.rate)
+        if u>=512 or u+layer.w<=0: continue
+        var wave:=sin(t*layer.speed+layer.phase)
+        var v:=roundf(layer.y+layer.drift*wave)
+        if v>=288 or v+layer.h<=0: continue
+        var alpha:=clampf(layer.alpha+layer.pulse*wave,0,1)
+        if front:
+            var dx:=ax-clampf(ax,u,u+layer.w)
+            var dy:=ay-clampf(ay,v,v+layer.h)
+            alpha*=.20+.80*smoothstep(10,32,sqrt(dx*dx+dy*dy))
+        tile(layer.file,u,v,layer.w,layer.h,Color(layer.r,layer.g,layer.b,alpha))
+
 func _draw():
     var cam:=roundf(camera)
     var far:=roundf(cam*(world.backWidth-512)/world.span) if world.parallax else 0.0
     tile("panorama",-far,-30,world.backWidth,360)
+    draw_layers(world.back,cam,false)
     for f in world.falls:
         draw_texture_rect_region(textures.chute,Rect2(f.x-f.w/2-far,f.y,f.w,162),Rect2((tick/3%12)*18,0,18,162),Color(1,1,1,.81))
     if world.hot: glow(160-far,135,205,172,.32+.1*sin(t*4))
@@ -210,11 +228,8 @@ func _draw():
         var b:=fposmod(53*j+(-1 if world.hot else 1)*t*(9+j%12*3),300)
         var a:=fposmod(37*j+8*sin(j+t)-cam*(.4+j%5*.25),520)
         draw_rect(Rect2(a,b,1+j%2,1+j%3),Color(1,.79,.34,(.37+.28*sin(j+t*4))*(.4+b/350)) if world.hot else Color(.91,.97,1,.81))
+    draw_layers(world.front,cam,true)
     for i in ceili(world.span/320.0)+1:
-        if world.near:
-            var sx:=i*372.0-1.42*cam-61
-            var fade_near:=smoothstep(42,105,absf(sx+64-u))
-            tile("near",sx,202+17*(i%3)+4*sin(t+i),128,128,Color(.54,.44,.67,.24+.76*fade_near))
         if world.gears.size(): cog(288+i*476-1.42*cam,361-(i%3)*13,200,-.23*t,Color(.27,.21,.34,1))
         var hook:=45+i*476-1.42*cam
         var theta:=.19*sin(t*1.7+i)-.29

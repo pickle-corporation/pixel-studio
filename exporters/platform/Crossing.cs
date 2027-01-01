@@ -10,7 +10,16 @@ public sealed class Crossing : MonoBehaviour {
         public float x, y, w, hz, dx, dy, offset;
         public Vector2 At(float time) => new Vector2(x,y)+new Vector2(dx,dy)*Sin(time*hz);
     }
-    [Serializable] public class World { public Part[] platforms, chains, falls, gears; public int checkpoint, span, goal, backWidth; public bool hot, snow, near, parallax; }
+    [Serializable] public class Layer {
+        public string file;
+        public float x, y, w, h, rate, drift, speed, phase, alpha, pulse, r, g, b;
+    }
+    [Serializable] public class World {
+        public Part[] platforms, chains, falls, gears;
+        public Layer[] back, front;
+        public int checkpoint, span, goal, backWidth;
+        public bool hot, snow, parallax;
+    }
     World world;
     Part[] platforms;
     const float Step=1f/60f;
@@ -154,10 +163,28 @@ public sealed class Crossing : MonoBehaviour {
         var link=Image("chaine",0,0,14,Min(479,RoundToInt(h*14/w)));
         Paint(link,u-Sin(a)*h/2-w/2,-8+(Cos(a)-1)*h/2,w,h,color,-a*Rad2Deg);
     }
+    void DrawLayers(Layer[] layers,float c,bool front) {
+        float ax=Round(x-c),ay=Round(y)-18;
+        foreach(var layer in layers) {
+            float u=Round(layer.x-c*layer.rate);
+            if(u>=512||u+layer.w<=0) continue;
+            float wave=Sin(t*layer.speed+layer.phase);
+            float v=Round(layer.y+layer.drift*wave);
+            if(v>=288||v+layer.h<=0) continue;
+            float alpha=Clamp01(layer.alpha+layer.pulse*wave);
+            if(front) {
+                float dx=ax-Clamp(ax,u,u+layer.w);
+                float dy=ay-Clamp(ay,v,v+layer.h);
+                alpha*=.20f+.80f*SmoothStep(0,1,InverseLerp(10,32,Sqrt(dx*dx+dy*dy)));
+            }
+            Paint(Image(layer.file),u,v,layer.w,layer.h,new Color(layer.r,layer.g,layer.b,alpha));
+        }
+    }
     void Draw() {
         cursor=0;
         float c=Round(cam),far=world.parallax?Round(c*(world.backWidth-512)/world.span):0;
         Paint(Image("panorama"),-far,-30,world.backWidth,360,Color.white);
+        DrawLayers(world.back,c,false);
         foreach(var f in world.falls)
             Paint(Image("chute",tick/3%12,0,18,162),f.x-f.w/2-far,f.y,f.w,162,Tint(0xffffff,.81f));
         if(world.hot) {
@@ -219,12 +246,8 @@ public sealed class Crossing : MonoBehaviour {
             float a=Repeat(37*j+8*Sin(j+t)-c*(.4f+j%5*.25f),520);
             Paint(Image(""),a,b,1+j%2,1+j%3,world.hot?Tint(0xffc957,(.37f+.28f*Sin(j+t*4))*(.4f+b/350)):Tint(0xe8f7ff,.81f));
         }
+        DrawLayers(world.front,c,true);
         for(int i=0;i<CeilToInt(world.span/320f)+1;i++) {
-            if(world.near) {
-                float nx=i*372-1.42f*c-61;
-                float alpha=SmoothStep(0,1,InverseLerp(42,105,Abs(nx+64-sx)));
-                Paint(Image("near"),nx,202+17*(i%3)+4*Sin(t+i),128,128,Tint(0x8a70ab,.24f+.76f*alpha));
-            }
             if(world.gears.Length>0) Cog(288+i*476-1.42f*c,361-(i%3)*13,200,-.23f*t,Tint(0x453657));
             float hook=45+i*476-1.42f*c,theta=.19f*Sin(t*1.7f+i)-.29f;
             float fade=SmoothStep(0,1,InverseLerp(12,66,Abs(hook-Tan(theta)*(sy-4)-sx)));

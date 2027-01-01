@@ -10,7 +10,11 @@ The prompt seeds the gaps, heights, deck widths and lift speeds. Short, ordinary
 
 The profile sheet has four rows of four poses. The compiler extracts the occupied area in each cell, aligns each contact and fits all poses with a shared scale. The prop sheet has two rows of two objects for ground, moving platform, goal and foreground. The longest contiguous surface sets the collision offset.
 
-For explicit art imports use `node studio.mjs play NEW_DIR "$prompt" WORLD.json` with relative PNG references. The optional JSON keys are `poses` (4 by 4), `props` (2 by 2), `landscape` (ideally 2.4:1), `sheet` (1280 × 336) and `design` (an existing cast design instead of a sheet). Each sheet row contains sixteen 80 × 56 frames facing right with foot pivot (50,46). Row order is idle, run, rising, apex, falling, landing.
+With parallax, the depth sheet has three columns and two rows. The top row supplies distant details that move at different speeds. The bottom row adds three foreground silhouettes to the original prop. Nearby objects fade as the player approaches. Both engines read the same layer order and motion from the exported world.
+
+A broad highlight in the panorama anchors the glow and rays. The generator skips the effect on dark or evenly lit backgrounds. Use `sans rayons` to keep the glow alone. Use `sans premier plan` to retain only the distant layers. Use `sans parallaxe` to omit the extra sheet.
+
+For explicit art imports use `node studio.mjs play NEW_DIR "$prompt" WORLD.json` with relative PNG references. The optional JSON keys are `poses` (4 by 4), `props` (2 by 2), `depth` (3 by 2), `landscape` (ideally 2.4:1), `sheet` (1280 × 336) and `design` (an existing cast design instead of a sheet). Each sheet row contains sixteen 80 × 56 frames facing right with foot pivot (50,46). Row order is idle, run, rising, apex, falling, landing.
 
 ## Verification
 
