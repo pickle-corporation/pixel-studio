@@ -2,18 +2,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { check, json, local } from '../../core/io.mjs'
 import { decodeImage } from '../../core/png.mjs'
-import { characterStudies, salamander, resolveStudies } from '../../core/character-studies.mjs'
+import { characterStudies, resolveStudies } from '../../core/character-studies.mjs'
 import { templates } from '../field/index.mjs'
 import { platformPlan, course } from './plan.mjs'
-import { newt, castSheet, props } from './art.mjs'
+import { profileSheet } from '../../core/generated-art.mjs'
+import { castSheet, props } from './art.mjs'
 
 const bundled = (name) => fs.readFileSync(new URL(name, import.meta.url))
 const res = 'Unity/Assets/PixelStudio/Resources/Crossing'
-const builtins = {
-  caldera: 'Caldeira.png',
-  snow: '../../viewer/studies/snow-land.png',
-  pass: '../../viewer/studies/pass-land.png',
-}
 function project(dest, make) {
   fs.mkdirSync(dest)
   try {
@@ -29,15 +25,10 @@ function project(dest, make) {
   }
 }
 
-function sideSheet(prompt, design) {
-  if (!salamander(prompt)) return castSheet(prompt, design)
-  check(!design, 'Supply a custom platform sheet via play for a custom salamander design')
-  return newt(prompt)
-}
-export function sideCast(root, id, prompt, file) {
+export function sideCast(root, id, prompt, file, files) {
   check(/^[a-z][a-z0-9_-]{0,62}$/.test(id), 'Invalid character ID')
   const { design, studies } = file ? resolveStudies(JSON.parse(fs.readFileSync(file, 'utf8')), prompt) : {}
-  const sheet = sideSheet(prompt, design)
+  const sheet = files ? profileSheet(files.poses) : castSheet(prompt, design)
   const clips = ['idle', 'run', 'rise', 'apex', 'fall', 'land']
   project(root, (save) => {
     const dir = 'reviews/characters/' + id
@@ -58,7 +49,7 @@ export function sideCast(root, id, prompt, file) {
   })
 }
 
-function scene(plan) {
+function scene(plan, backWidth) {
   const level = course(plan)
   const { hot, snow, mobile } = plan
   const gears = [],
@@ -76,44 +67,51 @@ function scene(plan) {
       chains.push({ x: Math.round(p.x * 0.77) + 62, y: Math.min(p.y - 42, 150), w: 10 + (i % 3) })
   }
   const falls = plan.falls
-    ? (plan.land === 'caldera'
-        ? [
-            [136, 176, 18],
-            [205, 174, 16],
-            [602, 174, 8],
-            [730, 186, 8],
-            [834, 142, 5],
-          ]
-        : [
-            [120, 115, 13],
-            [598, 130, 16],
-          ]
-      ).map(([x, y, w]) => ({ x, y, w }))
+    ? level.platforms
+        .filter((_, i) => i % 3 === 1)
+        .map((p) => ({
+          x: Math.round(((p.x + p.w / 2) * (backWidth - 32)) / (level.span + 512)),
+          y: Math.round(p.y * 0.82),
+          w: 12,
+        }))
     : []
-  return { ...level, hot, snow, mobile, gears, chains, falls }
+  return {
+    ...level,
+    backWidth,
+    near: false,
+    parallax: plan.parallax,
+    hot,
+    snow,
+    mobile,
+    gears,
+    chains,
+    falls,
+  }
 }
 
-export function exportPlatform(dest, prompt, file, input) {
+export function exportPlatform(dest, prompt, file, input, files) {
   check(
-    Object.keys(input).every((k) => ['landscape', 'sheet', 'design'].includes(k)),
+    Object.keys(input).every((k) => ['landscape', 'sheet', 'design', 'poses', 'props'].includes(k)),
     'Unsupported platform option',
   )
   const plan = platformPlan(prompt)
   const read = (name) => fs.readFileSync(local(path.dirname(file), name))
-  check(input.landscape || plan.land, 'Create a panorama using play-plan and supply landscape in WORLD.json')
-  const panorama = input.landscape ? read(input.landscape) : bundled(builtins[plan.land])
+  check(files || input.landscape, 'Generate artwork with play or supply landscape')
+  const panorama = files ? files.landscape : read(input.landscape)
   const { width, height } = decodeImage(panorama, 'landscape', 16000000)
   check(width >= height, 'Expected a wide platform panorama')
-  if (input.landscape) plan.land = null
-  check(input.sheet || plan.actor || input.design, 'Supply an original side-view sheet in WORLD.json')
-  check(!input.design || (!input.sheet && plan.actor !== 'salamander'), 'Incompatible platform design')
-  const actor = input.sheet ? read(input.sheet) : sideSheet(prompt, input.design)
+  check([input.design, input.sheet, input.poses].filter(Boolean).length <= 1, 'Incompatible platform design')
+  const actor = files
+    ? profileSheet(files.poses)
+    : input.sheet
+      ? read(input.sheet)
+      : input.poses
+        ? profileSheet(read(input.poses))
+        : castSheet(prompt, input.design)
   const image = decodeImage(actor, 'sheet', 1280 * 336)
   check(image.width === 1280 && image.height === 336, 'Expected a 1280x336 side-view sheet')
-  if (input.sheet) plan.actor = 'custom'
-  const world = scene(plan)
-  world.backWidth = Math.max(640, Math.round((width * 360) / height))
-  const data = json(world)
+  const world = scene(plan, Math.max(640, Math.round((width * 360) / height)))
+  const propArt = files?.props ?? (input.props ? read(input.props) : null)
   return project(dest, (save) => {
     function tex(name, bytes) {
       save('Godot', name + '.png', bytes)
@@ -122,7 +120,8 @@ export function exportPlatform(dest, prompt, file, input) {
     save('', 'plan.json', json(plan))
     tex('panorama', panorama)
     tex('hero', actor)
-    props(tex, world, plan.seed)
+    props(tex, world, plan.seed, propArt)
+    const data = json(world)
     save('Godot', 'world.txt', data)
     save(res, 'world.json', data)
     templates((dir, name, bytes) => {

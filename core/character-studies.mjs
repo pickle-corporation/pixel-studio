@@ -19,29 +19,11 @@ const roles = [
 
 // Search terms come only from the public vocabulary. No prompt, user names,
 // project paths or user art are transmitted by the renderer.
-export const salamander = (prompt) => /\b(?:salamandr(?:e|es)|salamanders?|newts?|tritons?)\b/i.test(prompt)
-export const fireSkin = (prompt) =>
-  /\b(?:fire|feu|flammes?|flaming|braise)\b/i.test(prompt.replace(/\b(?:sans|without|no)\b[^,.;]*/gi, ''))
 function lesson([code, index, focus]) {
   const { title, page, images } = lessons.get(code)
   return { code, title, focus, page, image: 'library/' + images[index][0] }
 }
 export function characterStudies(prompt, design) {
-  if (salamander(prompt)) {
-    const picks = [
-      ['M53', 0, 'low silhouette'],
-      ['M02', 0, 'diagonal contacts'],
-      ['M34', 0, 'toe tuck and landing'],
-    ]
-    if (fireSkin(prompt)) picks.push(['M19', 0, 'flame lag'])
-    return {
-      queries: [
-        'salamander side view splayed limbs tail anatomy',
-        'salamander walking diagonal gait slow motion',
-      ],
-      library: picks.map(lesson),
-    }
-  }
   let spec
   try {
     spec = designCharacter(prompt, design)

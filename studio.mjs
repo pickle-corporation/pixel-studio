@@ -3,9 +3,10 @@ import { playPlan } from './exporters/play/plan.mjs'
 import { play, playPassage } from './exporters/play/index.mjs'
 import { passagePlan } from './core/passage/plan.mjs'
 import { passage, verifyPassage } from './core/passage/index.mjs'
-import { characterStudies, salamander } from './core/character-studies.mjs'
-import { sideView } from './exporters/platform/plan.mjs'
-import { sideCast } from './exporters/platform/index.mjs'
+import { characterStudies } from './core/character-studies.mjs'
+import {generate} from './exporters/generate.mjs'
+import {sideView} from './exporters/platform/plan.mjs'
+import {sideCast} from './exporters/platform/index.mjs'
 import { createCast } from './core/cast.mjs'
 import { demo, inspect, marketplace, projects } from './core/distribution.mjs'
 import { selectStudies } from './core/studies.mjs'
@@ -55,7 +56,7 @@ try {
   if (command === 'play-plan' && root && !args.length) {
     console.log(JSON.stringify(playPlan(root),null,2))
   } else if(command==='play' && root && args.length>=1 && args.length<=2){
-    console.log(play(root,args[0],args[1]))
+    console.log(args[1]?play(root,args[0],args[1]):await generate(root,args[0]))
   } else if (command === 'passage-plan' && root && !args.length) {
     console.log(JSON.stringify(passagePlan(root), null, 2))
   } else if (command === 'passage' && root && args.length) {
@@ -99,7 +100,8 @@ try {
   } else if (command === 'study-cast' && root && !args.length) {
     console.log(JSON.stringify(characterStudies(root),null,2))
   } else if (command === 'cast' && root && [2, 3].includes(args.length)) {
-    if (sideView(args[1]) || salamander(args[1])) sideCast(root, ...args)
+    if (!args[2]) await generate(root,args[1],{id:args[0]})
+    else if (sideView(args[1])) sideCast(root,...args)
     else {
       createCast(root, ...args)
       build(root)

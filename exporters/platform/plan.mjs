@@ -1,7 +1,5 @@
 import { check, hash } from '../../core/io.mjs'
-import { characterStudies, salamander } from '../../core/character-studies.mjs'
-import { designCharacter } from '../../core/models/brief.mjs'
-
+import { artRequests } from '../../core/art-requests.mjs'
 const fold = (p) => p.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 export const sideView = (p) =>
   typeof p === 'string' &&
@@ -14,31 +12,12 @@ export function platformPlan(prompt) {
   const s = fold(prompt)
   const positive = s.replace(/\b(?:sans|without|no)\b[^,.;]*(?=[,.;]|$)/g, '')
   const snowy = /enneig|neige|glaci|snow|arctic|frozen|blizzard/.test(positive)
-  const forge =
-    /\b(?:forge|forges|foundry|fonderie)\b/.test(positive) && /volcan|lave\b|lava|magma/.test(positive)
-  const conflict = /\b(?:sans|without|no)\b[^,.;]*(?:engrenag|gear|cog|chain|lave|lava)/.test(s)
-  const land =
-    forge && !conflict
-      ? 'caldera'
-      : snowy && /mountain|montagne|sommet|col\b|massif|alpine|peaks?\b/.test(positive)
-        ? /nuit|night|aurore|aurora/.test(s)
-          ? 'snow'
-          : 'pass'
-        : null
-  let actor = null
-  if (salamander(s)) actor = 'salamander'
-  else {
-    try {
-      actor = designCharacter(prompt).head
-    } catch (e) {
-      if (!e.message.startsWith('Original anatomy needs')) throw e
-    }
-  }
   return {
     prompt,
     layout: 'platformer',
-    land,
-    actor,
+    land: null,
+    actor: null,
+    jobs: artRequests(prompt, 'platformer'),
     seed: parseInt(hash(prompt).slice(0, 7), 16) || 1,
     snow: snowy,
     hot: /volcan|lava|lave\b|magma/.test(positive),
@@ -50,17 +29,7 @@ export function platformPlan(prompt) {
         positive,
       ),
     count: /\b(court|short|courte)\b/.test(positive) ? 7 : /\b(long|longue)\b/.test(positive) ? 15 : 11,
-    studies: characterStudies(prompt),
-    art: {
-      land: land
-        ? null
-        : 'Full bleed 2.4:1 panorama in pixel art seen from the side. Leave the play plane empty, no protagonist, platforms, text or UI. ' +
-          prompt,
-      atlas: actor
-        ? null
-        : 'Side-facing actor, 80x56, feet at (50,46), 16 frames each of idle, run, rising, apex, falling, landing. ' +
-          prompt,
-    },
+    parallax: !/sans (?:parallaxe|premier plan)|no (?:foreground|parallax)/.test(s),
   }
 }
 

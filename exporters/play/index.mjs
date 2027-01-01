@@ -1,5 +1,5 @@
-import {sideView} from '../platform/plan.mjs'
-import {exportPlatform} from '../platform/index.mjs'
+import { sideView } from '../platform/plan.mjs'
+import { exportPlatform } from '../platform/index.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { verifyPassage } from '../../core/passage/index.mjs'
@@ -57,7 +57,7 @@ function canopy(recipe, band) {
   return encodeRGBA({ width, height, pixels })
 }
 
-function makeScene(spec, read, texture, cache, all) {
+function makeScene(spec, read, texture, cache, all, generated) {
   const { id, title, recipe, bounds, rocks, walls, spawn, facing, props, doors, near } = spec
   const land = spec.landscape ? read(spec.landscape) : builtIn(recipe.land)
   const light = lighting(land, recipe)
@@ -101,7 +101,7 @@ function makeScene(spec, read, texture, cache, all) {
       for (const band of [1, 2])
         add('near' + band, canopy(recipe, band), 9999, 0, 0, 1600, 900, band === 1 ? 1.65 : 2.25)
   }
-  const cast = recipe.actor === 'cast'
+  const cast = !!generated || recipe.actor === 'cast'
   const art = cast ? null : spec.costume ? read(spec.costume) : builtIn(recipe.actor)
   const views = cast ? null : spec.views ? read(spec.views) : builtIn(recipe.actor + '-views')
   const sprite =
@@ -115,8 +115,11 @@ function makeScene(spec, read, texture, cache, all) {
       ]),
     ).slice(0, 16)
   if (!cache.has(sprite)) {
-    const actors = wardrobe(recipe, art, views)
-    actions.forEach((action, g) => texture(sprite + g, sheet(actors, recipe, g)))
+    if (generated) generated.sheets.forEach((data, g) => texture(sprite + g, data))
+    else {
+      const actors = wardrobe(recipe, art, views)
+      actions.forEach((action, g) => texture(sprite + g, sheet(actors, recipe, g)))
+    }
     cache.add(sprite)
   }
   return {
@@ -178,19 +181,23 @@ export function playPassage(root, dest) {
     field: undefined,
   })
 }
-export function play(dest, prompt, file, saved) {
+export function play(dest, prompt, file, saved, generated) {
   check(!fs.existsSync(dest), 'Use a fresh destination')
   const input = saved ?? (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : {})
-  if (!saved && sideView(prompt)) return exportPlatform(dest,prompt,file,input)
+  if (!saved && sideView(prompt)) return exportPlatform(dest, prompt, file, input, generated)
   const entries = input.scenes ?? [input]
   check(Array.isArray(entries) && entries.length, 'No scenes')
-  const specs = entries.map(({ prompt: story = prompt, ...options }) => resolvePlay(story, options))
+  const specs = entries.map(({ prompt: story = prompt, ...options }) =>
+    resolvePlay(story, options, !!generated),
+  )
   const ids = new Set(specs.map((s) => s.id))
   check(
     ids.size === specs.length && specs.every((s) => s.doors.every((d) => ids.has(d.to))),
     'Duplicate scene or unknown door target',
   )
   function read(name) {
+    if (generated && name === 'landscape') return generated.landscape
+    if (generated && /^near[0-3]$/.test(name)) return generated.props[Number(name.at(-1))]
     const bytes = fs.readFileSync(local(path.dirname(file), name))
     decodeImage(bytes, name)
     return bytes
@@ -207,10 +214,11 @@ export function play(dest, prompt, file, saved) {
   fs.mkdirSync(dest)
   try {
     templates(save)
+    if (generated) save('', 'plan.json', json(generated.plan))
     for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
     texture('mist', mistTexture())
     const cache = new Set()
-    const scenes = specs.map((s) => makeScene(s, read, texture, cache, specs))
+    const scenes = specs.map((s) => makeScene(s, read, texture, cache, specs, generated))
     const manifest = json({ version: 2, scenes })
     save('Godot', 'scenes.json', manifest)
     save(resources, 'scenes.json', manifest)

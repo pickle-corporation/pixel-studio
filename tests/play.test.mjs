@@ -19,7 +19,8 @@ test('The setting determines the layout, with no compulsory route or preset art'
     assert.equal(plan.layout, layout)
     assert.equal(plan.land, null)
     assert.doesNotMatch(plan.art.land, /35% height/)
-    assert.match(plan.art.views, /back three-quarter/)
+    assert.match(plan.art.views, /eight full-body views/)
+    assert.equal(plan.actor, null)
   }
   const field = {
     bounds: [

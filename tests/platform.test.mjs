@@ -9,7 +9,8 @@ import { playPlan } from '../exporters/play/plan.mjs'
 import { play } from '../exporters/play/index.mjs'
 import { course } from '../exporters/platform/plan.mjs'
 import { designCharacter } from '../core/models/brief.mjs'
-import { decodeImage } from '../core/png.mjs'
+import { generate, collect } from '../exporters/generate.mjs'
+import { decodeImage, encodeRGBA } from '../core/png.mjs'
 
 const prompt =
   'Une petite salamandre de feu explore une immense forge suspendue au-dessus d’un volcan. Plateformer en vue de côté, engrenages géants, chaînes oscillantes, plateformes mobiles et cascades de lave.'
@@ -22,29 +23,63 @@ function scratch(t) {
 }
 const read = (dir, key) => readFileSync(join(dir, key))
 const world = (dir) => JSON.parse(read(dir, 'Godot/world.txt'))
-const cli = (...args) =>
-  execFileSync(process.execPath, [fileURLToPath(new URL('../studio.mjs', import.meta.url)), ...args])
-test('An action verb does not select a human or change a quadruped into one', () => {
+const studio = fileURLToPath(new URL('../studio.mjs', import.meta.url))
+const unfamiliar =
+  'Short side-view platformer. A winged compass jumps between coral shelves in a flooded opera house.'
+// Deliberately simple, distinct fixture sheets. All visual input crosses the
+// same provider boundary as generated images. No subjects are bundled.
+function fixture(job) {
+  const { id, key } = job
+  if (id === 'landscape')
+    return encodeRGBA({
+      width: 720,
+      height: 480,
+      pixels: Buffer.alloc(720 * 480 * 4, Buffer.from(key.slice(0, 6) + 'ff', 'hex')),
+    })
+  const cols = id === 'landscape' ? 1 : ['props', 'near'].includes(id) ? 2 : 4,
+    rows = id === 'poses' ? 4 : id === 'landscape' ? 1 : 2
+  const width = cols * 48,
+    height = rows * 32,
+    pixels = Buffer.alloc(width * height * 4)
+  for (let row = 0; row < rows; row++)
+    for (let col = 0; col < cols; col++) {
+      for (let y = 0; y < 32; y++)
+        for (let x = 0; x < 48; x++) {
+          const i = 4 * ((row * 32 + y) * width + col * 48 + x)
+          if (id === 'landscape' || (x > 5 && x < 40 && y >= 8 + col && y < 28)) {
+            pixels[i] = parseInt(key.slice(0, 2), 16)
+            pixels[i + 1] = row * 47 + col * 13
+            pixels[i + 2] = x * 3 + y
+            pixels[i + 3] = 255
+          }
+        }
+    }
+  return encodeRGBA({ width, height, pixels })
+}
+const images = (jobs) => collect(jobs, fixture)
+const build = (dest, story) => generate(dest, story, { images })
+test('Known and unseen subjects request original images through the identical pipeline', () => {
   assert.throws(() => designCharacter('Une limace explore le désert'), /Original anatomy/)
   assert.equal(designCharacter('Une exploratrice').head, 'human')
-  const plan = JSON.parse(cli('play-plan', prompt))
-  assert.equal(plan.layout, 'platformer')
-  assert.equal(plan.actor, 'salamander')
-  assert.equal(plan.land, 'caldera')
-  assert.equal(plan.art.atlas, null)
-  assert.deepEqual(
-    JSON.parse(cli('study-cast', prompt)).library.map((x) => x.code),
-    ['M53', 'M02', 'M34', 'M19'],
-  )
+  for (const story of [prompt, snow, unfamiliar]) {
+    const plan = playPlan(story)
+    assert.equal(plan.layout, 'platformer')
+    assert.equal(plan.land, null)
+    assert.equal(plan.actor, null)
+    assert.deepEqual(
+      plan.jobs.map((j) => j.id),
+      ['landscape', 'poses', 'props'],
+    )
+    for (const j of plan.jobs) assert.ok(j.request.prompt.includes(story))
+  }
+  assert.doesNotMatch(JSON.stringify(playPlan(unfamiliar)), /salamand|caldera|forge|robot/i)
   assert.equal(playPlan('Un robot sur une plateforme au milieu du marché').land, null)
-  assert.equal(playPlan('A newt in a volcanic forge, side-scrolling platformer').actor, 'salamander')
 })
-test('One prompt produces the same six side-view clips in cast, Godot and Unity', (t) => {
+test('One input generates shared clips for cast, Godot and Unity and respects exclusions', async (t) => {
   const dir = scratch(t),
-    out = join(dir, 'level'),
+    out = await build(join(dir, 'level'), prompt),
     actor = join(dir, 'actor')
-  cli('play', out, prompt)
-  cli('cast', actor, 'flint', prompt)
+  await generate(actor, prompt, { id: 'flint', images })
   const res = 'Unity/Assets/PixelStudio/Resources/Crossing/'
   const data = world(out)
   assert.deepEqual(JSON.parse(read(out, res + 'world.json')), data)
@@ -64,32 +99,76 @@ test('One prompt produces the same six side-view clips in cast, Godot and Unity'
         for (let x = 0; x < 80; x++) if (pixels[4 * ((row * 56 + y) * width + 80 * f + x) + 3]) coverage++
       assert.ok(coverage > 180)
     }
-  assert.throws(() => play(out, prompt), /fresh/)
-})
-test('Switch actor, course, weather and exclusions without modifying either exported project', (t) => {
-  const dir = scratch(t)
-  const cold = play(join(dir, 'snow'), snow),
-    hot = play(join(dir, 'forge'), prompt)
-  cli('cast', join(dir, 'robot'), 'frost', snow)
-  assert.ok(read(dir, 'robot/reviews/characters/frost/sheet.png').equals(read(cold, 'Godot/hero.png')))
-  const data = world(cold)
-  assert.equal(playPlan(snow).actor, 'robot')
-  assert.ok(data.snow && !data.hot && data.mobile)
-  assert.ok(!data.chains.length && !data.gears.length && !data.falls.length)
-  assert.notDeepEqual(data.platforms, world(hot).platforms)
+  const cold = await build(join(dir, 'snow'), snow),
+    second = world(cold)
+  assert.ok(second.snow && !second.hot && second.mobile)
+  assert.ok(!second.chains.length && !second.gears.length && !second.falls.length)
+  for (const name of ['roue', 'treillis', 'lave', 'chute', 'chaine'])
+    assert.ok(!existsSync(join(cold, 'Godot', name + '.png')))
+  assert.notDeepEqual(data.platforms, second.platforms)
   for (const name of ['hero', 'panorama'])
-    assert.ok(!read(cold, 'Godot/' + name + '.png').equals(read(hot, 'Godot/' + name + '.png')))
-  const other = 'Short platformer with a jellyfish on the moon'
-  const out = join(dir, 'other'),
-    file = join(dir, 'options.json')
-  assert.throws(() => play(out, other), /panorama/)
-  writeFileSync(file, JSON.stringify({ landscape: '../art.png' }))
-  assert.throws(() => play(out, other, file), /Forbidden/)
+    assert.ok(!read(cold, 'Godot/' + name + '.png').equals(read(out, 'Godot/' + name + '.png')))
+  await assert.rejects(build(out, prompt), /fresh/)
+})
+test('Host responses are bound to exact jobs and no failed render leaves a partial project', async (t) => {
+  const dir = scratch(t),
+    out = join(dir, 'out')
+  const paths = {}
+  for (const job of playPlan(unfamiliar).jobs) {
+    const file = join(dir, job.id + '.png')
+    paths[job.key] = file
+    writeFileSync(file, fixture(job))
+  }
+  const run = (story) =>
+    execFileSync(process.execPath, [studio, 'play', out, story], {
+      input: JSON.stringify(paths) + '\n',
+      stdio: 'pipe',
+      env: { ...process.env, PIXEL_STUDIO_IMAGEGEN: '' },
+    })
+  assert.throws(() => run(snow), /Missing PNG/)
   assert.ok(!existsSync(out))
-  writeFileSync(file, JSON.stringify({ landscape: 'snow/Godot/panorama.png', sheet: 'forge/Godot/hero.png' }))
-  play(out, other, file)
+  await assert.rejects(
+    generate(out, unfamiliar, {
+      images: async (jobs) => ({ ...(await images(jobs)), props: Buffer.alloc(10) }),
+    }),
+    /PNG/,
+  )
+  assert.ok(!existsSync(out))
+  await assert.rejects(
+    collect(playPlan(prompt).jobs, () => Buffer.alloc(1)),
+    /Duplicate/,
+  )
+  run(unfamiliar)
   assert.equal(world(out).platforms.length, 7)
   assert.ok(world(out).platforms.every((p) => !p.hz))
+  const file = join(dir, 'world.json')
+  writeFileSync(file, JSON.stringify({ landscape: '../missing.png' }))
+  assert.throws(() => play(join(dir, 'unsafe'), unfamiliar, file), /Forbidden/)
+})
+test('Unlisted projected actors supply full eight-way sheets without a body preset', async (t) => {
+  const prompt = 'A sentient chandelier gliding through a mosaic courtyard'
+  const plan = playPlan(prompt)
+  assert.equal(plan.actor, null)
+  assert.deepEqual(
+    plan.jobs.map((j) => j.id),
+    ['landscape', 'rest', 'contact', 'passing', 'opposite', 'near'],
+  )
+  const root = await generate(join(scratch(t), 'game'), prompt, {
+    images: (jobs) =>
+      collect(jobs, (job, ref) => {
+        if (job.reference) assert.ok(ref.equals(fixture(jobs[1])))
+        return fixture(job)
+      }),
+  })
+  const scene = JSON.parse(read(root, 'Godot/scenes.json')).scenes[0]
+  assert.equal(scene.layers.filter((x) => x.depth === 9999).length, 4)
+  for (let gait = 0; gait < 3; gait++) {
+    const name = scene.sprite + gait
+    const bytes = read(root, 'Godot/' + name + '.png')
+    assert.ok(bytes.equals(read(root, 'Unity/Assets/PixelStudio/Resources/Crossing/' + name + '.bytes')))
+    const { width, height } = decodeImage(bytes, name)
+    assert.deepEqual([width, height], [3840, 1280])
+  }
 })
 test('Procedural jumps fit the flight envelope even at opposite extremes of travel', () => {
   for (const count of [7, 11, 15])
@@ -110,9 +189,9 @@ for (const [id, story] of [
   ['forge', prompt],
   ['snow', snow],
 ])
-  test('Godot plays every jump at 60 Hz: ' + id, { skip: !process.env.PIXEL_GODOT }, (t) => {
+  test('Godot plays every jump at 60 Hz: ' + id, { skip: !process.env.PIXEL_GODOT }, async (t) => {
     const dir = scratch(t),
-      project = play(join(dir, 'game'), story)
+      project = await build(join(dir, 'game'), story)
     const output = execFileSync(
       process.env.PIXEL_GODOT,
       [

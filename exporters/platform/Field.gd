@@ -1,5 +1,5 @@
 extends Node2D
-# Positions are in logical pixels, with the origin between the four feet.
+# Positions are in logical pixels, with the origin at the ground contact.
 const STEP := 1.0/60
 var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://world.txt"))
 var platforms: Array = world.platforms
@@ -24,8 +24,14 @@ var capture := OS.get_environment("PIXEL_CAPTURE")
 
 func _ready():
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-    for name in ["treillis","flame","hero","chaine","chute","glow","halo","lave","mist","panorama","roue","soleil","vignette"]:
+    var assets:=["hero","glow","mist","panorama","soleil","vignette"]
+    if world.hot: assets.append_array(["flame","halo","lave"])
+    if world.chains.size(): assets.append("chaine")
+    if world.gears.size(): assets.append_array(["treillis","roue"])
+    if world.falls.size(): assets.append("chute")
+    for name in assets:
         read_texture(name)
+    if world.near: read_texture("near")
     for p in platforms:
         read_texture(deck_name(p))
     if not capture.is_empty():
@@ -138,7 +144,7 @@ func chain(u:float,v:float,w:float,a:float,col:Color):
 
 func _draw():
     var cam:=roundf(camera)
-    var far:=roundf(cam*(world.backWidth-512)/world.span)
+    var far:=roundf(cam*(world.backWidth-512)/world.span) if world.parallax else 0.0
     tile("panorama",-far,-30,world.backWidth,360)
     for f in world.falls:
         draw_texture_rect_region(textures.chute,Rect2(f.x-f.w/2-far,f.y,f.w,162),Rect2((tick/3%12)*18,0,18,162),Color(1,1,1,.81))
@@ -174,7 +180,7 @@ func _draw():
                 for j in 18:
                     var age:=fposmod(t*1.35+j*.061,1)
                     draw_rect(Rect2(exit_x+sin(j*3.1)*age*54,v-17-age*70,2,2),Color(1,.91,.36,1-age))
-        tile(deck_name(p),u,v,p.w,176)
+        tile(deck_name(p),u,v-p.get("offset",0),p.w,176)
         if p.hz: glow(u+p.w/2,v+33,72,49,.54+.23*sin(t*5))
     if world.hot:
         for j in 3: tile("lave",j*256-fposmod(cam*.68+18*t,256),253+2*sin(3*t),256,54)
@@ -205,6 +211,10 @@ func _draw():
         var a:=fposmod(37*j+8*sin(j+t)-cam*(.4+j%5*.25),520)
         draw_rect(Rect2(a,b,1+j%2,1+j%3),Color(1,.79,.34,(.37+.28*sin(j+t*4))*(.4+b/350)) if world.hot else Color(.91,.97,1,.81))
     for i in ceili(world.span/320.0)+1:
+        if world.near:
+            var sx:=i*372.0-1.42*cam-61
+            var fade_near:=smoothstep(42,105,absf(sx+64-u))
+            tile("near",sx,202+17*(i%3)+4*sin(t+i),128,128,Color(.54,.44,.67,.24+.76*fade_near))
         if world.gears.size(): cog(288+i*476-1.42*cam,361-(i%3)*13,200,-.23*t,Color(.27,.21,.34,1))
         var hook:=45+i*476-1.42*cam
         var theta:=.19*sin(t*1.7+i)-.29

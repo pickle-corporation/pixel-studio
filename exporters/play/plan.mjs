@@ -1,4 +1,5 @@
-import {sideView, platformPlan} from '../platform/plan.mjs'
+import { sideView, platformPlan } from '../platform/plan.mjs'
+import { artRequests } from '../../core/art-requests.mjs'
 import { passagePlan, recipeFor } from '../../core/passage/plan.mjs'
 import { canStand } from '../../core/ground.mjs'
 import { check } from '../../core/io.mjs'
@@ -15,7 +16,7 @@ const layouts = {
   passage: 'Traversable route along the specified structure. Keep both approaches visible.',
   free: 'Design the camera, playable regions, viewpoints and topology specifically for the requested action. Do not assume a linear path.',
 }
-export function playPlan(prompt) {
+function recipePlan(prompt) {
   if (sideView(prompt)) return platformPlan(prompt)
   const p = passagePlan(prompt)
   const s = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -47,6 +48,23 @@ export function playPlan(prompt) {
   }
   return { ...p, art, land, layout }
 }
+export function playPlan(prompt) {
+  if (sideView(prompt)) return platformPlan(prompt)
+  const { layout, parallax, snow, mist, beams } = recipePlan(prompt)
+  const jobs = artRequests(prompt, layout)
+  return {
+    prompt,
+    layout,
+    actor: null,
+    land: null,
+    jobs,
+    parallax,
+    snow,
+    mist,
+    beams,
+    art: { land: jobs[0].request.prompt, views: jobs[1].request.prompt },
+  }
+}
 // Polygon exclusions allow walls, voids, islands and concave floor plans.
 function blocked(wall, [x, y]) {
   let hit = false
@@ -58,8 +76,8 @@ function blocked(wall, [x, y]) {
   return hit
 }
 const tuple = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite)
-export function resolvePlay(prompt, spec = {}) {
-  const plan = playPlan(prompt)
+export function resolvePlay(prompt, spec = {}, generated = false) {
+  const plan = recipePlan(prompt)
   const {
     id = 'world',
     title = prompt,
@@ -78,6 +96,7 @@ export function resolvePlay(prompt, spec = {}) {
     'Invalid playable scene',
   )
   if (landscape) options.land = 'custom'
+  if (generated) options.actor = 'atlas'
   if (costume) options.actor = 'atlas'
   const atrium = (options.land ?? plan.land) === 'atrium'
   const land = atrium ? 'custom' : (options.land ?? plan.land)
@@ -106,7 +125,7 @@ export function resolvePlay(prompt, spec = {}) {
   )
   if (atrium) recipe.land = 'atrium'
   check(recipe.land !== 'custom' || landscape, 'Supply landscape')
-  check(recipe.actor !== 'atlas' || (views && costume), 'Supply both costume and views')
+  check(generated || recipe.actor !== 'atlas' || (views && costume), 'Supply both costume and views')
   const [height, slope] = recipe.path
   const path = (x) => height + slope * x
   const preset = atrium

@@ -1,7 +1,7 @@
 import { encodeRGBA } from '../../core/png.mjs'
 import { brushes } from '../../core/brushes.mjs'
 import { mistTexture } from '../../core/atmosphere.mjs'
-import { fireSkin } from '../../core/character-studies.mjs'
+import { scenery } from '../../core/generated-art.mjs'
 import { paintPose, cell, pivot } from '../../core/models/actor.mjs'
 import { designCharacter } from '../../core/models/brief.mjs'
 import { check } from '../../core/io.mjs'
@@ -51,147 +51,6 @@ const ink = 0x100d22,
   copper = 0xad543b,
   gold = 0xffac49,
   sun = 0xffeb92
-export function newt(prompt) {
-  const fire = fireSkin(prompt)
-  const { px, oval, line, box, end } = canvas(16 * 80, 6 * 56)
-  const pal = {
-    d: ink,
-    f: 0x191833,
-    b: 0x282950,
-    c: 0x425183,
-    l: 0x7499bb,
-    o: 0xfd6922,
-    r: 0xb1292c,
-    y: 0xffc333,
-    w: 0xfff6b0,
-    z: 0xffffff,
-    i: 0x00e2da,
-    h: 0x236d98,
-  }
-  const head = [
-    '     ddddddd',
-    '   ddywwyyooddd',
-    '  dyyoorrbccclldd',
-    ' dyorddbccbddddddd',
-    'doodfbbbbddwwwwdfddd',
-    'dobbbbyyddwziifidhbbdd',
-    'dbccbyoofdiifffidbcyyyd',
-    'dcbyorfbbdhifffhdbyyood',
-    'dbbrffoofbdhhhhdffoofdd',
-    'dfffbyyofbfddddffffddyd',
-    ' dfffoooffffdddddddwyd',
-    '  dfffffffbywwwwyyyod',
-    '   ddbbbbfooyyyooord',
-    '     dddddrrrrrrddd',
-    '          dddddd',
-  ]
-  for (let g = 0; g < 6; g++)
-    for (let i = 0; i < 16; i++) {
-      const a = (tau * i) / 16,
-        run = g === 1,
-        jump = g === 2,
-        fall = g === 4,
-        air = g >= 2 && g <= 4,
-        land = g === 5
-      const X = i * 80 + 50,
-        Y = g * 56 + 46,
-        load = land ? 3 * (1 - i / 15) : 0
-      const bend = jump ? -3 : fall ? 2 : run ? 1.5 * sin(2 * a) : 0
-      const hip = Y - 10 + load + (run ? 1.6 * cos(a * 2) : 0.5 * cos(a)),
-        neck = hip - 3 + bend
-      function leg(back, far) {
-        const q = ((i + (back ? 8 : 0) + (far ? 8 : 0)) % 16) / 16
-        const x = X + (back ? -10 : 8),
-          y = (back ? hip : neck) + 1
-        let dx = run
-          ? q < 0.36
-            ? 8 - 44 * q
-            : -8 * cos(((q - 0.36) / 0.64) * PI)
-          : (back ? -3 : 2) + (far ? 3 : -1)
-        let dy = run && q > 0.36 ? -5 * sin(((q - 0.36) / 0.64) * PI) : 0
-        if (air) {
-          dx = (back ? -1 : 1) * (far ? 4 : 8)
-          dy = jump ? (back ? -1 : -8) : fall ? (back ? -6 : 0) : -4
-        }
-        const foot = x + dx,
-          fy = Y - 2 + dy - (far ? 1 : 0),
-          kx = (x + foot) * 0.5 + (back ? 4 : -4),
-          ky = y + 3
-        for (const [w, c] of [
-          [2.6, ink],
-          [1.7, far ? coal : 0x30345a],
-        ]) {
-          line(x, y, kx, ky, w, c)
-          line(kx, ky, foot, fy - 1, w - 0.5, c)
-        }
-        box(foot - 1, fy - 1, 5, 3, ink)
-        px(foot + 4, fy + 1, ink)
-        box(foot, fy, 3, 1, far ? copper : gold)
-        px(foot + 3, fy + 1, 0xf26931)
-        if (!far) {
-          px(foot + 1, fy - 1, 0x966147)
-          box(kx - 1, ky - 1, 3, 2, 0xee6936)
-          px(kx, ky - 1, sun)
-        }
-      }
-      leg(true, true)
-      leg(false, true)
-      const spine = []
-      for (let k = 0; k <= 46; k++) {
-        const u = k / 46,
-          v = max(0, (k - 17) / 29),
-          x = X + 8 - k,
-          y =
-            neck +
-            (hip - neck) * min(1, k / 17) -
-            1.4 * sin(PI * min(1, k / 17)) +
-            v * 4 * sin(6.6 * v - a) -
-            v * v * (8 + 3 * cos(a) + (fall ? 6 : jump ? -4 : 0))
-        spine.push([x, min(Y - 4, y), 5.6 * (1 - v) + v * 0.8])
-      }
-      for (const [extra, color] of [
-        [1.1, ink],
-        [0, 0x292854],
-      ])
-        for (const [x, y, r] of spine) oval(x, y, r, r, color)
-      for (let j = 0; j < 46; j++) {
-        const [x, y, r] = spine[j]
-        px(x, y - r + 1, 0x7388a9)
-        px(x, y + r - 1, 0x93354b)
-        if (j % 8 < 5) {
-          box(x, y - r + 1, 1, r > 3 ? 3 : 1, 0xf45822)
-          px(x, y - r, 0xffdf50)
-        }
-        if (j % 9 < 3 && r > 3) box(x, y + 1, 1, 2, 0xffb825)
-      }
-      function blaze(x, y, h, w) {
-        for (let b = 0; b < h; b++) {
-          const t = b / h,
-            u = x - (run ? b * 0.61 : b * 0.22) + sin(a - t * 6) * t * 3
-          const r = w * (1 - t) * (0.93 + 0.15 * sin(t * 9 + a))
-          for (let m = -floor(r); m <= r; m++) {
-            const f = abs(m) / (r + 0.15) + t * 0.7
-            px(u + m, y - b, f < 0.28 ? 0xfffee1 : f < 0.56 ? 0xffec57 : f < 0.87 ? 0xff9421 : 0xff3a0c)
-          }
-        }
-      }
-      const [tx, ty] = spine.at(-1)
-      if (fire) blaze(tx, ty, 10 + round(2 * cos(a)), 3.6)
-      if (fire)
-        for (let f = 0; f < 3; f++)
-          blaze(X - 9 + f * 6, neck - 2 + (f % 2), 8 + round(2 * cos(a + f * 3)) + f * 2, 4.2)
-      leg(true, false)
-      leg(false, false)
-      const hy = round(neck - 11 + (run ? 0 : cos(a)) + (jump ? -1 : 0))
-      for (let j = 0; j < head.length; j++)
-        for (let m = 0; m < head[j].length; m++) {
-          let c = head[j][m]
-          if (!g && i === 12 && m >= 10 && m <= 16 && j >= 4 && j <= 9) c = j === 7 ? 'd' : 'b'
-          if (pal[c]) px(X + 1 + m, hy + j, pal[c])
-        }
-    }
-  return end()
-}
 export function castSheet(prompt, design) {
   const spec = designCharacter(prompt, design)
   const width = 1280,
@@ -223,7 +82,7 @@ export function castSheet(prompt, design) {
     }
   return encodeRGBA({ width, height, pixels })
 }
-export function props(tex, world, seed) {
+export function props(tex, world, seed, art) {
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   function canvasForProp(w, h) {
     const brush = canvas(w, h)
@@ -414,6 +273,12 @@ export function props(tex, world, seed) {
             round(227 * (1 - y / 190)),
           )
         }
+    if (world.hot) {
+      lava.end('lave')
+      glare.end('halo')
+    }
+    if (world.falls.length) fall.end('chute')
+    if (art) return
     const { oval, box, line } = lamp
     for (let x of [6, 45]) {
       box(x, 29, 11, 52, ink)
@@ -453,30 +318,36 @@ export function props(tex, world, seed) {
     oval(31, 32, 2, 2, sun)
     box(2, 76, 58, 4, ink)
     box(4, 76, 54, 1, gold)
-    lava.end('lave')
-    fall.end('chute')
     lamp.end('soleil')
-    glare.end('halo')
   }
-  effects()
+  if (!art || world.hot || world.falls.length) effects()
   const { glow, vignette, flame } = brushes()
-  for (const [name, data] of Object.entries({ glow, vignette, flame, mist: mistTexture() })) tex(name, data)
-  const girder = canvasForProp(36, 288)
-  for (let i = 0; i < 288; i += 27) {
-    for (const a of [1, -1]) {
-      const x = a === 1 ? 5 : 30
-      girder.line(x, i, x + a * 25, i + 27, 2, ink)
-      girder.line(x, i, x + a * 25, i + 27, 1, 0x613144)
-      girder.box(x - 3, i, 7, 27, ink)
-      girder.box(x - 1, i, 3, 27, blue)
-      girder.box(x - 2, i, 1, 27, copper)
-      girder.box(x - 4, i, 9, 5, ink)
-      girder.px(x, i + 2, gold)
+  for (const [name, data] of Object.entries({
+    glow,
+    vignette,
+    ...(world.hot ? { flame } : {}),
+    mist: mistTexture(),
+  }))
+    tex(name, data)
+  if (world.gears.length) {
+    const girder = canvasForProp(36, 288)
+    for (let i = 0; i < 288; i += 27) {
+      for (const a of [1, -1]) {
+        const x = a === 1 ? 5 : 30
+        girder.line(x, i, x + a * 25, i + 27, 2, ink)
+        girder.line(x, i, x + a * 25, i + 27, 1, 0x613144)
+        girder.box(x - 3, i, 7, 27, ink)
+        girder.box(x - 1, i, 3, 27, blue)
+        girder.box(x - 2, i, 1, 27, copper)
+        girder.box(x - 4, i, 9, 5, ink)
+        girder.px(x, i + 2, gold)
+      }
     }
+    girder.end('treillis')
+    cog()
   }
-  girder.end('treillis')
-  cog()
-  chain()
+  if (world.chains.length) chain()
+  if (art) return scenery(art, world, tex)
   const seen = new Set()
   for (const { w, hz } of world.platforms) {
     const name = w + (hz ? 'm' : '')

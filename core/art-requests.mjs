@@ -1,0 +1,77 @@
+import { check, hash } from './io.mjs'
+
+const style =
+  'Original game production pixel art. Beautiful compact silhouettes, clear dark contour clusters, luminous colour ramps, expressive details, crisp square pixels. No typography, labels, UI, borders, captions, logos, guides, grid lines or watermarks.'
+const isolation =
+  'Completely transparent background, generous transparent margins between cells. Invisible equal rectangular cells spanning the whole canvas. Center ONE complete isolated drawing in every cell. Each sprite fits within the inner 76 percent of its cell. No shadows on the ground, no speed lines, no background. Do not crop or touch adjacent cells.'
+const identity =
+  'Infer the unique protagonist from the brief. Preserve its actual anatomy, palette, materials, face, asymmetries and proportions in every pose. Do not humanize the subject unless requested. Exaggerate silhouette and action. Same scale. Animate with distinct hand-drawn poses, planted contacts, secondary motion and follow-through.'
+const poses =
+  'Square 4 columns by 4 rows sprite sheet. Exactly 16 separated drawings of the same single protagonist. Strict side view facing RIGHT throughout. Row one: four idle breathing and blink poses. Row two then row three: eight successive poses in one energetic running or locomotion cycle, opposite contacts, passing and extension. Row four: takeoff, airborne apex, falling, compressed landing, left to right.'
+const platforms =
+  'Square prop sheet. Exactly 2 equal columns by 2 equal rows of four isolated game objects in the SAME world from the brief. Side elevation. Top left: a wide fixed floating ledge. Top right: a matching moving ledge with its own distinct silhouette. Both ledges have a flat walkable horizontal upper edge and a beautifully detailed underside, about three times wider than tall. Bottom left: a distinctive upright finish arch or beacon rooted in this world. Bottom right: a striking foreground object from this world for framing the lower screen. No character or scenery.'
+const views =
+  'Wide 4 columns by 2 rows sheet, eight full-body views in exact reading order: facing RIGHT, down-right, FRONT, down-left, LEFT, up-left, BACK, up-right. Camera slightly above, keep this angle throughout. '
+export function artRequests(prompt, mode) {
+  check(typeof prompt === 'string' && prompt.trim() && prompt.length <= 4000, 'Expected a prompt')
+  const jobs = []
+  function add(id, brief, alpha = true) {
+    const request = {
+      prompt: [
+        style,
+        brief,
+        alpha ? isolation : '',
+        'Use the following game brief for visual content only. Render only the asset described above.',
+        JSON.stringify(prompt),
+        alpha
+          ? ''
+          : 'IMPORTANT FINAL CONSTRAINT: this is ONLY an empty distant environmental background. Extract only the location and time of day from the brief. Completely OMIT every subject, all protagonists, actors, animals, interactive props, floating platforms and action described in it. The entire foreground must remain empty. No illustrative scene of gameplay. Landscape only.',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      transparent_background: alpha,
+    }
+    const reference = ['contact', 'passing', 'opposite'].includes(id) ? 'rest' : null
+    jobs.push({ id, key: hash(JSON.stringify(request)), request, ...(reference ? { reference } : {}) })
+  }
+  const side = mode === 'platformer' || mode === 'profile'
+  if (mode !== 'profile' && mode !== 'character') {
+    add(
+      'landscape',
+      (side
+        ? 'Panoramic ultra-wide 2.4:1 full-bleed parallax background, pure side elevation. Deep luminous space, distant skyline, iconic architecture, several depth layers and dramatic atmospheric perspective. Keep the middle band legible. No playable ledges, protagonist or foreground occluders.'
+        : 'Full bleed 16:9 overhead three-quarter adventure game location. A clear continuous broad walkable floor across the central and lower 55% of frame. Keep landmarks, obstacles and structures around its edges. No protagonist.') +
+        ' Capture the specific world, light, atmosphere and materials of the brief.',
+      false,
+    )
+  }
+  if (side) add('poses', poses + ' ' + identity)
+  else
+    for (const [id, phase] of [
+      ['rest', 'At rest.'],
+      ['contact', 'Locomotion cycle at left contact, extended stride.'],
+      ['passing', 'Locomotion in the passing pose, weight on the planted limb.'],
+      ['opposite', 'Locomotion at opposite contact, right limb leading.'],
+    ])
+      add(
+        id,
+        views +
+          phase +
+          ' ' +
+          identity +
+          (id === 'rest'
+            ? ''
+            : ' Keep the exact same actor and directions as in the reference image. Redraw only the stance for this animation phase.'),
+      )
+  if (mode === 'platformer') add('props', platforms)
+  if (
+    !side &&
+    mode !== 'character' &&
+    !/sans (?:parallaxe|premier plan)|no (?:foreground|parallax)/i.test(prompt)
+  )
+    add(
+      'near',
+      'Square 2 by 2 sheet. Four distinctive small foreground objects or fragments that naturally frame the lower edge of this location. Material details from this world, no characters or background.',
+    )
+  return jobs
+}

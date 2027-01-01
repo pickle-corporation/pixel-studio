@@ -7,10 +7,10 @@ using static UnityEngine.Mathf;
 namespace PixelStudio {
 public sealed class Crossing : MonoBehaviour {
     [Serializable] public class Part {
-        public float x, y, w, hz, dx, dy;
+        public float x, y, w, hz, dx, dy, offset;
         public Vector2 At(float time) => new Vector2(x,y)+new Vector2(dx,dy)*Sin(time*hz);
     }
-    [Serializable] public class World { public Part[] platforms, chains, falls, gears; public int checkpoint, span, goal, backWidth; public bool hot, snow; }
+    [Serializable] public class World { public Part[] platforms, chains, falls, gears; public int checkpoint, span, goal, backWidth; public bool hot, snow, near, parallax; }
     World world;
     Part[] platforms;
     const float Step=1f/60f;
@@ -156,7 +156,7 @@ public sealed class Crossing : MonoBehaviour {
     }
     void Draw() {
         cursor=0;
-        float c=Round(cam),far=Round(c*(world.backWidth-512)/world.span);
+        float c=Round(cam),far=world.parallax?Round(c*(world.backWidth-512)/world.span):0;
         Paint(Image("panorama"),-far,-30,world.backWidth,360,Color.white);
         foreach(var f in world.falls)
             Paint(Image("chute",tick/3%12,0,18,162),f.x-f.w/2-far,f.y,f.w,162,Tint(0xffffff,.81f));
@@ -195,7 +195,7 @@ public sealed class Crossing : MonoBehaviour {
                     }
                 }
             }
-            Paint(Image("p"+(int)p.w+(p.hz!=0?"m":"")),u,v,p.w,176,Color.white);
+            Paint(Image("p"+(int)p.w+(p.hz!=0?"m":"")),u,v-p.offset,p.w,176,Color.white);
             if(p.hz!=0) Glow(u+p.w/2,v+33,72,49,.54f+.23f*Sin(t*5));
         }
         if(world.hot) {
@@ -220,6 +220,11 @@ public sealed class Crossing : MonoBehaviour {
             Paint(Image(""),a,b,1+j%2,1+j%3,world.hot?Tint(0xffc957,(.37f+.28f*Sin(j+t*4))*(.4f+b/350)):Tint(0xe8f7ff,.81f));
         }
         for(int i=0;i<CeilToInt(world.span/320f)+1;i++) {
+            if(world.near) {
+                float nx=i*372-1.42f*c-61;
+                float alpha=SmoothStep(0,1,InverseLerp(42,105,Abs(nx+64-sx)));
+                Paint(Image("near"),nx,202+17*(i%3)+4*Sin(t+i),128,128,Tint(0x8a70ab,.24f+.76f*alpha));
+            }
             if(world.gears.Length>0) Cog(288+i*476-1.42f*c,361-(i%3)*13,200,-.23f*t,Tint(0x453657));
             float hook=45+i*476-1.42f*c,theta=.19f*Sin(t*1.7f+i)-.29f;
             float fade=SmoothStep(0,1,InverseLerp(12,66,Abs(hook-Tan(theta)*(sy-4)-sx)));

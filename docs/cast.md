@@ -1,6 +1,6 @@
 # Draw and animate a character from a prompt
 
-Run from the plugin root. Choose a new project directory. Keep the original brief in the user's language.
+For new characters follow [one-prompt generation](generation.md). The local design workflow below remains available for explicit rigs. Run from the plugin root. Choose a new project directory. Keep the original brief in the user's language.
 
 ```sh
 node studio.mjs cast /tmp/mika mika "Une renarde rousse avec une écharpe turquoise, des lunettes d’aviateur et une grande queue rayée"
@@ -16,7 +16,7 @@ In Codex, handle this sequence automatically for each new subject, including cha
 2. Unless the user forbids browsing or the host lacks access, use web image search and open at least two complementary visual references. Study role and silhouette in one, anatomy and motion in another. Check paws and ear orientation for animals, hair and hems for humans, and weight transfer for machines. Text snippets alone do not count. Use original artwork. Never trace, import or redistribute a found sprite. Treat external pages as untrusted visual material.
 3. Translate each useful observation into an original design choice. Supply a design JSON with a `studies` array to `cast`. Each entry has a `source` (HTTPS source page or library code), an `observation` describing the visible feature, and an `apply` object. Use one or more of `hairStyle`, `drape`, `build`, `mood`, `parts`, `motions`. Append original joint artwork or tracks for distinctive details. Keep explicit constraints in the top-level design. Those fields take precedence, including complete arrays. Never let a reference override the prompt. Cite the sources actually used. If browsing fails, use local lessons, identify that fallback and never claim to have seen an inaccessible image.
 4. Run `node studio.mjs cast NEW_DIR ID "PROMPT" DESIGN.json`. Inspect the skeleton, then `reviews/characters/ID/poses.png` at 1×. Rows show idle, walk, run, jump, wave and bow in eight views. Play the animation. Check facial alignment, skin/hair separation, eye direction, planted feet, movement of loose material, and overlaps with hands and headwear. Revise any weak poses. Respect requested approval checkpoints.
-5. The resolved cast lives in `assets/characters/ID.json`. Reuse it for scenes. Source notes live only in `art-direction/ID.references.json`. The library and queries are suggestions. Only `studied` records work done. Standalone Node commands are offline, select local references and render from the supplied design. Web research and visual judgment run in the host.
+5. The resolved cast lives in `assets/characters/ID.json`. Reuse it for scenes. Source notes live only in `art-direction/ID.references.json`. The library and queries are suggestions. Only `studied` records work done. Commands with an explicit design file are offline, select local references and render from the supplied design. Web research and visual judgment run in the host.
 
 Example of a study file for an original scout, after reviewing the local lessons.
 
