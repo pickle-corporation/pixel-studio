@@ -29,10 +29,10 @@ const names = [
   ['red', /rouge|\bred\b|cramoisi|scarlet/],
   ['blue', /bleu|blue/],
   ['green', /vert(?! menthe)|green|emerald|emeraude/],
-  ['orange', /roux|rousse|ginger|orang/],
+  ['orange', /roux|rousse|redhead|ginger|orang/],
   ['pink', /rose|pink/],
   ['gold', /dore|gold/],
-  ['yellow', /jaune|yellow/],
+  ['yellow', /jaune|yellow|blond/],
   ['brown', /brun|marron|brown/],
   ['white', /blanc|white|ivory|ivoire/],
   ['black', /noir|black/],
@@ -70,7 +70,7 @@ const subjects = [
   ['mask', /esprit|fantome|spectre|moth|papillon|spirit|ghost|golem|wisp|masque|forest sprite/],
   [
     'human',
-    /humain|human|sorc|\bmag(e|i)|elf|witch|wizard|explor|pirate|enfant|garcon|fille|boy|girl|woman|femme|homme|scout|ranger|guard|warrior|traveler|swordsman|adventurer|pilot|alchim|ninja|danseu|aventuri|voyageu|archer|bard|guerr|knight|chevalier/,
+    /humain|human|eclaireu|rodeu|forestier|sentinelle|randonneu|herboriste|alchemist|herbalist|sorc|\bmag(e|i)|elf|witch|wizard|explor|pirate|enfant|garcon|fille|boy|girl|woman|femme|homme|scout|ranger|guard|warrior|traveler|swordsman|adventurer|pilot|alchim|ninja|danseu|aventuri|voyageu|archer|bard|guerr|knight|chevalier/,
   ],
 ]
 const pelts = {
@@ -89,6 +89,8 @@ const keys = [
   'coat',
   'fur',
   'hair',
+  'hairStyle',
+  'drape',
   'accent',
   'eyes',
   'scarf',
@@ -120,6 +122,8 @@ export const anchors = [
 ]
 const enums = {
   form: ['biped', 'hover', 'wheel'],
+  drape: ['heavy', 'regular', 'light'],
+  hairStyle: ['short', 'flowing', 'ponytail'],
   outfit: ['jacket', 'tunic', 'coat', 'armor'],
   head: [...mammals, 'human', 'owl', 'mask', 'robot', 'custom'],
   ears: ['point', 'long', 'round', 'none'],
@@ -129,6 +133,29 @@ const enums = {
   hat: ['wizard', 'hood', 'cap', 'none'],
   build: ['small', 'tall', 'round'],
   mood: ['bold', 'shy', 'curious'],
+}
+// Only characteristics spelled out by the author outrank visual studies.
+// Unspecified traits remain open to art direction.
+export function requestedTraits(prompt) {
+  const s = prompt.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ')
+  const has = (re) => re.test(s)
+
+  const traits = {}
+  if (has(/queue[- ]de[- ]cheval|ponytail|pony tail/)) traits.hairStyle = 'ponytail'
+  else if (
+    has(/cheveux (?:[a-z]+ )?courts|short[- ](?:[a-z]+[- ])?hair|coupe courte|au carre|pixie cut|bob cut/)
+  )
+    traits.hairStyle = 'short'
+  else if (has(/long[- ](?:[a-z]+[- ])?hair|cheveux (?:[a-z]+ )?longs|boucles|curls|flowing hair/))
+    traits.hairStyle = 'flowing'
+  if (has(/lourd|heavy|rigid|epais/)) traits.drape = 'heavy'
+  else if (has(/leger|lightweight|silk|soie/)) traits.drape = 'light'
+  if (has(/grand et|elance|tall|longiligne/)) traits.build = 'tall'
+  else if (/rond|round|trapu|stocky/.test(s.replace(/oreilles rondes|round ears/g, '')))
+    traits.build = 'round'
+  if (has(/timide|shy|peureu/)) traits.mood = 'shy'
+  else if (has(/brave|bold|fier|audac/)) traits.mood = 'bold'
+  return traits
 }
 export function designCharacter(prompt, design = {}) {
   check(
@@ -180,7 +207,9 @@ export function designCharacter(prompt, design = {}) {
   const eyeWords = /(?:yeux|iris) (?:bleu nuit|vert menthe|[a-z#0-9]+)|[a-z#0-9]+[- ]eyes?\b/
   const coatWords =
     /(?:veste|robe|tunique|manteau|blouson|armure|cape|casquette|capuche)(?: (?:bleu nuit|vert menthe|[a-z#0-9]+))?|(?:(?:midnight blue|[a-z#0-9]+) )?(?:coat|jacket|tunic|cloak|armou?r|hood|cap)\b/
-  const hairWords = /(?:cheveux|chevelure) [a-z]+|[a-z]+[- ]hair(?:ed)?\b/
+  const hairWords =
+    /(?:cheveux|chevelure) (?:(?:longs?|courts?|boucles?|ondules?|frises?) )?[a-z#0-9]+|[a-z#0-9]+[- ]hair(?:ed)?\b|redhead/
+  const wizard = has(/sorc|wizard|witch|chapeau pointu|pointed hat/)
   const subject = s.replace(eyeWords, '').replace(scarfWords, '').replace(hairWords, '')
   const kit = subject.match(coatWords)?.[0] ?? ''
   const coatless = subject
@@ -222,7 +251,14 @@ export function designCharacter(prompt, design = {}) {
               ? '#307663'
               : '#247789',
     ),
-    hair: pigment(s.match(hairWords)?.[0] ?? '', '#693945'),
+    hair: pigment(
+      s.match(hairWords)?.[0] ??
+        (head === 'human' ? coatless.match(/rousse|roux|brune?|blonde?/)?.[0] : '') ??
+        '',
+      '#693945',
+    ),
+    drape: 'regular',
+    hairStyle: wizard ? 'flowing' : 'short',
     fur: animal ? pigment(coatless.replace(/red (fox|panda)/, 'orange $1'), fur) : fur,
     accent: pigment(
       s.match(scarfWords)?.[0] ?? '',
@@ -238,9 +274,7 @@ export function designCharacter(prompt, design = {}) {
     scarf,
     goggles:
       (has(/lunettes|goggles|aviat/) || (animal && pilot)) &&
-      !has(
-        /(?:sans|ni) (?:les |des )?lunettes|(?:no|without) goggles|sans accessoire|no accessories/,
-      ),
+      !has(/(?:sans|ni) (?:les |des )?lunettes|(?:no|without) goggles|sans accessoire|no accessories/),
     ears: has(/sans oreilles|no ears|earless/)
       ? 'none'
       : head === 'raccoon' || head === 'panda' || has(/oreilles rondes|round ears/)
@@ -271,36 +305,28 @@ export function designCharacter(prompt, design = {}) {
         : has(/pousse|feuille|sprout|leaf/)
           ? 'sprout'
           : 'none',
-    hat: has(/sorc|wizard|witch|chapeau pointu/)
-      ? 'wizard'
-      : has(/hood|capuche/)
+    hat: has(/sans (?:aucun |un )?chapeau|tete nue|bareheaded|(?:no|without) (?:a )?hat/)
+      ? 'none'
+      : has(/capuche|hood/) && !has(/sans capuche|no hood|without (?:a )?hood/)
         ? 'hood'
-        : has(/casquette|beret|\bcap\b/)
-          ? 'cap'
-          : 'none',
-    build: has(/grand et|elance|tall|longiligne/)
-      ? 'tall'
-      : /rond|round|trapu|stocky/.test(s.replace(/oreilles rondes|round ears/g, ''))
-        ? 'round'
-        : 'small',
-    mood: has(/timide|shy|peureu/) ? 'shy' : has(/brave|bold|fier|audac/) ? 'bold' : 'curious',
+        : wizard
+          ? 'wizard'
+          : has(/casquette|beret|\bcap\b/) && !has(/sans casquette|no cap|without (?:a )?cap/)
+            ? 'cap'
+            : 'none',
+    build: 'small',
+    mood: 'curious',
+    ...requestedTraits(prompt),
     replace: [],
     parts: [],
     motions: [],
     ...design,
   }
-  for (const [k, list] of Object.entries(enums))
-    check(list.includes(spec[k]), 'Invalid character ' + k)
+  for (const [k, list] of Object.entries(enums)) check(list.includes(spec[k]), 'Invalid character ' + k)
   for (const k of ['coat', 'fur', 'hair', 'accent', 'eyes'])
-    check(
-      typeof spec[k] === 'string' && /^#[a-f0-9]{6}$/i.test(spec[k]),
-      'Invalid character color ' + k,
-    )
+    check(typeof spec[k] === 'string' && /^#[a-f0-9]{6}$/i.test(spec[k]), 'Invalid character color ' + k)
   for (const k of ['scarf', 'goggles']) check(typeof spec[k] === 'boolean', 'Expected boolean ' + k)
-  check(
-    Array.isArray(spec.replace) && spec.replace.every((k) => anchors.includes(k)),
-    'Invalid replacement',
-  )
+  check(Array.isArray(spec.replace) && spec.replace.every((k) => anchors.includes(k)), 'Invalid replacement')
   check(Array.isArray(spec.motions) && spec.motions.length <= 4, 'At most four extra motions')
   const ids = new Set(['idle', 'walk', 'run', 'jump', 'wave', 'bow'])
   for (const m of spec.motions) {
@@ -359,24 +385,18 @@ export function designCharacter(prompt, design = {}) {
     check(
       part &&
         Object.keys(part).every((k) =>
-          ['at', 'views', 'shape', 'fill', 'stroke', 'swing', 'delay', 'actions', 'blink'].includes(
-            k,
-          ),
+          ['at', 'views', 'shape', 'fill', 'stroke', 'swing', 'delay', 'actions', 'blink'].includes(k),
         ),
       'Unknown part property',
     )
     if (part.actions)
-      check(
-        Array.isArray(part.actions) && part.actions.every((a) => ids.has(a)),
-        'Invalid part action',
-      )
+      check(Array.isArray(part.actions) && part.actions.every((a) => ids.has(a)), 'Invalid part action')
     if (part.blink !== undefined) check(typeof part.blink === 'boolean', 'Invalid blink')
     const { at, views, shape, fill, stroke, swing = 0, delay = 0 } = part
     check(
       anchors.includes(at) &&
         (!views ||
-          (Array.isArray(views) &&
-            views.every((v) => ['front', 'side', 'rear', 'diagonal'].includes(v)))),
+          (Array.isArray(views) && views.every((v) => ['front', 'side', 'rear', 'diagonal'].includes(v)))),
       'Invalid joint or view',
     )
     check(
@@ -395,10 +415,10 @@ export function designCharacter(prompt, design = {}) {
             ['fur', 'coat', 'eyes', 'accent', 'ink', 'cream', 'gold'].includes(c)),
         'Invalid part color',
       )
-    check(
-      Number.isFinite(swing) && Math.abs(swing) <= 1.6 && Number.isFinite(delay),
-      'Invalid joint motion',
-    )
+    check(Number.isFinite(swing) && Math.abs(swing) <= 1.6 && Number.isFinite(delay), 'Invalid joint motion')
   }
   return spec
 }
+
+// Secondary motion changes independently of limb timing and foot contacts.
+export const fabricResponse = (spec) => (spec.drape === 'heavy' ? 0.52 : spec.drape === 'light' ? 1.24 : 1)

@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { deflateSync } from 'node:zlib'
+import { characterStudies, resolveStudies } from './character-studies.mjs'
 import { check, json } from './io.mjs'
 import { actions, directions, projection } from './motion.mjs'
 import { encodeRGBA } from './png.mjs'
@@ -57,13 +58,7 @@ function draw(spec, full) {
           phase = i / count
         let pose
         try {
-          pose = paintPose(
-            spec,
-            direction,
-            action,
-            !loop && custom[action] ? i / (count - 1) : phase,
-            stride,
-          )
+          pose = paintPose(spec, direction, action, !loop && custom[action] ? i / (count - 1) : phase, stride)
         } catch (e) {
           throw Error(id + ' frame ' + i + ' · ' + e.message)
         }
@@ -87,9 +82,7 @@ function draw(spec, full) {
           Math.cos((octant * Math.PI) / 4) * phase * stride,
           Math.sin((octant * Math.PI) / 4) * projection * phase * stride,
         ]
-        const depth = Object.fromEntries(
-          Object.entries(points).map(([k, p]) => [k, p[1] - pivot[1]]),
-        )
+        const depth = Object.fromEntries(Object.entries(points).map(([k, p]) => [k, p[1] - pivot[1]]))
         const events = contacts
           .filter((key) => !frames.at(-1)?.contacts.includes(key))
           .map((key) => key + ' down')
@@ -150,9 +143,40 @@ export function castAsset(doc) {
   return { ...doc, rig, variants: [draw(spec, true)] }
 }
 
+// A native-size contact sheet makes the same action comparable across views.
+// Read the actual export frames, including a contact, flight and gesture peak.
+function reviewPoses(sheet) {
+  const rows = { idle: 0, walk: 4, run: 7, jump: 8, wave: 6, bow: 8 }
+  const actions = Object.keys(rows)
+  const width = cell * directions.length,
+    height = cell * actions.length
+  const pixels = Buffer.alloc(width * height * 4)
+  let first = 0
+  for (const clip of sheet.clips) {
+    const row = actions.indexOf(clip.action)
+    if (row >= 0) {
+      const col = directions.indexOf(clip.direction)
+      const frame = sheet.timeline.frames[first + rows[clip.action]]
+      for (let y = 0; y < cell; y++) {
+        const start = ((row * cell + y) * width + col * cell) * 4
+        for (let x = 0; x < cell; x++) {
+          const src = (y * cell + x) * 4
+          pixels.writeUInt32BE(
+            frame[src + 3] ? frame.readUInt32BE(src) : row % 2 ? 0xa4b4c8ff : 0x424e6bff,
+            start + x * 4,
+          )
+        }
+      }
+    }
+    first += clip.frames.length
+  }
+  return encodeRGBA({ width, height, pixels })
+}
+
 export function* castFiles(asset) {
   const [sheet] = asset.variants
   const base = 'reviews/characters/' + asset.id + '/'
+  yield { file: base + 'poses.png', bytes: reviewPoses(sheet) }
   const writer = animationDocument(sheet.timeline)
   let result = writer.next()
   while (!result.done) result = writer.next(deflateSync(result.value, { level: 3 }))
@@ -176,17 +200,23 @@ export function* castFiles(asset) {
 // Publish the source only after the entire model has passed a pose check.
 export function createCast(root, id, prompt, file) {
   check(/^[a-z][a-z0-9_-]{0,62}$/.test(id), 'Invalid character ID')
-  const cast = { prompt, ...(file ? { design: JSON.parse(fs.readFileSync(file, 'utf8')) } : {}) }
+  const { design, studies } = file ? resolveStudies(JSON.parse(fs.readFileSync(file, 'utf8')), prompt) : {}
+  const cast = { prompt, ...(file ? { design } : {}) }
   const spec = castDesign(cast)
+  const plan = characterStudies(prompt, design)
   const doc = { id, kind: 'characters', size, title: id, cast }
   draw(spec, true)
   const resource = 'assets/characters/' + id + '.json'
   fs.mkdirSync(root)
-  fs.mkdirSync(path.join(root, 'assets/characters'), { recursive: true })
-  fs.writeFileSync(path.join(root, resource), json(doc), { flag: 'wx' })
+  fs.mkdirSync(path.join(root, 'art-direction'))
   fs.writeFileSync(
-    path.join(root, 'studio.json'),
-    json({ version: 5, title: id, resources: [resource] }),
+    path.join(root, 'art-direction', id + '.references.json'),
+    json({ ...plan, studied: studies ?? [] }),
     { flag: 'wx' },
   )
+  fs.mkdirSync(path.join(root, 'assets/characters'), { recursive: true })
+  fs.writeFileSync(path.join(root, resource), json(doc), { flag: 'wx' })
+  fs.writeFileSync(path.join(root, 'studio.json'), json({ version: 5, title: id, resources: [resource] }), {
+    flag: 'wx',
+  })
 }

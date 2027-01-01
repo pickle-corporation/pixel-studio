@@ -1,5 +1,6 @@
+import { paintHuman } from './human.mjs'
 import { projection } from '../motion.mjs'
-import { mix, mammals } from './brief.mjs'
+import { mix, mammals, fabricResponse } from './brief.mjs'
 import { animalPose } from './animal-rig.mjs'
 import { cel } from './cel.mjs'
 const { cos, sin, PI, hypot, max, min, abs, floor, atan2 } = Math,
@@ -161,30 +162,48 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
         away ? '#d07857' : '#ef936c',
       )
       path(
-        [-4.48, -0.64, -3.45, -6.66, -3.11, -4.58, -1.45, -8.44, -1.52, -6.39, -0.72, -7.12, 0.15, -4.96, 2.77, -2.61, 1.46, -2.88, 3.98, 0.58, -1.32, 1.71],
+        [
+          -4.48, -0.64, -3.45, -6.66, -3.11, -4.58, -1.45, -8.44, -1.52, -6.39, -0.72, -7.12, 0.15, -4.96,
+          2.77, -2.61, 1.46, -2.88, 3.98, 0.58, -1.32, 1.71,
+        ],
         away ? sand : cream,
       )
       path(
-        [-3.82, -1.07, -2.48, -4.47, -2.49, -2.91, -1.61, -5.75, -0.53, -3.02, 1.59, -1.27, 0.14, -1.56, 1.62, 0.02, -2.69, 0.75],
+        [
+          -3.82, -1.07, -2.48, -4.47, -2.49, -2.91, -1.61, -5.75, -0.53, -3.02, 1.59, -1.27, 0.14, -1.56,
+          1.62, 0.02, -2.69, 0.75,
+        ],
         away ? cream : white,
       )
       done()
     } else {
       path(
-        [-5.27, -1.91, -3.96, -6.15, -3.68, -4.08, -1.41, -6.89, -1.69, -5.02, 1.48, -7.09, 1, -5.38, 4, -7.41, 5.78, -2.07, 2.9, 1.47, -3.62, 1.18],
+        [
+          -5.27, -1.91, -3.96, -6.15, -3.68, -4.08, -1.41, -6.89, -1.69, -5.02, 1.48, -7.09, 1, -5.38, 4,
+          -7.41, 5.78, -2.07, 2.9, 1.47, -3.62, 1.18,
+        ],
         plum,
       )
       path(
-        [-5.3, -1.73, -3.83, -4.41, -3.9, -2.87, -1.21, -4.24, -1.27, -2.59, 2.23, -4.9, 1.68, -3.15, 4.52, -5.15, 5.87, -1.16, 4.47, 1.84, -2.79, 1.84],
+        [
+          -5.3, -1.73, -3.83, -4.41, -3.9, -2.87, -1.21, -4.24, -1.27, -2.59, 2.23, -4.9, 1.68, -3.15, 4.52,
+          -5.15, 5.87, -1.16, 4.47, 1.84, -2.79, 1.84,
+        ],
         rust,
       )
       path(
-        [-4, -0.79, -2.83, -2.59, -2.73, -1.17, 0.82, -2.68, 0.22, -0.93, 4.1, -3.13, 5.25, 0.84, -1.82, 1.66],
+        [
+          -4, -0.79, -2.83, -2.59, -2.73, -1.17, 0.82, -2.68, 0.22, -0.93, 4.1, -3.13, 5.25, 0.84, -1.82,
+          1.66,
+        ],
         fox,
       )
     }
     path(
-      [-5.81, 0.94, -5.91, -3.71, -4.89, -2.47, -4.11, -4.02, -4.06, -1.48, -2.19, -2.55, -2.41, -0.89, 0.94, 0.87, -3.99, 2.92],
+      [
+        -5.81, 0.94, -5.91, -3.71, -4.89, -2.47, -4.11, -4.02, -4.06, -1.48, -2.19, -2.55, -2.41, -0.89, 0.94,
+        0.87, -3.99, 2.92,
+      ],
       fox,
     )
     line(
@@ -335,7 +354,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
       )
     } else {
       path(
-        [-3.75, -0.09, -2.52, 0.04, -1.45, 0.78, -0.29, 1.06, 1.19, 0.87, 2.19, 0.41, 1.58, 1.28, 0.14, 1.77, -1.42, 1.54, -2.54, 0.87],
+        [
+          -3.75, -0.09, -2.52, 0.04, -1.45, 0.78, -0.29, 1.06, 1.19, 0.87, 2.19, 0.41, 1.58, 1.28, 0.14, 1.77,
+          -1.42, 1.54, -2.54, 0.87,
+        ],
         outline,
       )
     }
@@ -373,163 +395,6 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     path([10.88, 2.83, 14.18, 2.69, 13.63, 4.56, 12.4, 4.9], bunny ? '#e26f79' : outline, plum, 0.64)
     line([12.59, 4.51, 11.93, 5.94, 10.05, 6.18, 8.4, 5.44], plum, 0.56)
     fringe(-1.85, -8, 0.77)
-  }
-  function humanHead() {
-    const hair = spec.hair,
-      low = mix(hair, outline, 0.47),
-      high = mix(hair, cream, 0.33)
-    const turn = side * (profile ? 7 : 4.7),
-      wind = sin(phase - 0.61) * 1.5 + speed * 3
-    const flow = -13 - wind
-    path(
-      [-10, -7, 4, -9, 10, -4, 11, 6, 9, 10, -3, 8, flow, 10, flow + 2, 5, flow - 2, 6, -13, 1],
-      low,
-      outline,
-      1.25,
-    )
-    oval(-1, -1.7, 12.76, 11.44, hair, outline, 1.38)
-    path([-12, -2, -11, -7, -6, -12, 1, -13, 6, -11, -2, -10, -6, -6, -6, -9], high)
-    if (!rear) {
-      const edge = profile ? 12.4 : 10.91
-      path(
-        [
-          -10,
-          -5,
-          9,
-          -7,
-          edge,
-          -1,
-          edge,
-          2,
-          edge + 0.88,
-          3.8,
-          edge,
-          4.27,
-          edge - 1.42,
-          8,
-          turn,
-          10.33,
-          -7,
-          7,
-          -10,
-          3,
-        ],
-        rust,
-        outline,
-        0.95,
-      )
-      path(
-        [
-          -7,
-          -5,
-          8,
-          -6,
-          edge - 0.21,
-          0.95,
-          edge + 0.33,
-          3.61,
-          edge - 0.47,
-          4.12,
-          edge - 1.66,
-          7.44,
-          turn,
-          9.43,
-          -4,
-          6,
-        ],
-        fox,
-      )
-      path([turn, 0.4, turn + 2, 3.32, turn, 4.46, turn - 1.36, 3.34], fire)
-      line([turn - 1.64, 6.18, turn + 0.23, 6.76, turn + 1.98, 6.08], plum, 0.52)
-      for (const s of profile ? [-1] : [-1, 1]) {
-        const x = profile ? 7.31 : turn + s * (4.97 - 1.75 * side)
-        eye(x, 1.15, 1.02 - (s > 0 ? side * 0.36 : 0), -s)
-        line([x + s, 4.33, x + s * 2.82, 3.85], mix(fox, '#fb5448', 0.53), 1)
-      }
-      c.layer(3)
-      const part = turn - 1.91
-      path(
-        [
-          -11,
-          -5,
-          -6,
-          -10,
-          3,
-          -11,
-          11,
-          -7,
-          13,
-          -1,
-          7,
-          -4,
-          part + 3,
-          -6,
-          part + 3,
-          -3,
-          part,
-          -5,
-          -4,
-          -1,
-          -5,
-          -3,
-          -9,
-          1,
-          -10,
-          6,
-          -13,
-          4,
-        ],
-        hair,
-        outline,
-        0.88,
-      )
-      path([-12, -4, -7, -9, 0, -10, -6, -6, -6, -4, -9, -3, -11, 2], high)
-      if (profile) {
-        oval(-0.6, 2.1, 2.38, 3, fox, brick, 0.91)
-        path([-11, -5, 2, -9, 4, -6, -1, -3, -4, 3, -3, 6, -8, 3, -8, 5, -12, 4], hair)
-        line([-9, -3, -4, -5, 0, -8], high, 0.88)
-        rivet(-0.44, 4.42, 1.08)
-      }
-    } else {
-      path([-11, -3, -6, -8, -7, -5, 1, -8, 9, -5, 3, -5, -2, 0, -2, -3, -10, 0], high)
-      line([-9, 2, -5, 5, 1, 6, 7, 3], low, 1.05)
-    }
-    if (spec.goggles) {
-      line([-12, -5, 0, -6, 11, -5], hide, 2.87)
-      if (!rear) {
-        lens(turn - 4.1, -6, 0.96, -0.09)
-        lens(turn + 4, -5.7, 1 - side * 0.4, 0.26)
-      } else rivet(0, -6, 1.58)
-    }
-  }
-  function boots(k) {
-    const front = k === near
-    const L = link('hip' + k, 'knee' + k)
-    c.scale(facing, max(0.32, L / 16.5))
-    path('M-4 -1 Q-6 7 -3.7 16 L3.7 17 Q5.6 6 4 -1Z', navy, outline, 1.22)
-    path([-3.96, 1, 0.53, 1, 1.2, 9, -2.36, 15, -3.87, 10], front ? blue : shade)
-    line([-3.46, 1, -4, 7, -3.17, 11], denim, 0.87)
-    done()
-    const h = link('knee' + k, 'toe' + k)
-    c.scale(facing, max(0.28, h / 23))
-    path('M-4 -1 Q-5 5 -3 13 L-2.69 22 L2.37 23 L2.43 16 L4 4 L3 -1Z', hide, outline, 1.2)
-    path([-3.8, 1, 2.1, 1, 0.3, 13, -2, 20, -2.9, 8], front ? tan : plum)
-    path([-4.4, -1, 4.36, -1, 4.46, 4, 0, 6, -4.21, 4.61], navy, outline, 0.9)
-    line([-4, 0.02, -0.64, 1.05, 3.7, 0.1], brass, 0.84)
-    line([-3.1, 8, -2.18, 16, -2.1, 20], light, 0.73)
-    line([-2.3, 18.3, 2.31, 17], dark, 1.37)
-    rivet(-0.23, 17.74, 1.14)
-    done()
-    const [x, y] = P['toe' + k],
-      [u, v] = P['tip' + k]
-    at(x, y, 0, facing, 1)
-    const w = 3.67 + side * 4.25,
-      e = v - y
-    path([-3, -3, 1, -3, w - 0.5, e - 2, w, e + 0.7, w - 1, e + 2, -2.89, 1.93], hide, outline, 1.08)
-    path([-0.8, -2, w - 0.98, e - 1.73, w - 0.19, e, w - 2, e + 0.2], tan)
-    line([-3, 1, 0, 1.3, w - 1, e + 1.19], dark, 1.33)
-    line([w - 3, e - 1.36, w - 1, e - 0.95], light, 0.63)
-    done()
   }
   function headdress() {
     c.layer(4)
@@ -607,7 +472,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
         rust,
       )
       path(
-        [-5, 1.6, -1.29, -3.9, 6.6, -5.4, 10.48, -2.4, 11.46, 0.52, 11.9, 2.91, 12.9, 3.1, 10.1, 4.51, 3, 4.67, -4.9, 3],
+        [
+          -5, 1.6, -1.29, -3.9, 6.6, -5.4, 10.48, -2.4, 11.46, 0.52, 11.9, 2.91, 12.9, 3.1, 10.1, 4.51, 3,
+          4.67, -4.9, 3,
+        ],
         fox,
       )
       path([-6.5, 3.45, -2.8, 1.73, 1.59, 2.42, -0.33, 2.54, 4.9, 4.11, 1, 5.94, -4, 4.54], fire)
@@ -615,11 +483,19 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
       path([-11.2, 0.57, -7.3, 0.14, -9.83, 1.27], sun)
       path([-12.29, 4.37, -9.6, 3.43, -7.01, 3.64, -9.7, 4.28, -8.13, 4.42, -10.7, 4.99], sun)
       path(
-        [-5, 3.27, -2.6, 2.5, 2.4, 3.11, 6, 4.04, 12.2, 2.75, 16.3, 3.06, 17.94, 4.7, 16.27, 6.56, 13.7, 7.37, 8.01, 8.29, 5.9, 8.9, 3.32, 8.11, -1.2, 8.1, -0.51, 7.51, -4.5, 7.38, -2.7, 6.34, -5.67, 6.4, -4.28, 5.41, -6.66, 4.21],
+        [
+          -5, 3.27, -2.6, 2.5, 2.4, 3.11, 6, 4.04, 12.2, 2.75, 16.3, 3.06, 17.94, 4.7, 16.27, 6.56, 13.7,
+          7.37, 8.01, 8.29, 5.9, 8.9, 3.32, 8.11, -1.2, 8.1, -0.51, 7.51, -4.5, 7.38, -2.7, 6.34, -5.67, 6.4,
+          -4.28, 5.41, -6.66, 4.21,
+        ],
         sand,
       )
       path(
-        [-6.62, 3.84, -2.47, 2.94, 2.52, 3.14, 3.8, 3.92, 8, 4, 12.47, 2.81, 17.02, 3.73, 17.26, 5.14, 15.95, 6.88, 12.05, 7.63, 7.32, 7.89, 5, 8.54, 2.1, 7.66, -0.3, 7.68, 0.74, 7.08, -3.56, 7.23, -1.85, 6.23, -5, 6.29, -3.42, 5.53, -5.47, 4.83, -2.74, 4.68],
+        [
+          -6.62, 3.84, -2.47, 2.94, 2.52, 3.14, 3.8, 3.92, 8, 4, 12.47, 2.81, 17.02, 3.73, 17.26, 5.14, 15.95,
+          6.88, 12.05, 7.63, 7.32, 7.89, 5, 8.54, 2.1, 7.66, -0.3, 7.68, 0.74, 7.08, -3.56, 7.23, -1.85, 6.23,
+          -5, 6.29, -3.42, 5.53, -5.47, 4.83, -2.74, 4.68,
+        ],
         white,
       )
       path([-4.88, 4.48, -1.4, 4.16, 0.21, 4.48, -2.1, 4.82, 0.83, 5.43, -2.66, 5.4], cream)
@@ -770,15 +646,14 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     lens(turn - 4.54, -5.53, 1.05, -0.13)
   }
   function face() {
-    if (spec.head !== 'human' && spec.ears !== 'none') {
+    if (spec.ears !== 'none') {
       ear(far)
       ear(near)
     }
     const [x, y] = P.skull
     const a = -tilt * rad * side * facing + m.roll
     at(x, y, a, facing * 1.03, 1.05)
-    if (spec.head === 'human') humanHead()
-    else if (profile) profileHead()
+    if (profile) profileHead()
     else turnedHead()
     const [dx, dy, turn] = m.crown
     at(dx * 0.67, dy * 0.67, turn)
@@ -974,7 +849,11 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
           const u = i / 33,
             l = side < 0.05 ? 18 : side > 0.9 ? 27 : 23
           const w = 4.15 + 1.33 * sin(u * 3.2) - (i > 26 ? (i - 26) * 0.51 : 0)
-          const wave = sin(u * 7.76 - wind + 0.11 + z * 0.63) * (2.35 + 1.15 * speed + u) * min(1, u * 2.7)
+          const wave =
+            fabricResponse(spec) *
+            sin(u * 7.76 - wind + 0.11 + z * 0.63) *
+            (2.35 + 1.15 * speed + u) *
+            min(1, u * 2.7)
           const rise =
             (3.21 - 8 * speed - 6 * flight + z * 4.46 + 1.6 * sin(phase)) * u + 1.8 * max(0, sin(u * 5.3))
           path.push(x - facing * (l + 2.9 * speed + z * 2 + 1.35 * sin(phase)) * u, y + wave + rise + f * w)
@@ -994,7 +873,6 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     ribbon(0, sea, turq)
   }
   function leg(k) {
-    if (spec.head === 'human') return boots(k)
     const front = k === near
     const hip = 'hip' + k,
       knee = 'knee' + k,
@@ -1077,7 +955,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     path('M-2.65 2.27 Q-3.59 5.66 -2.06 11.87 L-.68 7.65 L-1.11 8.04 L-.12 4.7 L.53 3.35 Z', furLight)
     line([-2.63, 2.2, -2.96, 4.7, -2.78, 7.1, -2.19, 10.05], front ? sun : light, 0.51)
     path(
-      [-2.54, 10.11, -1.7, 11.02, -0.88, 10.35, -1.26, 12.41, 0.84, 10.37, 0.52, 13.43, 1.89, 12.63, 1.87, 15.65, -1.91, 17.04],
+      [
+        -2.54, 10.11, -1.7, 11.02, -0.88, 10.35, -1.26, 12.41, 0.84, 10.37, 0.52, 13.43, 1.89, 12.63, 1.87,
+        15.65, -1.91, 17.04,
+      ],
       front ? rust : brick,
     )
     path('M-3.59 .15 Q-2.22 -3.32 .55 -3.02 Q3.02 -2.37 3.28 -.1 L3.42 1.07 L-3.34 .93Z', front ? blue : navy)
@@ -1099,7 +980,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
       front ? cream : sand,
     )
     path(
-      [-1.94, 0.04, -2.69, 0.75, -2.17, -1.31, -2.66, -1.27, -1.48, -2.75, 0.65, -1.22, -0.9, 0.04, -0.86, -0.72],
+      [
+        -1.94, 0.04, -2.69, 0.75, -2.17, -1.31, -2.66, -1.27, -1.48, -2.75, 0.65, -1.22, -0.9, 0.04, -0.86,
+        -0.72,
+      ],
       furMain,
     )
     path([-2.25, -0.11, -1.8, -1.72, -0.98, -1.94, -1.34, -0.6], furLight)
@@ -1144,7 +1028,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
         sockLight,
       )
       path(
-        [-1.05, -1.68, -0.54, -2.86, 1.23, -3.1, 3.41, -2.16, 4.21, -2.26, 3.32, -1.76, 1.59, -1.38, 1.89, -1.76, 0.46, -1.02],
+        [
+          -1.05, -1.68, -0.54, -2.86, 1.23, -3.1, 3.41, -2.16, 4.21, -2.26, 3.32, -1.76, 1.59, -1.38, 1.89,
+          -1.76, 0.46, -1.02,
+        ],
         brim,
       )
       line([0.22, -2.89, 1.42, -2.78, 3.08, -2.19, 4.38, -2.18], warm, 0.47)
@@ -1177,7 +1064,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
           0.81,
         )
         path(
-          [-3, -0.32, -2.32, -2.19, -0.13, -2.81, 2.4, -1.89, 3.12, -0.64, 1, -1.11, 0.04, -0.48, -1.31, -0.85],
+          [
+            -3, -0.32, -2.32, -2.19, -0.13, -2.81, 2.4, -1.89, 3.12, -0.64, 1, -1.11, 0.04, -0.48, -1.31,
+            -0.85,
+          ],
           sockLight,
         )
         line([-2.21, -1.74, -1.23, -2.48, 0.31, -2.48], warm, 0.52)
@@ -1226,7 +1116,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
       1.12,
     )
     path(
-      [-5.9, -1, 5.52, -1, 6.95, 3.88, 4.9, 10.15, 5.59, 16.77, 1.7, 18.3, -1.37, 15.61, 1.71, 13.42, -2.6, 11.09, -2.64, 4.39],
+      [
+        -5.9, -1, 5.52, -1, 6.95, 3.88, 4.9, 10.15, 5.59, 16.77, 1.7, 18.3, -1.37, 15.61, 1.71, 13.42, -2.6,
+        11.09, -2.64, 4.39,
+      ],
       blue,
     )
     path([-5.7, 4.85, 0.29, 5.22, 5.07, 9.12, -1, 7.34, 2, 9.88, -4.75, 8.31], navy)
@@ -1250,7 +1143,12 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     path([-0.97, -0.8, 1, -0.83, 1, 0.81, -0.97, 0.81], hide)
     line([-1.28, 0.61, -1.28, -1.27, 0.91, -1.27], sun, 0.36)
     done()
-    path([-6.52, 11.87, 6.22, 11.98, 6.61, 14.41, 4.44, 15.29, -4.01, 15.09, -6.76, 14.23], hide, outline, 0.81)
+    path(
+      [-6.52, 11.87, 6.22, 11.98, 6.61, 14.41, 4.44, 15.29, -4.01, 15.09, -6.76, 14.23],
+      hide,
+      outline,
+      0.81,
+    )
     line([-5.96, 12.38, 1.14, 12.97, 5.63, 12.66], tan, 0.74)
     line([-2.6, 12.3, -2.61, 14.61], light, 0.64)
     line([0.64, 12.62, 0.77, 14.92], light, 0.66)
@@ -1263,7 +1161,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
       done()
     }
     path(
-      [-6.9, 16.7, -2.81, 17.07, -1.3, 16.76, 3.92, 17, 5.81, 16.49, 6.21, 18.76, 3.41, 19.5, -5.94, 19.17, -7, 18.7],
+      [
+        -6.9, 16.7, -2.81, 17.07, -1.3, 16.76, 3.92, 17, 5.81, 16.49, 6.21, 18.76, 3.41, 19.5, -5.94, 19.17,
+        -7, 18.7,
+      ],
       sand,
       outline,
       0.69,
@@ -1302,13 +1203,19 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     path([-1.79, -0.67, 1.96, 0.21, 0.97, 2.19, 0.41, 9.73, -1.26, 10.32, -2.16, 4.22], f ? fox : rust)
     line([-2, 1.36, -1.89, 5.32, -1.28, 8.94], f ? sun : light, 0.55)
     path(
-      [-3.9, -1.44, -3.12, -2.3, -0.88, -2.77, 0.48, -2.3, 1.6, -2.62, 3.74, -1.54, 3.33, 1.33, 1.84, 0.85, -2.42, 0.84, -3.9, 1.45],
+      [
+        -3.9, -1.44, -3.12, -2.3, -0.88, -2.77, 0.48, -2.3, 1.6, -2.62, 3.74, -1.54, 3.33, 1.33, 1.84, 0.85,
+        -2.42, 0.84, -3.9, 1.45,
+      ],
       f ? sand : purple,
       outline,
       0.87,
     )
     path(
-      [-3.78, -1.55, -3.09, -2.21, -0.83, -2.65, 2.08, -2.35, 3.55, -1.23, 2.65, 0.23, 0.7, -0.5, -1.1, -0.21, -2, -0.44, -3.79, 0.73],
+      [
+        -3.78, -1.55, -3.09, -2.21, -0.83, -2.65, 2.08, -2.35, 3.55, -1.23, 2.65, 0.23, 0.7, -0.5, -1.1,
+        -0.21, -2, -0.44, -3.79, 0.73,
+      ],
       f ? white : cream,
     )
     path([-2.27, 8.53, 2.33, 8.64, 2.43, 11.43, -2.49, 11.51], hide, outline, 0.77)
@@ -1318,7 +1225,10 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     const palm = link('wrist' + k, 'paw' + k)
     c.scale(facing, max(0.41, palm / 4))
     path(
-      [-2.18, 0.16, 2.1, 0.24, 2.37, 1.47, 3, 3.33, 2.4, 4.31, 1.88, 3.46, 1.62, 4.68, 0.37, 5.67, -1.63, 4.87, -2.44, 3.05],
+      [
+        -2.18, 0.16, 2.1, 0.24, 2.37, 1.47, 3, 3.33, 2.4, 4.31, 1.88, 3.46, 1.62, 4.68, 0.37, 5.67, -1.63,
+        4.87, -2.44, 3.05,
+      ],
       hide,
       outline,
       0.91,
@@ -1373,40 +1283,67 @@ export function paintAnimal(spec, d, action, t, stride, cell, pivot) {
     applique('arm', P['elbow' + k])
     applique('hand', P['paw' + k])
   }
-  if (!rear) {
-    back()
-    silk()
-  }
-  c.layer(0)
-  leg(far)
-  applique('leg', P['knee' + far])
-  c.layer(2)
-  panels()
-  c.layer(1)
-  limb(far)
-  c.layer(0)
-  leg(near)
-  applique('leg', P['knee' + near])
-  c.layer(1)
-  torso()
-  if (spec.outfit === 'armor') {
+  if (spec.head === 'human') {
+    paintHuman({
+      spec,
+      m,
+      c,
+      path,
+      line,
+      oval,
+      at,
+      done,
+      link,
+      applique,
+      facing,
+      near,
+      far,
+      side,
+      rear,
+      profile,
+      snap,
+      headdress,
+      lens,
+      plate,
+      back,
+    })
+  } else {
+    if (!rear) {
+      back()
+      silk()
+    }
+    c.layer(0)
+    leg(far)
+    applique('leg', P['knee' + far])
     c.layer(2)
-    plate()
+    panels()
+    c.layer(1)
+    limb(far)
+    c.layer(0)
+    leg(near)
+    applique('leg', P['knee' + near])
+    c.layer(1)
+    torso()
+    if (spec.outfit === 'armor') {
+      c.layer(2)
+      plate()
+    }
+    applique('body', mix2(P.shoulders, P.pelvis, 0.6))
+    if (rear) back()
+    c.layer(1)
+    limb(near)
+    c.layer(2)
+    collar()
+    applique('collar', mix2(P.shoulders, P.skull, 0.28))
+    if (rear) silk()
+    c.layer(3)
+    face()
   }
-  applique('body', mix2(P.shoulders, P.pelvis, 0.6))
-  if (rear) back()
-  c.layer(1)
-  limb(near)
-  c.layer(2)
-  collar()
-  applique('collar', mix2(P.shoulders, P.skull, 0.28))
-  if (rear) silk()
-  c.layer(3)
-  face()
   const sockets = {}
   for (const [name, [x, y]] of Object.entries(P)) {
     if (name.startsWith('ear') && (spec.head === 'human' || spec.ears === 'none')) continue
-    if (name.startsWith('tail') && (spec.tail === 'none' || (spec.tail === 'bob' && name !== 'tail0'))) continue
+    if (name.startsWith('tail') && (spec.tail === 'none' || (spec.tail === 'bob' && name !== 'tail0')))
+      continue
     if (spec.head === 'human' && name.startsWith('heel')) continue
     sockets[name] = [x + pivot[0], y + pivot[1]].map(Math.round)
   }

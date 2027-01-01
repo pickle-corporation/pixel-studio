@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { characterStudies } from './core/character-studies.mjs'
 import { createCast } from './core/cast.mjs'
 import { demo, inspect, marketplace, projects } from './core/distribution.mjs'
 import { selectStudies } from './core/studies.mjs'
@@ -27,6 +28,7 @@ const usage = [
   'node studio.mjs anchor DIR ID',
   'node studio.mjs mode DIR ID layers|volume|both',
   'node studio.mjs character DIR ID',
+  'node studio.mjs study-cast PROMPT',
   'node studio.mjs cast NEW_DIR ID PROMPT [DESIGN.json]',
   'node studio.mjs volume DIR ID',
   'node studio.mjs edit DIR ID DESTINATION',
@@ -70,6 +72,8 @@ try {
   } else if (command === 'mode' && root && args.length === 2) {
     setMode(root, ...args)
     console.log(args[0] + ' · ' + args[1])
+  } else if (command === 'study-cast' && root && !args.length) {
+    console.log(JSON.stringify(characterStudies(root),null,2))
   } else if (command === 'cast' && root && [2, 3].includes(args.length)) {
     createCast(root, ...args)
     build(root)

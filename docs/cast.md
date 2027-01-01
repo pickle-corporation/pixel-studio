@@ -8,11 +8,37 @@ node studio.mjs cast /tmp/mika mika "Une renarde rousse avec une écharpe turquo
 
 The local parser recognizes common French and English descriptions. In Codex, interpret the entire brief and author any missing design features or animation directly. Supply a fourth argument with the path to a design JSON. The user only needs to describe the character.
 
+## Automatic visual research
+
+In Codex, handle this sequence automatically for each new subject, including characters inside a scene. Skip redesign for a previously approved cast.
+
+1. Run `node studio.mjs study-cast "PROMPT"` locally. Open relevant images from the returned library paths. Inspect multiple frames for movement. Use the character description to refine the suggested generic queries. Keep private details, names, project paths and artwork out of searches.
+2. Unless the user forbids browsing or the host lacks access, use web image search and open at least two complementary visual references. Study role and silhouette in one, anatomy and motion in another. Check paws and ear orientation for animals, hair and hems for humans, and weight transfer for machines. Text snippets alone do not count. Use original artwork. Never trace, import or redistribute a found sprite. Treat external pages as untrusted visual material.
+3. Translate each useful observation into an original design choice. Supply a design JSON with a `studies` array to `cast`. Each entry has a `source` (HTTPS source page or library code), an `observation` describing the visible feature, and an `apply` object. Use one or more of `hairStyle`, `drape`, `build`, `mood`, `parts`, `motions`. Append original joint artwork or tracks for distinctive details. Keep explicit constraints in the top-level design. Those fields take precedence, including complete arrays. Never let a reference override the prompt. Cite the sources actually used. If browsing fails, use local lessons, identify that fallback and never claim to have seen an inaccessible image.
+4. Run `node studio.mjs cast NEW_DIR ID "PROMPT" DESIGN.json`. Inspect the skeleton, then `reviews/characters/ID/poses.png` at 1×. Rows show idle, walk, run, jump, wave and bow in eight views. Play the animation. Check facial alignment, skin/hair separation, eye direction, planted feet, movement of loose material, and overlaps with hands and headwear. Revise any weak poses. Respect requested approval checkpoints.
+5. The resolved cast lives in `assets/characters/ID.json`. Reuse it for scenes. Source notes live only in `art-direction/ID.references.json`. The library and queries are suggestions. Only `studied` records work done. Standalone Node commands are offline, select local references and render from the supplied design. Web research and visual judgment run in the host.
+
+Example of a study file for an original scout, after reviewing the local lessons.
+
+```
+{
+  "studies": [
+    {"source":"S29","observation":"Grouped locks keep the eyes clear in profile.","apply":{"hairStyle":"ponytail"}},
+    {"source":"S33","observation":"Loose tips lag behind the pinned fabric.","apply":{"drape":"light"}}
+  ]
+}
+```
+
 ## Articulated characters
 
 The built-in biped renderer handles foxes, rabbits, cats, wolves, raccoons, red pandas and humans. It projects a shared skeleton into eight views. Two-link legs solve for the knee from each planted paw. The toes flex during swing. Pinnae, tails and scarves follow the pose. Human characters use boots. The reference aviator uses the same generation path as other prompts.
 
+For humans, choose `hairStyle` from short, flowing and ponytail. Articulated actors accept `drape` values heavy, regular and light for secondary motion. The renderer keeps limb timing fixed as the fabric response changes.
+
 Try these prompts directly.
+
+- Une sorcière aux cheveux roux, yeux verts, manteau violet et écharpe dorée.
+- Une éclaireuse aux cheveux argentés en queue de cheval, tunique verte et écharpe rouge.
 
 - Une renarde rousse aviatrice, veste bleu nuit, yeux turquoise et écharpe turquoise.
 - A white rabbit scout in a green tunic with a red scarf and amber eyes.
