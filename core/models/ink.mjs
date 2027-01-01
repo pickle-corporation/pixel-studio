@@ -7,12 +7,14 @@ export function inkFrame(size, pivot) {
     colors = new Map()
   const { min, max, sin, cos, ceil, floor, round, hypot } = Math
   let m = [1, 0, 0, 1, ...pivot],
-    group = 0
+    group = 0,
+    clipMask = null,
+    stencil = null
   function save() {
-    stack.push([m, group])
+    stack.push([m, group, clipMask])
   }
   function restore() {
-    ;[m, group] = stack.pop()
+    ;[m, group, clipMask] = stack.pop()
   }
   function point(x, y) {
     return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]
@@ -47,6 +49,11 @@ export function inkFrame(size, pivot) {
       throw Error('Pose exceeds frame at ' + [x, x2, y])
     const p = y * size
     for (let i = p + x; i <= p + x2; i++) {
+      if (clipMask && !clipMask[i]) continue
+      if (stencil) {
+        stencil[i] = 1
+        continue
+      }
       pixels.writeUInt32BE(c, i * 4)
       owners[i] = group
     }
@@ -154,6 +161,13 @@ export function inkFrame(size, pivot) {
       }
     }
   }
+  // The same scan converter defines the iris aperture and moving tail markings.
+  function clip(path) {
+    stencil = new Uint8Array(size * size)
+    poly(path, '#000000')
+    clipMask = stencil
+    stencil = null
+  }
   function joint(x, y, angle = 0) {
     save()
     translate(x, y)
@@ -164,6 +178,7 @@ export function inkFrame(size, pivot) {
   }
   return {
     pixels,
+    clip,
     owners,
     finish,
     point,

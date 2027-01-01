@@ -4,6 +4,7 @@ import { deflateSync } from 'node:zlib'
 import { check, json } from './io.mjs'
 import { actions, directions, projection } from './motion.mjs'
 import { encodeRGBA } from './png.mjs'
+import { usesArticulatedRig } from './models/animal.mjs'
 import { designCharacter } from './models/brief.mjs'
 import { cell, pivot, paintPose, layers } from './models/actor.mjs'
 import { animationDocument } from './animation-aseprite.mjs'
@@ -130,11 +131,21 @@ export function castAsset(doc) {
       ...spec.motions.map(({ id }) => ({ id, title: id })),
     ],
     layers: layers.map((title) => ({ id: title.toLowerCase(), title })),
-    chains: [
-      ['head', 'chest', 'hips', 'wheel'],
-      ['left', 'chest', 'right'],
-      ['footL', 'hips', 'footR'],
-    ],
+    chains: usesArticulatedRig(spec)
+      ? [
+          ['nose', 'head', 'chest', 'hips'],
+          ...['L', 'R'].flatMap((k) => [
+            ['head', 'ear' + k, 'earTip' + k],
+            ['chest', 'shoulder' + k, 'elbow' + k, 'wrist' + k, 'paw' + k],
+            ['hips', 'hip' + k, 'knee' + k, 'heel' + k, 'foot' + k, 'tip' + k],
+          ]),
+          ['hips', ...Array.from({ length: 7 }, (_, i) => 'tail' + i)],
+        ]
+      : [
+          ['head', 'chest', 'hips', 'wheel'],
+          ['left', 'chest', 'right'],
+          ['footL', 'hips', 'footR'],
+        ],
   }
   return { ...doc, rig, variants: [draw(spec, true)] }
 }

@@ -14,18 +14,22 @@ const colors = {
   black: '#39334d',
   brown: '#91523b',
   silver: '#93a9bd',
+  grey: '#85869a',
+  amber: '#ffac33',
   copper: '#ca7041',
   navy: '#354175',
 }
 const names = [
+  ['grey', /gris|gr[ea]y/],
+  ['amber', /ambre|amber/],
   ['navy', /bleu nuit|midnight blue|navy/],
   ['teal', /turquoise|sarcelle|cyan|teal/],
   ['mint', /vert menthe|menthe|mint/],
   ['purple', /violet|purple|mauve|lilas|lavend/],
   ['red', /rouge|\bred\b|cramoisi|scarlet/],
   ['blue', /bleu|blue/],
-  ['green', /vert(?! menthe)|green|emerald/],
-  ['orange', /roux|rousse|orang/],
+  ['green', /vert(?! menthe)|green|emerald|emeraude/],
+  ['orange', /roux|rousse|ginger|orang/],
   ['pink', /rose|pink/],
   ['gold', /dore|gold/],
   ['yellow', /jaune|yellow/],
@@ -52,11 +56,39 @@ export function mix(a, b, u) {
       .padStart(2, '0')
   return s
 }
+export const mammals = ['fox', 'wolf', 'raccoon', 'panda', 'cat', 'rabbit']
+// Prefer concrete species over professions, equipment and costume words.
+const subjects = [
+  ['panda', /panda roux|red panda|petit panda/],
+  ['raccoon', /raton[ -]laveur|raccoon/],
+  ['wolf', /\bloup|\blouve|\bwolf|\bwolves/],
+  ['fox', /renard|fennec|\bfox|vulpin/],
+  ['rabbit', /lapin|lievre|bunny|rabbit|\bhare\b/],
+  ['cat', /\bchat(?:te|on|ons|s|tes)?\b|\bcat\b|kitten|felin|lynx|tigre|tiger/],
+  ['owl', /hibou|chouette|owl/],
+  ['robot', /robot|automate|android|droide|coursier|mecha|\bbot\b/],
+  ['mask', /esprit|fantome|spectre|moth|papillon|spirit|ghost|golem|wisp|masque|forest sprite/],
+  [
+    'human',
+    /humain|human|sorc|\bmag(e|i)|elf|witch|wizard|explor|pirate|enfant|garcon|fille|boy|girl|woman|femme|homme|scout|ranger|guard|warrior|traveler|swordsman|adventurer|pilot|alchim|ninja|danseu|aventuri|voyageu|archer|bard|guerr|knight|chevalier/,
+  ],
+]
+const pelts = {
+  panda: '#ea7431',
+  wolf: '#777f9b',
+  raccoon: '#918579',
+  fox: '#dc642a',
+  cat: '#626082',
+  rabbit: '#dec7b2',
+  owl: '#9d6243',
+}
 const keys = [
   'form',
   'head',
+  'outfit',
   'coat',
   'fur',
+  'hair',
   'accent',
   'eyes',
   'scarf',
@@ -88,9 +120,10 @@ export const anchors = [
 ]
 const enums = {
   form: ['biped', 'hover', 'wheel'],
-  head: ['fox', 'cat', 'rabbit', 'human', 'owl', 'mask', 'robot', 'custom'],
+  outfit: ['jacket', 'tunic', 'coat', 'armor'],
+  head: [...mammals, 'human', 'owl', 'mask', 'robot', 'custom'],
   ears: ['point', 'long', 'round', 'none'],
-  tail: ['brush', 'striped', 'thin', 'none'],
+  tail: ['brush', 'striped', 'thin', 'bob', 'none'],
   wings: ['moth', 'feather', 'none'],
   crest: ['horns', 'sprout', 'antenna', 'none'],
   hat: ['wizard', 'hood', 'cap', 'none'],
@@ -109,40 +142,20 @@ export function designCharacter(prompt, design = {}) {
       Object.keys(design).every((k) => keys.includes(k)),
     'Unknown character design property',
   )
-  const s = prompt.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const s = prompt.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ')
   const has = (re) => re.test(s)
-  const head =
-    design.head ??
-    (/renard|fennec|\bfox|vulpin/.test(s)
-      ? 'fox'
-      : has(/lapin|lievre|bunny|rabbit|\bhare\b/)
-        ? 'rabbit'
-        : has(/\bchat|\bcat\b|kitten|felin|lynx|tigre|tiger/)
-          ? 'cat'
-          : has(/hibou|chouette|owl/)
-            ? 'owl'
-            : has(/robot|automate|android|droide|coursier|mecha|\bbot\b/)
-              ? 'robot'
-              : has(
-                    /esprit|fantome|spectre|moth|papillon|spirit|ghost|golem|wisp|masque|forest sprite/,
-                  )
-                ? 'mask'
-                : has(
-                      /humain|human|sorc|mag(e|i)|elf|witch|wizard|explor|pirate|enfant|garcon|fille|boy|girl|pilote|alchim|ninja|danseu|aventuri|voyageu|archer|bard|guerr|knight|chevalier/,
-                    )
-                  ? 'human'
-                  : null)
+  const head = design.head ?? subjects.find(([, pattern]) => has(pattern))?.[0]
   check(
     head,
     'Original anatomy needs a Codex design. Follow skills/pixel-character/SKILL.md and pass a design JSON.',
   )
   const wings =
     design.wings ??
-    (has(/sans ailes|wingless|no wings/)
+    (has(/sans ailes|wingless|no wings|without wings/)
       ? 'none'
       : has(/moth|papillon|libellule/)
         ? 'moth'
-        : has(/ailes|\bwings|winged/)
+        : has(/\bailes\b|\bwings|winged/)
           ? 'feather'
           : 'none')
   const form =
@@ -154,62 +167,102 @@ export function designCharacter(prompt, design = {}) {
         : head === 'robot'
           ? 'wheel'
           : 'biped')
-  const scarf = has(/sans (?:une? )?echarpe|no scarf|without (?:a )?scarf/)
+  const scarf = has(
+    /(?:sans|ni) (?:une? )?(?:echarpe|foulard)|(?:no|without) (?:a )?scarf|no accessories|sans accessoires?/,
+  )
     ? false
     : has(/scarf|echarpe|foulard/) || form === 'wheel'
-  const scarfWords = /(?:echarpe|foulard)\s+(?:[a-z#0-9]+)(?: nuit)?|(?:[a-z#0-9]+ )?scarf/
-  const animal = ['fox', 'cat', 'rabbit'].includes(head)
-  const subject = s.replace(scarfWords, '').replace(/(?:yeux|eyes?) [a-z]+|[a-z]+ eyes?/g, '')
-  const fur =
-    head === 'fox'
-      ? '#dc642a'
-      : head === 'cat'
-        ? '#626082'
-        : head === 'rabbit'
-          ? '#dec7b2'
-          : head === 'human'
-            ? '#ba6e4c'
-            : head === 'owl'
-              ? '#9d6243'
-              : '#ede7bd'
+  const animal = mammals.includes(head)
+  // Remove assigned colours before choosing fur. Both 'red coat' and
+  // 'manteau rouge' must leave the coat pigment out of the body's palette.
+  const scarfWords =
+    /(?:echarpe|foulard)\b(?: (?:bleu nuit|vert menthe|[a-z#0-9]+))?|(?:(?:midnight blue|[a-z#0-9]+) )?scarf\b/
+  const eyeWords = /(?:yeux|iris) (?:bleu nuit|vert menthe|[a-z#0-9]+)|[a-z#0-9]+[- ]eyes?\b/
+  const coatWords =
+    /(?:veste|robe|tunique|manteau|blouson|armure|cape|casquette|capuche)(?: (?:bleu nuit|vert menthe|[a-z#0-9]+))?|(?:(?:midnight blue|[a-z#0-9]+) )?(?:coat|jacket|tunic|cloak|armou?r|hood|cap)\b/
+  const hairWords = /(?:cheveux|chevelure) [a-z]+|[a-z]+[- ]hair(?:ed)?\b/
+  const subject = s.replace(eyeWords, '').replace(scarfWords, '').replace(hairWords, '')
+  const kit = subject.match(coatWords)?.[0] ?? ''
+  const coatless = subject
+    .replace(coatWords, '')
+    .replace(/(?:lunettes|queue|oreilles) [a-z]+|[a-z]+ (?:goggles|tail|ears)\b/g, '')
+  const pilot = has(/aviat|pilot/)
+  const outfit = has(
+    /astronaute|cosmonaute|space pilot|spacesuit|pilote spatial|armure|armou?r\b|chevalier|knight|paladin/,
+  )
+    ? 'armor'
+    : has(/manteau|cape\b|coat\b|cloak|\bmage\b|sorc|wizard|witch/)
+      ? 'coat'
+      : has(/tunique|tunic|archer|ranger|forestier|eclaireu|rodeu|scout/)
+        ? 'tunic'
+        : 'jacket'
+  const skin = has(/peau noire|dark skin|dark-skinned/)
+    ? '#985737'
+    : has(/peau claire|fair skin/)
+      ? '#ffc090'
+      : '#e89764'
+  const fur = head === 'human' ? skin : (pelts[head] ?? '#ede7bd')
   const spec = {
     form,
     head,
+    outfit,
     coat: pigment(
-      animal
-        ? (subject.match(
-            /(?:veste|robe|coat|tunique|manteau|jacket|casquette|capuche) [a-z]+(?: nuit)?|[a-z]+ (?:coat|jacket|cap|hood)/,
-          )?.[0] ?? '')
+      animal || (head === 'human' && kit)
+        ? kit
         : head === 'mask'
           ? subject.replace(/(?:masque|mask) [a-z]+|(?:ivoire|ivory) mask|dores?/g, '')
           : subject,
-      head === 'robot' ? colors.mint : head === 'mask' ? colors.navy : '#247789',
+      head === 'robot'
+        ? colors.mint
+        : head === 'mask' || (animal && pilot)
+          ? colors.navy
+          : outfit === 'armor'
+            ? '#566585'
+            : outfit === 'tunic'
+              ? '#307663'
+              : '#247789',
     ),
-    fur: animal ? pigment(subject.split(/veste|tunique|manteau|jacket|coat|robe/)[0], fur) : fur,
+    hair: pigment(s.match(hairWords)?.[0] ?? '', '#693945'),
+    fur: animal ? pigment(coatless.replace(/red (fox|panda)/, 'orange $1'), fur) : fur,
     accent: pigment(
       s.match(scarfWords)?.[0] ?? '',
-      has(/or\b|gold/) && !scarf ? colors.gold : head === 'robot' ? '#e31929' : '#d63445',
+      animal && pilot
+        ? colors.teal
+        : has(/\bor\b|gold/) && !scarf
+          ? colors.gold
+          : head === 'robot'
+            ? '#e31929'
+            : '#d63445',
     ),
-    eyes: pigment(s.match(/yeux [a-z]+|[a-z]+ eyes/)?.[0] ?? '', '#ffce59'),
+    eyes: pigment(s.match(eyeWords)?.[0] ?? '', animal && pilot ? colors.teal : '#ffce59'),
     scarf,
-    goggles: has(/lunettes|goggles|aviat/) && !has(/sans lunettes|no goggles/),
-    ears:
-      head === 'rabbit'
-        ? 'long'
-        : head === 'cat' || head === 'fox'
-          ? 'point'
-          : head === 'human'
-            ? 'round'
-            : 'none',
-    tail: has(/sans queue|tailless/)
+    goggles:
+      (has(/lunettes|goggles|aviat/) || (animal && pilot)) &&
+      !has(
+        /(?:sans|ni) (?:les |des )?lunettes|(?:no|without) goggles|sans accessoire|no accessories/,
+      ),
+    ears: has(/sans oreilles|no ears|earless/)
       ? 'none'
-      : has(/rayee|striped|annelee/)
+      : head === 'raccoon' || head === 'panda' || has(/oreilles rondes|round ears/)
+        ? 'round'
+        : head === 'rabbit'
+          ? 'long'
+          : head === 'cat' || head === 'fox' || head === 'wolf'
+            ? 'point'
+            : head === 'human'
+              ? 'round'
+              : 'none',
+    tail: has(/(?:sans|ni) queue|tailless|(?:no|without) (?:a )?tail/)
+      ? 'none'
+      : head === 'raccoon' || head === 'panda' || has(/rayee|striped|annelee|ringed/)
         ? 'striped'
-        : head === 'fox'
+        : head === 'fox' || head === 'wolf' || has(/queue touffue|bushy tail/)
           ? 'brush'
-          : head === 'cat'
-            ? 'thin'
-            : 'none',
+          : head === 'rabbit'
+            ? 'bob'
+            : head === 'cat'
+              ? 'thin'
+              : 'none',
     wings,
     crest: has(/antenn/)
       ? 'antenna'
@@ -227,7 +280,7 @@ export function designCharacter(prompt, design = {}) {
           : 'none',
     build: has(/grand et|elance|tall|longiligne/)
       ? 'tall'
-      : has(/rond|round|trapu/)
+      : /rond|round|trapu|stocky/.test(s.replace(/oreilles rondes|round ears/g, ''))
         ? 'round'
         : 'small',
     mood: has(/timide|shy|peureu/) ? 'shy' : has(/brave|bold|fier|audac/) ? 'bold' : 'curious',
@@ -238,7 +291,7 @@ export function designCharacter(prompt, design = {}) {
   }
   for (const [k, list] of Object.entries(enums))
     check(list.includes(spec[k]), 'Invalid character ' + k)
-  for (const k of ['coat', 'fur', 'accent', 'eyes'])
+  for (const k of ['coat', 'fur', 'hair', 'accent', 'eyes'])
     check(
       typeof spec[k] === 'string' && /^#[a-f0-9]{6}$/i.test(spec[k]),
       'Invalid character color ' + k,

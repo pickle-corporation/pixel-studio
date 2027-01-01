@@ -1,3 +1,5 @@
+import { offset } from './tracks.mjs'
+import { paintAnimal, usesArticulatedRig } from './animal.mjs'
 import { portrait } from './portrait.mjs'
 import { inkFrame } from './ink.mjs'
 import { mix } from './brief.mjs'
@@ -44,16 +46,9 @@ function motion(i, action, phase, stride, spec) {
   return { side, face, back, phase, speed, lift, land, blink, wave, look, stride, q, action }
 }
 
-// A motion track stores phase, local x, local y and angle in radians.
-function offset(track, phase) {
-  if (!track) return [0, 0, 0]
-  const j = track.findIndex((key, i) => i > 0 && key[0] >= phase)
-  const a = track[j - 1],
-    b = track[j],
-    u = smooth((phase - a[0]) / (b[0] - a[0]))
-  return [1, 2, 3].map((i) => a[i] + (b[i] - a[i]) * u)
-}
 export function paintPose(spec, direction, action, phase, stride) {
+  if (usesArticulatedRig(spec))
+    return paintAnimal(spec, directions.indexOf(direction), action, phase, stride, cell, pivot)
   const g = inkFrame(cell, pivot),
     points = {},
     contacts = []

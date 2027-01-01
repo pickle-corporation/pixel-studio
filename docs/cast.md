@@ -8,6 +8,21 @@ node studio.mjs cast /tmp/mika mika "Une renarde rousse avec une écharpe turquo
 
 The local parser recognizes common French and English descriptions. In Codex, interpret the entire brief and author any missing design features or animation directly. Supply a fourth argument with the path to a design JSON. The user only needs to describe the character.
 
+## Articulated characters
+
+The built-in biped renderer handles foxes, rabbits, cats, wolves, raccoons, red pandas and humans. It projects a shared skeleton into eight views. Two-link legs solve for the knee from each planted paw. The toes flex during swing. Pinnae, tails and scarves follow the pose. Human characters use boots. The reference aviator uses the same generation path as other prompts.
+
+Try these prompts directly.
+
+- Une renarde rousse aviatrice, veste bleu nuit, yeux turquoise et écharpe turquoise.
+- A white rabbit scout in a green tunic with a red scarf and amber eyes.
+- Un raton laveur gris en manteau violet, yeux dorés, sans lunettes.
+- A red panda space pilot with a teal scarf.
+
+The local command uses a French and English vocabulary. Inspect the resolved design in `sheet.json` for ambiguous phrases. Keep explicit exclusions. For a detail outside this vocabulary, add joint artwork or animation tracks to the design yourself. Preserve the edited design and use the exact same `cast` for each scene. Specialised wheel, hover, wing, crest, replacement and custom profiles retain their own renderers. An unfamiliar anatomy requires an authored design.
+
+For an approval pass, open the skeleton in the character review. Check planted contacts, the swing of the toes and the jump apex. Inspect both ear silhouettes, the common gaze and the blink at native size. Play the final actor against the requested background using the same pivot and camera scale. The standard sheet has 48 clips and 704 poses. Its first 24 clips also supply the web and native scene atlases.
+
 ## Art direction
 
 Establish the silhouette first. Decide what leads the movement, what follows it, and how the weight rests. Make the face read at game size. Keep the brightest small shapes near the gaze, group the light and shadow of each material and reserve a contrasting accent for a distinctive feature. Preserve these features in profile and from behind. Give each character its own balance and rhythm. For example, a sprinter leans into the stride and lets a brush tail lag behind. A floating keeper folds its wings while a window slowly brightens.
@@ -44,9 +59,9 @@ This hovering lighthouse keeper uses a bell roof, brass rails, an illuminated wi
 }
 ```
 
-- Design fields override the prompt. Choose a form from `biped`, `wheel`, `hover` and a head from `fox`, `rabbit`, `cat`, `owl`, `mask`, `human`, `robot`, `custom`. A custom head requires artwork at the head joint. Use `build` (small, tall, round), `mood` (curious, shy, bold), hex colors for coat, fur, eyes and accent, and booleans for scarf and goggles.
-- Ears accept point, long or round. Tails accept brush, striped or thin. Wings accept moth or feather. Crests accept horns, antenna or sprout. Hats accept wizard, cap or hood. Use singular keys except `ears` and `wings`. Each accepts `none`.
-- Use up to 96 parts. Attach an ellipse [cx, cy, rx, ry] or a polygon [x, y, x, y, ...] with fill and optional stroke. Colors accept six-digit hex or ink, cream, gold, coat, fur, accent, eyes. Coordinates in local drawing units increase right and down. About 1.5 units make a pixel. The ground is at pixel (64,112) in a 128 square. Face origin follows the gaze and disappears in rear views. Crown starts 20 units above head center.
+- Design fields override the prompt. Choose a form from `biped`, `wheel`, `hover` and a head from `fox`, `wolf`, `panda` (red panda), `raccoon`, `rabbit`, `cat`, `owl`, `mask`, `human`, `robot`, `custom`. A custom head requires artwork at the head joint. Use `build` (small, tall, round), `mood` (curious, shy, bold), hex colors for coat, hair, fur, eyes and accent, and booleans for scarf and goggles.
+- Ears accept point, long or round. Tails accept brush, striped, bob or thin. Wings accept moth or feather. Crests accept horns, antenna or sprout. Hats accept wizard, cap or hood. Use singular keys except `ears` and `wings`. Each accepts `none`.
+- Articulated bipeds accept an `outfit` of jacket, tunic, coat or armor. Use up to 96 parts. Attach an ellipse [cx, cy, rx, ry] or a polygon [x, y, x, y, ...] with fill and optional stroke. Colors accept six-digit hex or ink, cream, gold, coat, fur, accent, eyes. Coordinates in local drawing units increase right and down. About 1.5 units make a pixel. The ground is at pixel (64,112) in a 128 square. Face origin follows the gaze and disappears in rear views. Crown starts 20 units above head center.
 - Draw at back, tail, wing, leg, body, arm, hand, collar, ear, head, face or crown. Limb joints repeat on both sides. Use `replace` to hide built-in parts at corresponding joints. Filter parts with arrays of views (front, diagonal, side, rear) or actions. Set blink to hide pupils during a blink. Swing gives angular amplitude and delay gives a phase offset in radians. The original wheeled robot has its own articulated drawing with back, body, hand, head, face and crown overlays. For a completely different machine choose a custom head.
 - Add up to four motions. Supply a lowercase ID, loop flag, frame duration in milliseconds (25–300), and one or more tracks for root, torso, head, crown, left and right hands (keys left and right), tail or wing. Each key is [phase, dx, dy, radians]. Start at phase 0 and end at 1. Close looping tracks on the initial pose. The renderer interpolates 16 poses per direction.
 
