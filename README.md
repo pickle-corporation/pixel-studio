@@ -1,6 +1,6 @@
 # ![Pixel Studio](docs/pixel-studio.gif)
 
-Create game art and playable scenes for the web, Godot and Unity with Codex.
+Create game art and playable scenes for the web, Godot and Unity with Codex. Generate [side-view platformers](docs/platform.md) with a single prompt.
 
 [Open the gallery](https://pickle-corporation.github.io/pixel-studio/)
 

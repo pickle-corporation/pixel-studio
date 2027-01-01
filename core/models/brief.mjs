@@ -70,7 +70,7 @@ const subjects = [
   ['mask', /esprit|fantome|spectre|moth|papillon|spirit|ghost|golem|wisp|masque|forest sprite/],
   [
     'human',
-    /humain|human|eclaireu|rodeu|forestier|sentinelle|randonneu|herboriste|alchemist|herbalist|sorc|\bmag(e|i)|elf|witch|wizard|explor|pirate|enfant|garcon|fille|boy|girl|woman|femme|homme|scout|ranger|guard|warrior|traveler|swordsman|adventurer|pilot|alchim|ninja|danseu|aventuri|voyageu|archer|bard|guerr|knight|chevalier/,
+    /humain|human|eclaireu|rodeu|forestier|sentinelle|randonneu|herboriste|alchemist|herbalist|sorc|\bmag(e|i)|elf|witch|wizard|\bexplor(?:er|ateur|atrice)s?\b|pirate|enfant|garcon|fille|boy|girl|woman|femme|homme|scout|ranger|guard|warrior|traveler|swordsman|adventurer|pilot|alchim|ninja|danseu|aventuri|voyageu|archer|bard|guerr|knight|chevalier/,
   ],
 ]
 const pelts = {

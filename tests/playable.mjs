@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { decodeImage } from '../core/png.mjs'
@@ -8,7 +8,8 @@ const [bundle, destination] = process.argv.slice(2)
 const root = resolve(bundle)
 const output = resolve(destination)
 const load = (name) => JSON.parse(readFileSync(name))
-const { scenes } = load(join(root, 'Godot/scenes.json'))
+const platform = existsSync(join(root, 'Godot/world.txt')) ? load(join(root, 'Godot/world.txt')) : null
+const { scenes } = platform ? { scenes: [] } : load(join(root, 'Godot/scenes.json'))
 const tools = {
   godot: [
     process.env.GODOT ?? '/Applications/Godot.app/Contents/MacOS/Godot',
@@ -16,6 +17,7 @@ const tools = {
     join(root, 'Godot'),
     '--audio-driver',
     'Dummy',
+    ...(platform ? ['--resolution', '512x288', '--quit-after', '900'] : []),
   ],
   unity: [
     process.env.UNITY ?? '/Applications/Unity/Hub/Editor/6000.7.1f1/Unity.app/Contents/MacOS/Unity',
@@ -40,6 +42,26 @@ for (const [engine, [program, ...args]] of Object.entries(tools)) {
     timeout: 240000,
   })
   if (engine === 'godot') writeFileSync(join(output, 'godot.log'), log)
+  if (platform) {
+    const rows = readFileSync(join(dir, 'positions.csv'), 'utf8')
+      .trim()
+      .split('\n')
+      .map((line) => line.split(',').map(Number))
+    assert.ok(rows.length >= 720)
+    assert.ok(rows.every((r, i) => r.length === 5 && r[0] === i + 1 && r[4] === 0))
+    assert.deepEqual(
+      [...new Set(rows.map((r) => r[3]).filter((n) => n >= 0))],
+      platform.platforms.map((_, i) => i),
+    )
+    assert.ok(rows.at(-1)[1] >= platform.goal - 32)
+    if (process.env.PIXEL_LOG !== '1') {
+      const frames = ['0000', '0090'].map((n) => decodeImage(readFileSync(join(dir, n + '.png')), n))
+      assert.ok(frames.every((f) => f.width === 512 && f.height === 288))
+      assert.ok(!frames[0].pixels.equals(frames[1].pixels))
+    }
+    report[engine] = rows
+    continue
+  }
   const results = {}
   for (const scene of scenes) {
     const { id, spawn, subject } = scene
@@ -61,6 +83,17 @@ for (const [engine, [program, ...args]] of Object.entries(tools)) {
   }
   report[engine] = results
   console.log(engine, Object.keys(results).length, 'playable scenes')
+}
+if (platform) {
+  assert.equal(report.godot.length, report.unity.length)
+  const delta = report.godot.map((a, i) => {
+    const b = report.unity[i]
+    assert.equal(a[3], b[3], 'Platform contact at tick ' + a[0])
+    return Math.hypot(a[1] - b[1], a[2] - b[2])
+  })
+  const error = Math.max(...delta)
+  assert.ok(error < 1, 'Platform divergence in pixels ' + error)
+  console.log(delta.length, 'ticks, peak divergence', error)
 }
 for (const { id } of scenes) {
   const a = report.godot[id],

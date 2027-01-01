@@ -3,7 +3,7 @@ name: pixel-scene
 description: Design original scenes and worlds from a prompt. Generate playable Godot, Unity or web scenes with eight-direction animation, lighting, mist and parallax.
 ---
 
-Let the prompt determine the subject, activity, perspective, layout, art, camera, movement and interactions. Design the requested experience from scratch. Never impose a protagonist, gallery setting, traversal, bridge or diagonal. Treat gallery entries as examples. When the request needs a new controller, projection or mechanic, implement and test it in the generated project.
+Let the prompt determine the subject, activity, perspective, layout, art, camera, movement and interactions. Design the requested experience from scratch. Never impose a protagonist, gallery setting, traversal, bridge or diagonal. Treat gallery entries as examples. For a side-view platform game, follow [platformers](../../docs/platform.md) first. Run play with the original prompt. Keep generated projects reproducible. When testing the plugin, report missing capabilities and never patch the generated project to pass a test. When asked to fix the plugin, change its source and rerun into a fresh directory.
 
 For playable Godot or Unity requests start with [Playable worlds](../../docs/play.md). Run play-plan. Research the subject, create all missing artwork and directional views with ImageGen, fit the floor, obstacles, props and exits to the drawing, run play and check both engines. Reuse an approved passage with native when requested. Use the same single prompt for all decisions. For a requested filmed traversal follow [Animated crossings](../../docs/passage.md). For other scenes choose the workflow that fits their action.
 

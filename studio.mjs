@@ -3,7 +3,9 @@ import { playPlan } from './exporters/play/plan.mjs'
 import { play, playPassage } from './exporters/play/index.mjs'
 import { passagePlan } from './core/passage/plan.mjs'
 import { passage, verifyPassage } from './core/passage/index.mjs'
-import { characterStudies } from './core/character-studies.mjs'
+import { characterStudies, salamander } from './core/character-studies.mjs'
+import { sideView } from './exporters/platform/plan.mjs'
+import { sideCast } from './exporters/platform/index.mjs'
 import { createCast } from './core/cast.mjs'
 import { demo, inspect, marketplace, projects } from './core/distribution.mjs'
 import { selectStudies } from './core/studies.mjs'
@@ -97,9 +99,12 @@ try {
   } else if (command === 'study-cast' && root && !args.length) {
     console.log(JSON.stringify(characterStudies(root),null,2))
   } else if (command === 'cast' && root && [2, 3].includes(args.length)) {
-    createCast(root, ...args)
-    build(root)
-    verify(root)
+    if (sideView(args[1]) || salamander(args[1])) sideCast(root, ...args)
+    else {
+      createCast(root, ...args)
+      build(root)
+      verify(root)
+    }
     console.log(root + '/reviews/index.html')
   } else if (command === 'character' && root && args.length === 1) {
     console.log(character(root, args[0]))

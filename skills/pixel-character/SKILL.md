@@ -3,6 +3,8 @@ name: pixel-character
 description: Research visual references and generate original animated pixel art characters from natural language prompts, directional sprite sheets, walk cycles, equipment layers and attachment points.
 ---
 
+For [platformers](../../docs/platform.md) use the side-view clips. A salamander uses the quadruped profile rig in both cast and play. Review its diagonal gait, foot contact, spine, jump arc and tail. Use the same prompt for both commands.
+
 For a new Godot or Unity scene with eight-way animation, lighting and parallax follow [Playable worlds](../../docs/play.md). Choose the layout and interactions from the prompt. Use [Animated crossings](../../docs/passage.md) for a requested filmed traversal.
 
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).

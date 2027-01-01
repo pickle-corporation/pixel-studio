@@ -1,0 +1,229 @@
+extends Node2D
+# Positions are in logical pixels, with the origin between the four feet.
+const STEP := 1.0/60
+var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://world.txt"))
+var platforms: Array = world.platforms
+var textures := {}
+var x := 91.0
+var y := 224.0
+var vx := 0.0
+var vy := 0.0
+var camera := 0.0
+var tick := 0
+var t := 0.0
+var stride := 0.0
+var ground := 0
+var grace := 0
+var buffer := 0
+var checkpoint := 0
+var facing := 1
+var landing := 0
+var done := false
+var falls := 0
+var capture := OS.get_environment("PIXEL_CAPTURE")
+
+func _ready():
+    texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    for name in ["treillis","flame","hero","chaine","chute","glow","halo","lave","mist","panorama","roue","soleil","vignette"]:
+        read_texture(name)
+    for p in platforms:
+        read_texture(deck_name(p))
+    if not capture.is_empty():
+        set_physics_process(false)
+        await record()
+
+func deck_name(p:Dictionary)->String:
+    return "p"+str(int(p.w))+("m" if p.hz else "")
+
+func read_texture(key: String):
+    if textures.has(key): return
+    var path := "res://" + key + ".png"
+    textures[key] = load(path) if ResourceLoader.exists(path) else ImageTexture.create_from_image(Image.load_from_file(path))
+
+func reset(full: bool):
+    if full:
+        checkpoint=0
+        tick=0
+        falls=0
+        t=0
+    ground=checkpoint
+    x=91 if checkpoint==0 else platforms[checkpoint].x+72
+    y=platforms[checkpoint].y
+    vx=0
+    stride=0
+    vy=0
+    landing=0
+    buffer=0
+    grace=0
+    facing=1
+    done=false
+    camera=maxf(0,x-185)
+
+func pos(i: int, time: float) -> Vector2:
+    var p: Dictionary=platforms[i]
+    var wave := sin(time*p.hz)
+    return Vector2(p.x+p.dx*wave,p.y+p.dy*wave)
+
+func advance(axis: float, pressed: bool, held: bool):
+    var last:=t
+    tick+=1
+    t=tick*STEP
+    landing=maxi(0,landing-1)
+    if pressed: buffer=8
+    if ground>=0:
+        var ride:=pos(ground,t)-pos(ground,last)
+        x+=ride.x
+        y+=ride.y
+        grace=7
+    if buffer>0 and grace>0:
+        vy=-411.42857
+        ground=-1
+        grace=0
+        buffer=0
+    grace=maxi(0,grace-1)
+    buffer=maxi(0,buffer-1)
+    if not held and vy < -220: vy=-220
+    vx=move_toward(vx,axis*192,42 if ground>=0 else 28)
+    if axis!=0: facing=1 if axis>0 else -1
+    x=clampf(x+vx*STEP,22,world.span+488)
+    stride=fposmod(stride+absf(vx)*STEP/44,1)
+    if ground>=0:
+        var left:=pos(ground,t).x
+        if x<left-4 or x>left+platforms[ground].w+4: ground=-1
+    if ground<0:
+        var before:=y
+        var next:=minf(468,vy+(1175.5102 if vy<-.01 else 2115.9184)*STEP)
+        y+=(vy+next)*STEP*.5
+        vy=next
+        for i in platforms.size():
+            var q:=pos(i,t)
+            if x<q.x-4 or x>q.x+platforms[i].w+4: continue
+            if before<=pos(i,last).y+.01 and y>=q.y and vy>0:
+                ground=i
+                y=q.y
+                vy=0
+                landing=6
+                if i==world.checkpoint: checkpoint=i
+                break
+    if y>268:
+        falls+=1
+        reset(false)
+    if ground==platforms.size()-1 and x>=world.goal-32: done=true
+    camera=lerpf(camera,clampf(x-197,0,world.span),.115)
+    queue_redraw()
+
+func _physics_process(_dt):
+    if Input.is_key_pressed(KEY_R): reset(true)
+    var axis:=int(Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_A))
+    advance(axis,Input.is_action_just_pressed("ui_accept"),Input.is_action_pressed("ui_accept"))
+
+func tile(key:String,u:float,v:float,w:float,h:float,col:=Color.WHITE):
+    draw_texture_rect(textures[key],Rect2(roundf(u),roundf(v),w,h),false,col)
+
+func glow(u:float,v:float,w:float,h:float,alpha:float):
+    tile("glow",u-w/2,v-h/2,w,h,Color(1,.49,.09,alpha) if world.hot else Color(.36,.88,1,alpha))
+
+func cog(u:float,v:float,w:float,a:float,col:Color):
+    if u< -w*.5 or u>512+w*.5: return
+    draw_set_transform(Vector2(roundf(u),roundf(v)),a)
+    tile("roue",-w/2,-w/2,w,w,col)
+    draw_set_transform(Vector2.ZERO)
+
+func chain(u:float,v:float,w:float,a:float,col:Color):
+    if u< -90 or u>602: return
+    draw_set_transform(Vector2(roundf(u),-8),a)
+    var h:=v+8
+    draw_texture_rect_region(textures.chaine,Rect2(-w/2,0,w,h),Rect2(0,0,14,minf(479,h*14/w)),col)
+    draw_set_transform(Vector2.ZERO)
+
+func _draw():
+    var cam:=roundf(camera)
+    var far:=roundf(cam*(world.backWidth-512)/world.span)
+    tile("panorama",-far,-30,world.backWidth,360)
+    for f in world.falls:
+        draw_texture_rect_region(textures.chute,Rect2(f.x-f.w/2-far,f.y,f.w,162),Rect2((tick/3%12)*18,0,18,162),Color(1,1,1,.81))
+    if world.hot: glow(160-far,135,205,172,.32+.1*sin(t*4))
+    if world.hot: tile("halo",0,145,512,148,Color(1,1,1,.46))
+    for j in 2:
+        var fog:=fposmod(-cam*(.3+j*.11)+(10-j*24)*t,512)-512
+        for k in 2: tile("mist",fog+512*k,135+j*80,512,116,Color(.89,.46,.54,.32) if world.hot else Color(.82,.93,1,.43))
+    for z in world.gears:
+        var u:float=z.x-.84*cam
+        if z.y<120: tile("treillis",u-18,z.y-288,36,288,Color(.85,.65,.76))
+        else: tile("treillis",u-18,z.y,36,288,Color(.85,.65,.76))
+        cog(u,z.y,z.w,t*z.hz,Color(.93,.73,.77,.94))
+        glow(u,z.y,54,54,.36)
+    for c in world.chains:
+        chain(c.x-.77*cam,c.y,c.w,.218*sin(t*2.35+c.x),Color(.74,.67,.76,.93))
+    for i in platforms.size():
+        var p:Dictionary=platforms[i]
+        var q:=pos(i,t)
+        var u:=roundf(q.x-cam)
+        var v:=roundf(q.y)
+        if u>520 or u+p.w< -10: continue
+        if p.hz and world.chains.size():
+            for d in [10,p.w-10]:
+                chain(u+d,v+2,7,0,Color.WHITE)
+        elif i==world.checkpoint or i==platforms.size()-1:
+            var exit_x:float=u+(72 if i==world.checkpoint else 160)
+            tile("soleil",exit_x-31,v-80,62,80)
+            var on:=checkpoint>0 if i==world.checkpoint else done
+            glow(exit_x,v-48,120,128,.86 if on else .32)
+            if on:
+                if world.hot: draw_texture_rect_region(textures.flame,Rect2(exit_x-18,v-43,36,43),Rect2((tick/3%24)*80,0,80,86))
+                for j in 18:
+                    var age:=fposmod(t*1.35+j*.061,1)
+                    draw_rect(Rect2(exit_x+sin(j*3.1)*age*54,v-17-age*70,2,2),Color(1,.91,.36,1-age))
+        tile(deck_name(p),u,v,p.w,176)
+        if p.hz: glow(u+p.w/2,v+33,72,49,.54+.23*sin(t*5))
+    if world.hot:
+        for j in 3: tile("lave",j*256-fposmod(cam*.68+18*t,256),253+2*sin(3*t),256,54)
+        tile("halo",0,206,512,86,Color(1,1,1,.46+.065*sin(t*6)))
+    var u:=roundf(x-cam)
+    var v:=roundf(y)
+    if ground>=0: tile("glow",u-29,v-4,56,10,Color(.14,.02,.1,.97))
+    glow(u-7*facing,v-11,89,60,.46+.12*sin(t*11))
+    var row:=0
+    var col:=tick/5%16
+    if ground<0:
+        row=2 if vy< -120 else (4 if vy>120 else 3)
+        col=tick/2%16
+    elif landing>=3:
+        row=5
+        col=(6-landing)*4
+    elif absf(vx)>5:
+        row=1
+        col=floori(stride*16)
+    draw_set_transform(Vector2(u,v),0,Vector2(facing,1))
+    draw_texture_rect_region(textures.hero,Rect2(-50,-46,80,56),Rect2(col*80,row*56,80,56))
+    draw_set_transform(Vector2.ZERO)
+    if landing>0:
+        var age:=6-landing
+        for j in 9: draw_rect(Rect2(u+sin(j*2.2)*(9+age*4),v-age*(j%3+1)*.86,2,1),Color(1,.81,.26,.88))
+    for j in (95 if world.hot or world.snow else 0):
+        var b:=fposmod(53*j+(-1 if world.hot else 1)*t*(9+j%12*3),300)
+        var a:=fposmod(37*j+8*sin(j+t)-cam*(.4+j%5*.25),520)
+        draw_rect(Rect2(a,b,1+j%2,1+j%3),Color(1,.79,.34,(.37+.28*sin(j+t*4))*(.4+b/350)) if world.hot else Color(.91,.97,1,.81))
+    for i in ceili(world.span/320.0)+1:
+        if world.gears.size(): cog(288+i*476-1.42*cam,361-(i%3)*13,200,-.23*t,Color(.27,.21,.34,1))
+        var hook:=45+i*476-1.42*cam
+        var theta:=.19*sin(t*1.7+i)-.29
+        var fade:=smoothstep(12,66,absf(hook-tan(theta)*(v-4)-u))
+        if world.chains.size(): chain(hook,91+i%2*52,23,theta,Color(.34,.27,.39,.09+.91*fade))
+    tile("vignette",0,0,512,288,Color(.095,.05,.18,.64))
+
+func record():
+    DirAccess.make_dir_recursive_absolute(capture)
+    var records:=FileAccess.open(capture+"/positions.csv",FileAccess.WRITE)
+    for i in maxi(720,ceili(world.goal/3.2)+110):
+        var jump:=false
+        if ground>=0 and ground<platforms.size()-1:
+            jump=pos(ground,t).x+platforms[ground].w-x<13
+        advance(1 if i>=40 and x<world.goal-6 else 0,jump,true)
+        records.store_line("%s,%s,%s,%s,%s"%[tick,x,y,ground,falls])
+        if i%2==0 and OS.get_environment("PIXEL_LOG")!="1":
+            await RenderingServer.frame_post_draw
+            get_viewport().get_texture().get_image().save_png(capture+"/%04d.png"%(i/2))
+    records.close()
+    print("END ",x," ",y," ",falls," ",done)
+    get_tree().quit(0 if done and falls==0 else 1)

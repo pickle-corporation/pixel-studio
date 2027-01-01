@@ -3,6 +3,8 @@ name: pixel-effects
 description: Browse the effects catalog or create and export pixel art effects. Compare persistent tracks, fire bloom, vignettes, light shafts and motion blur in interactive scenes.
 ---
 
+For [platformers](../../docs/platform.md), play generates the effect planes for both engines. Check occlusion, animated light, weather and contacts in motion using the original prompt.
+
 For a new Godot or Unity scene with eight-way animation, lighting and parallax follow [Playable worlds](../../docs/play.md). Choose the layout and interactions from the prompt. Use [Animated crossings](../../docs/passage.md) for a requested filmed traversal.
 
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).

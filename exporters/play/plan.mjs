@@ -1,3 +1,4 @@
+import {sideView, platformPlan} from '../platform/plan.mjs'
 import { passagePlan, recipeFor } from '../../core/passage/plan.mjs'
 import { canStand } from '../../core/ground.mjs'
 import { check } from '../../core/io.mjs'
@@ -15,6 +16,7 @@ const layouts = {
   free: 'Design the camera, playable regions, viewpoints and topology specifically for the requested action. Do not assume a linear path.',
 }
 export function playPlan(prompt) {
+  if (sideView(prompt)) return platformPlan(prompt)
   const p = passagePlan(prompt)
   const s = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   const greenhouse = /serre aux papillons|butterfly conservatory/.test(s)

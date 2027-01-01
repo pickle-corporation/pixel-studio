@@ -1,3 +1,5 @@
+import {sideView} from '../platform/plan.mjs'
+import {exportPlatform} from '../platform/index.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { verifyPassage } from '../../core/passage/index.mjs'
@@ -179,6 +181,7 @@ export function playPassage(root, dest) {
 export function play(dest, prompt, file, saved) {
   check(!fs.existsSync(dest), 'Use a fresh destination')
   const input = saved ?? (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : {})
+  if (!saved && sideView(prompt)) return exportPlatform(dest,prompt,file,input)
   const entries = input.scenes ?? [input]
   check(Array.isArray(entries) && entries.length, 'No scenes')
   const specs = entries.map(({ prompt: story = prompt, ...options }) => resolvePlay(story, options))
