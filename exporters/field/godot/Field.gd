@@ -79,6 +79,7 @@ func select_scene(number: int):
     effects.clear()
     textures.clear()
     begin_battle(scene)
+    begin_fx(scene,screen(actor)+camera.round())
     for fx in scene.fx:
         effects[fx.kind] = fx
         if fx.kind == "plants":
@@ -221,7 +222,9 @@ func ride(axis: Vector2, boost: bool, dt: float):
     phase = fposmod(phase + dt * 2 * clampf(speed/780, 0.15, 1.5), 1.0)
 
 func advance(axis: Vector2, running: bool, dt: float, action: bool, fire:=false):
+    tick_fx(dt)
     if battle and battle.hp==0:
+        queue_redraw()
         defeat_ticks+=1
         if defeat_ticks>=48: select_scene(index)
         return
@@ -229,12 +232,15 @@ func advance(axis: Vector2, running: bool, dt: float, action: bool, fire:=false)
     if scene.subject == "bike":
         ride(axis, running, dt)
     else:
+        var boosting:=motion.boost>0
         motion.step(dt, true, false, action, false, axis != Vector2.ZERO)
+        if not boosting and motion.boost>0: emit_fx("dash",screen(actor)+camera.round(),axis.x<0)
         var n := ceili(dt*maxf(125*maxf(1, depth()), motion.boost*0.5))
         for i in n:
             walk(axis.normalized(), running, dt/n)
         if battle:
             battle.step(actor,Vector2.from_angle(direction*PI/4),fire,motion.boost>0,available)
+            combat_fx(screen(actor)+camera.round(),true)
             if battle.swing>0: direction=posmod(roundi(battle.aim.angle()*4/PI),8)
         while wakes and t - wakes.front().start > 1.14:
             wakes.pop_front()
@@ -628,12 +634,14 @@ func draw_rig(feet: Vector2):
         while u < view.x:
             brush("mist",Vector2(u+256,y),Vector2(512,132),Color("a7cee5"),scene.mist*(.14 if i else .19))
             u += 512
+    backdrop_fx(camera.round(),feet,view,1.4,gait!=0)
     var k := .88+sun*.32
     var glow := Color(k+warmth*.32,k+warmth*.11,.96+sun*.16-warmth*.13)
     var src := Rect2(floori(phase*24)*160,direction*160,160,160)
     draw_texture_rect_region(textures[scene.sprite+str(gait)],Rect2(feet-Vector2(60,112),Vector2(160,160)),src,glow*flash_color())
     draw_battle(camera.round(),actor,t,1.4)
     draw_weather()
+    foreground_fx(camera.round(),feet,view,1.4)
     battle_hud(640)
 
 func _draw():
@@ -658,6 +666,7 @@ func _draw():
     if not behind:
         draw_hearth()
     draw_plants()
+    backdrop_fx(camera.round(),feet,view,1.4,gait!=0 or scene.subject=="bike")
     draw_actor(feet)
     draw_waves()
     for layer in scene.layers:
@@ -666,6 +675,7 @@ func _draw():
     if behind:
         draw_hearth()
     draw_weather()
+    foreground_fx(camera.round(),feet,view,1.4)
 
 func record():
     DirAccess.make_dir_recursive_absolute(capture)

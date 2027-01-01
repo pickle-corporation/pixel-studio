@@ -1,13 +1,13 @@
 // Compare every unmodified effect with upstream's renderFrames(...).clear.
+import { effectPlan, exportEffects } from '../core/scene-effects.mjs'
+import { decodeImage } from '../core/png.mjs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import library from '../adapters/pixelfx/catalog.cjs'
 import { effectRuntime } from '../core/effect-runtime.mjs'
 import { catalogRuntime } from '../core/catalog-runtime.mjs'
-const reference = JSON.parse(
-  readFileSync(new URL('../adapters/pixelfx/reference.json', import.meta.url)),
-)
+const reference = JSON.parse(readFileSync(new URL('../adapters/pixelfx/reference.json', import.meta.url)))
 const runtime = effectRuntime(null, catalogRuntime(library, reference))
 const entries = runtime.definitions.filter((d) => d.catalog)
 assert.equal(entries.length, 244)
@@ -38,3 +38,22 @@ for (const d of entries) {
 console.log(count, 'frames')
 assert.equal(count, 22045)
 assert.deepEqual(failed, [])
+
+const canvas = { width: 80, height: 56, pixels: Buffer.alloc(80 * 56 * 4, 0xff) }
+let exported = 0
+for (const entry of entries) {
+  const cues = effectPlan(entry.key, { controller: 'platformer', rules: [] })
+  let image
+  const [clip] = exportEffects(cues, canvas, canvas, true, (_, bytes) => {
+    image = decodeImage(bytes, entry.key, 16000000)
+  })
+  assert.equal(clip.preset, entry.key)
+  assert.equal(image.width, clip.w * clip.cols)
+  assert.equal(image.height, clip.h * Math.ceil(clip.frames / clip.cols))
+  assert.ok(
+    image.pixels.some((v, i) => i % 4 === 3 && v > 0),
+    entry.key,
+  )
+  exported += clip.frames
+}
+console.log(entries.length, 'playable atlases,', exported, 'frames')

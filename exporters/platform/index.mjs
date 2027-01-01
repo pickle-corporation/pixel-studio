@@ -5,6 +5,7 @@ import { decodeImage } from '../../core/png.mjs'
 import { characterStudies, resolveStudies } from '../../core/character-studies.mjs'
 import { templates } from '../field/index.mjs'
 import { stageDepth } from './depth.mjs'
+import { exportEffects } from '../../core/scene-effects.mjs'
 import { platformPlan, course } from './plan.mjs'
 import { profileSheet, exportEnemies } from '../../core/generated-art.mjs'
 import { castSheet, props } from './art.mjs'
@@ -108,11 +109,11 @@ function scene(plan, backWidth) {
 export function exportPlatform(dest, prompt, file, input, files) {
   check(
     Object.keys(input).every((k) =>
-      ['landscape', 'sheet', 'design', 'poses', 'props', 'depth', 'gameplay', 'enemy'].includes(k),
+      ['landscape', 'sheet', 'design', 'poses', 'props', 'depth', 'gameplay', 'effects', 'enemy'].includes(k),
     ),
     'Unsupported platform option',
   )
-  const plan = platformPlan(prompt, files ? files.gameplay : input.gameplay)
+  const plan = platformPlan(prompt, files ? files.gameplay : input.gameplay, (files ?? input).effects)
   const read = (name) => fs.readFileSync(local(path.dirname(file), name))
   check(files || input.landscape, 'Generate artwork with play or supply landscape')
   const panorama = files ? files.landscape : read(input.landscape)
@@ -141,7 +142,9 @@ export function exportPlatform(dest, prompt, file, input, files) {
     tex('panorama', panorama)
     tex('hero', actor)
     world.attackFX = plan.attackFX
-    exportEnemies(plan.attackFX, world.combat, files, input.enemy, read, tex)
+    const enemies = exportEnemies(plan.attackFX, world.combat, files, input.enemy, read, tex)
+    world.effects = exportEffects(plan.effects, source, image, true, tex, 'fx', enemies)
+    world.snowParticles = world.snow && !plan.effects.some((c) => /weather\/(snow|blizzard)/.test(c.preset))
     const depth = files?.depth ?? (input.depth ? read(input.depth) : null)
     stageDepth(world, plan, source, depth, !!propArt, tex)
     props(tex, world, plan.seed, propArt)

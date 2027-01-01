@@ -1,3 +1,4 @@
+import { effectPlan, exportEffects } from '../../core/scene-effects.mjs'
 import { gameplay } from '../../core/gameplay.mjs'
 import { sideView } from '../platform/plan.mjs'
 import { exportPlatform } from '../platform/index.mjs'
@@ -60,7 +61,7 @@ function canopy(recipe, band) {
   return encodeRGBA({ width, height, pixels })
 }
 
-function makeScene(spec, read, texture, cache, all, generated) {
+function makeScene(spec, read, texture, cache, all, generated, cues, enemies) {
   const { id, title, recipe, bounds, rocks, walls, spawn, facing, props, doors, near } = spec
   const land = spec.landscape ? read(spec.landscape) : builtIn(recipe.land)
   const light = lighting(land, recipe)
@@ -118,16 +119,27 @@ function makeScene(spec, read, texture, cache, all, generated) {
       ]),
     ).slice(0, 16)
   if (!cache.has(sprite)) {
-    if (generated) generated.sheets.forEach((data, g) => texture(sprite + g, data))
-    else {
-      const actors = wardrobe(recipe, art, views)
-      actions.forEach((action, g) => texture(sprite + g, sheet(actors, recipe, g)))
-    }
-    cache.add(sprite)
+    const actors = generated ? null : wardrobe(recipe, art, views)
+    actions.forEach((action, g) => {
+      const data = generated ? generated.sheets[g] : sheet(actors, recipe, g)
+      texture(sprite + g, data)
+      if (!g) cache.set(sprite, data)
+    })
   }
   return {
     id,
     title,
+    effects: cues.length
+      ? exportEffects(
+          cues,
+          dawn,
+          decodeImage(cache.get(sprite), 'actor', 16000000),
+          false,
+          texture,
+          id + '-fx',
+          enemies,
+        )
+      : [],
     subject: 'rig',
     sprite,
     form: recipe.design?.form ?? 'human',
@@ -156,7 +168,10 @@ function makeScene(spec, read, texture, cache, all, generated) {
     layers,
     fx: [
       { kind: 'vignette', strength: 0.43 },
-      { kind: 'snow', strength: recipe.snow ? 0.72 : 0 },
+      {
+        kind: 'snow',
+        strength: recipe.snow && !cues.some((c) => /weather\/(snow|blizzard)/.test(c.preset)) ? 0.72 : 0,
+      },
       { kind: 'rays', strength: recipe.beams * 0.55 },
     ],
     lux: dawn.lux,
@@ -193,7 +208,10 @@ export function play(dest, prompt, file, saved, generated) {
   const attackFX = attackPlan(prompt, motion.combat)
   const entries = world.scenes ?? [world]
   check(Array.isArray(entries) && entries.length, 'No scenes')
-  const specs = entries.map(({ prompt: story = prompt, ...options }) =>
+  const plans = entries.map((s) =>
+    effectPlan(s.prompt ?? prompt, motion, attackFX, s.effects ?? world.effects),
+  )
+  const specs = entries.map(({ prompt: story = prompt, effects, ...options }) =>
     resolvePlay(story, options, !!generated),
   )
   const ids = new Set(specs.map((s) => s.id))
@@ -221,13 +239,14 @@ export function play(dest, prompt, file, saved, generated) {
   try {
     templates(save, motion)
     save('', 'gameplay.json', json(motion))
-    if (generated) save('', 'plan.json', json({ ...generated.plan, gameplay: motion, attackFX }))
+    if (generated)
+      save('', 'plan.json', json({ ...generated.plan, gameplay: motion, attackFX, effects: plans[0] }))
     for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
     texture('mist', mistTexture())
-    const cache = new Set()
-    exportEnemies(attackFX, motion.combat, generated?.enemies, enemy, read, texture)
-    const scenes = specs.map((s) => ({
-      ...makeScene(s, read, texture, cache, specs, generated),
+    const cache = new Map()
+    const enemies = exportEnemies(attackFX, motion.combat, generated?.enemies, enemy, read, texture)
+    const scenes = specs.map((s, i) => ({
+      ...makeScene(s, read, texture, cache, specs, generated, plans[i], enemies),
       ...fieldEnemies(motion.combat, s),
       attackFX,
     }))

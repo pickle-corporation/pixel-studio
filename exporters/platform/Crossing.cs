@@ -23,8 +23,9 @@ public sealed class Crossing : MonoBehaviour {
         public int[] tokens;
         public Combat.Config combat;
         public AttackFX attackFX;
+        public SceneFX[] effects;
         public Vector2[] enemies;
-        public bool hot, snow, parallax;
+        public bool hot, snow, snowParticles, parallax;
     }
     World world;
     Part[] platforms;
@@ -105,6 +106,7 @@ public sealed class Crossing : MonoBehaviour {
         facing=1;
         done=pressed=actionPressed=false;
         cam=Max(0,x-185);
+        BeginFX(world.effects,new Vector2(x,y));
     }
     void Update() {
         if(Input.GetKeyDown(KeyCode.R)) Restart(true);
@@ -121,6 +123,7 @@ public sealed class Crossing : MonoBehaviour {
         actionPressed=pressed=false;
     }
     void Advance(int axis,bool jump,bool held,bool action,bool fire=false) {
+        TickFX();
         if(battle!=null && battle.hp==0) {
             if(++defeatTicks>=48) Restart(true);
             return;
@@ -133,9 +136,12 @@ public sealed class Crossing : MonoBehaviour {
             var ride=platforms[ground].At(t)-platforms[ground].At(last);
             x+=ride.x; y+=ride.y; grace=7;
         }
+        bool boosting=motion.boost>0;
         motion.step(Step,ground>=0,jump && ground<0 && grace==0,action,held,axis!=0);
+        if(!boosting && motion.boost>0) EmitFX("dash",new Vector2(x,y),axis!=0?axis<0:facing<0);
         puff=motion.lift>0?12:Max(0,puff-1);
         if(motion.lift>0 || (buffer>0 && grace>0)) {
+            EmitFX("jump",new Vector2(x,y));
             variableJump=motion.lift==0;
             vy=motion.lift>0?-motion.lift:-411.42857f;
             ground=-1; grace=buffer=0;
@@ -161,6 +167,7 @@ public sealed class Crossing : MonoBehaviour {
                 if(x<q.x-4||x>q.x+p.w+4) continue;
                 if(before<=p.At(last).y+.01f && y>=q.y && vy>0) {
                     ground=i; y=q.y; vy=0; landing=6;
+                    EmitFX("land",new Vector2(x,y));
                     if(i==world.checkpoint) checkpoint=i;
                     break;
                 }
@@ -169,13 +176,17 @@ public sealed class Crossing : MonoBehaviour {
         if(y>268) { falls++; Restart(false); }
         if(ground>=0 && Array.IndexOf(world.tokens,ground)>=0) {
             var p=platforms[ground];
-            if(Abs(x-p.At(t).x-p.w/2)<=p.w*.4f) taken.Add(ground);
+            if(Abs(x-p.At(t).x-p.w/2)<=p.w*.4f && taken.Add(ground)) EmitFX("collect",new Vector2(x,y));
         }
         if(battle!=null && !done) {
             battle.step(new Vector2(x,y),new Vector2(facing,0),fire,motion.boost>0,_=>true);
+            CombatFX(new Vector2(x,y));
             if(battle.swing>0 && Abs(battle.aim.x)>.1f) facing=battle.aim.x>0?1:-1;
         }
-        if(Unlocked && ground==platforms.Length-1 && x>=world.goal-32 && taken.Count==world.tokens.Length) done=true;
+        if(!done && Unlocked && ground==platforms.Length-1 && x>=world.goal-32 && taken.Count==world.tokens.Length) {
+            done=true;
+            EmitFX("finish",new Vector2(x,y));
+        }
         cam=Lerp(cam,Clamp(x-197,0,world.span),.115f);
     }
     void Glow(float u,float v,float w,float h,float a) =>
@@ -264,6 +275,7 @@ public sealed class Crossing : MonoBehaviour {
             Paint(Image("halo"),0,206,512,86,Tint(0xffffff,.46f+.065f*Sin(t*6)));
         }
         float sx=Round(x-c),sy=Round(y);
+        BackdropFX(new Vector2(c,0),new Vector2(sx,sy),new Vector2(512,288),1,Abs(vx)>5);
         if(ground>=0) Paint(Image("glow"),sx-29,sy-4,56,10,Tint(0x24051a,.97f));
         Glow(sx-7*facing,sy-11,89,60,.46f+.12f*Sin(t*11));
         if(puff>0) {
@@ -279,7 +291,7 @@ public sealed class Crossing : MonoBehaviour {
             float age=6-landing;
             for(int j=0;j<9;j++) Paint(Image(""),sx+Sin(j*2.2f)*(9+age*4),sy-age*(j%3+1)*.86f,2,1,Tint(0xffcf42,.88f));
         }
-        for(int j=0;j<(world.hot||world.snow?95:0);j++) {
+        for(int j=0;j<(world.hot||world.snowParticles?95:0);j++) {
             float b=Repeat(53*j+(world.hot?-1:1)*t*(9+j%12*3),300);
             float a=Repeat(37*j+8*Sin(j+t)-c*(.4f+j%5*.25f),520);
             Paint(Image(""),a,b,1+j%2,1+j%3,world.hot?Tint(0xffc957,(.37f+.28f*Sin(j+t*4))*(.4f+b/350)):Tint(0xe8f7ff,.81f));
@@ -293,6 +305,7 @@ public sealed class Crossing : MonoBehaviour {
             if(world.chains.Length>0) Chain(hook,91+i%2*52,23,theta,Tint(0x574563,.09f+.91f*fade));
         }
         Paint(Image("vignette"),0,0,512,288,Tint(0x180d2e,.64f));
+        ForegroundFX(new Vector2(c,0),new Vector2(sx,sy),new Vector2(512,288),1);
         BattleHud(512);
         for(int i=0;i<world.tokens.Length;i++) {
             Paint(Image(""),491-i*10,11,9,9,Tint(0x191632,.83f));

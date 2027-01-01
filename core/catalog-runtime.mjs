@@ -46,7 +46,7 @@ export function catalogRuntime(lib, reference) {
         light[i] = (value & 0xff000000) | channel(0) | channel(8) | channel(16)
       }
   }
-  function sequence(d, settings) {
+  function sequence(d, settings, { actor, front = false } = {}) {
     const [w, h, x, y] = [d.w, d.h, d.x, d.y].map((v) => Math.round((v * settings.scale) / 100))
     const surface = lib.createFrame(d.w, d.h)
     const { seed, power, color, ms } = settings
@@ -58,7 +58,12 @@ export function catalogRuntime(lib, reference) {
       position = -1
     function render(i) {
       if (!instance || i < position) {
-        instance = lib.createFx(lib.effects[d.key], { x: d.x, y: d.y, seed })
+        instance = lib.createFx(lib.effects[d.key], {
+          x: d.x,
+          y: d.y,
+          seed,
+          ...(actor && lib.effects[d.key].meta.actor ? { actor } : {}),
+        })
         position = 0
       }
       while (position < i) {
@@ -66,21 +71,19 @@ export function catalogRuntime(lib, reference) {
         position++
       }
       lib.clearFrame(surface)
-      instance.draw(surface)
+      instance.draw(surface, front ? 'front' : undefined)
       fadeEdges(surface)
       const raw = lib.composite(surface, new Uint8ClampedArray(d.w * d.h * 4))
       if (color === '#ffffff' && power === 100 && settings.scale === 100) return raw
       const pixels = new Uint8ClampedArray(w * h * 4)
       for (let v = 0; v < h; v++)
         for (let u = 0; u < w; u++) {
-          const src =
-            4 * (Math.floor(((v + 0.5) * d.h) / h) * d.w + Math.floor(((u + 0.5) * d.w) / w))
+          const src = 4 * (Math.floor(((v + 0.5) * d.h) / h) * d.w + Math.floor(((u + 0.5) * d.w) / w))
           if (!raw[src + 3]) continue
           const dst = (v * w + u) * 4
           const peak = Math.max(raw[src], raw[src + 1], raw[src + 2])
           for (let k = 0; k < 3; k++) {
-            const c =
-              color === '#ffffff' ? raw[src + k] : 0.18 * raw[src + k] + 0.82 * peak * tint[k]
+            const c = color === '#ffffff' ? raw[src + k] : 0.18 * raw[src + k] + 0.82 * peak * tint[k]
             pixels[dst + k] = c * (0.76 + (0.24 * power) / 100)
           }
           pixels[dst + 3] = raw[src + 3] * Math.min(1, power / 100)
@@ -104,5 +107,5 @@ export function catalogRuntime(lib, reference) {
     const stops = Array.from({ length: d.n + 1 }, (_, i) => Math.round((i * ms) / d.n))
     return { ...d, w, h, x, y, engine: 'pixelfx', settings, ms, stops, frames }
   }
-  return { entries, sequence }
+  return { entries, sequence, usesActor: (key) => !!lib.effects[key].meta.actor }
 }

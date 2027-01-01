@@ -89,7 +89,7 @@ export function controller(file, bytes, plan) {
   const code = String(bytes)
   check(code.includes(marker), 'Missing controller insertion point')
   const indent = code.slice(code.lastIndexOf('\n', code.indexOf(marker)) + 1, code.indexOf(marker))
-  const units = ['Combat', 'CombatView'].map((name) =>
+  const units = ['Combat', 'CombatView', 'SceneFX'].map((name) =>
     readFileSync(new URL(name + (gd ? '.gd' : '.cs'), import.meta.url), 'utf8').trimEnd(),
   )
   const native = [source(plan.rules, gd), ...units].join('\n\n')

@@ -104,6 +104,8 @@ test('One input generates shared clips for cast, Godot and Unity and respects ex
   const cold = await build(join(dir, 'snow'), snow),
     second = world(cold)
   assert.ok(second.snow && !second.hot && second.mobile)
+  assert.equal(second.snowParticles, false)
+  assert.equal(second.effects.filter((c) => c.preset === 'weather/snow').length, 1)
   assert.ok(!second.chains.length && !second.gears.length && !second.falls.length)
   for (const name of ['roue', 'treillis', 'lave', 'chute', 'chaine'])
     assert.ok(!existsSync(join(cold, 'Godot', name + '.png')))
@@ -194,7 +196,21 @@ test('Host responses are bound to exact jobs and no failed render leaves a parti
     rules: [{ trigger: 'press', when: 'air', charges: 2, duration: 0.1, effects: { lift: 274, boost: 319 } }],
     collect: 3,
   }
+  paths.effects = [
+    { preset: 'holy/feather-burst', event: 'jump' },
+    { preset: 'holy/feather-burst', event: 'land' },
+  ]
   run(unfamiliar)
+  const { effects } = world(out)
+  assert.deepEqual(JSON.parse(read(out, 'plan.json')).effects, paths.effects)
+  assert.equal(effects.length, 2)
+  assert.equal(effects[0].file, effects[1].file)
+  const png = read(out, 'Godot/' + effects[0].file + '.png')
+  assert.deepEqual(
+    png,
+    read(out, 'Unity/Assets/PixelStudio/Resources/Crossing/' + effects[0].file + '.bytes'),
+  )
+  assert.ok(decodeImage(png, 'jump').pixels.some((v, i) => i % 4 === 3 && v))
   assert.deepEqual(JSON.parse(read(out, 'gameplay.json')), paths.gameplay)
   assert.deepEqual(JSON.parse(read(out, 'plan.json')).gameplay, paths.gameplay)
   assert.deepEqual(world(out).tokens, [1, 3, 5])
@@ -205,7 +221,7 @@ test('Host responses are bound to exact jobs and no failed render leaves a parti
   assert.throws(() => play(join(dir, 'unsafe'), unfamiliar, file), /Forbidden/)
 })
 test('Unlisted projected actors supply full eight-way sheets without a body preset', async (t) => {
-  const prompt = 'A sentient chandelier gliding through a mosaic courtyard'
+  const prompt = 'A sentient chandelier gliding through a mosaic courtyard. Fireflies at dusk.'
   const plan = playPlan(prompt)
   assert.equal(plan.actor, null)
   assert.deepEqual(
@@ -220,6 +236,12 @@ test('Unlisted projected actors supply full eight-way sheets without a body pres
       }),
   })
   const scene = JSON.parse(read(root, 'Godot/scenes.json')).scenes[0]
+  assert.equal(scene.effects[0].preset, 'weather/fireflies')
+  const fx = scene.effects[0].file
+  assert.deepEqual(
+    read(root, 'Godot/' + fx + '.png'),
+    read(root, 'Unity/Assets/PixelStudio/Resources/Crossing/' + fx + '.bytes'),
+  )
   assert.equal(scene.layers.filter((x) => x.depth === 9999).length, 4)
   for (let gait = 0; gait < 3; gait++) {
     const name = scene.sprite + gait
@@ -366,7 +388,7 @@ test('The host can resolve an implicit roster into independent native sprite she
     extra.map((j) => j.id),
     ['enemy', 'enemy2'],
   )
-  const paths = { gameplay }
+  const paths = { gameplay, effects: [{ preset: 'spawn/disintegrate', event: 'kill' }] }
   for (const j of [...plan.jobs, ...extra]) {
     paths[j.key] = join(dir, j.id + '.png')
     writeFileSync(paths[j.key], fixture(j))
@@ -382,6 +404,10 @@ test('The host can resolve an implicit roster into independent native sprite she
   assert.throws(() => exportPlan(partial), /Incomplete image response/)
   exportPlan(paths)
   assert.equal(world(out).enemies.length, 3)
+  assert.deepEqual(
+    world(out).effects.map((c) => c.group),
+    [1, 2],
+  )
   for (const [i, j] of extra.entries()) {
     const data = read(out, 'Godot/' + j.id + '.png')
     assert.deepEqual(data, read(out, 'Unity/Assets/PixelStudio/Resources/Crossing/' + j.id + '.bytes'))

@@ -5,6 +5,8 @@ description: Browse the effects catalog or create and export pixel art effects. 
 
 For visual polish of an existing result, or if the first preview shows a problem with effects or their readability, use [Enhance](../enhance/SKILL.md) before delivery. Compare at game scale. Skip this pass for gameplay-only changes or when the approved visuals already meet the brief.
 
+For every new playable scene, follow [automatic scene effects](../../docs/effects.md#playable-scenes). Choose from the full set of 244 presets when interpreting the prompt, including peaceful worlds. Review the proposed effects against the artwork, refine them in the same host response, then run [Enhance](../enhance/SKILL.md) at game scale in both engines whenever effects are added or changed.
+
 For playable combat, [attack effects](../../docs/combat.md#automatic-attack-effects) are selected from the local catalogue by default. Check their timing, palette contrast and alignment in motion. Keep the approved combat rules and reuse the generated atlas in both engines.
 
 For [platformers](../../docs/platform.md), play generates the effect planes for both engines. Check the depth sheet for distinct silhouettes. Verify that distant layers move at different speeds, the glow follows the bright area of the painting, and the foreground leaves the player visible during jumps.

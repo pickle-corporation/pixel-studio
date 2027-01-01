@@ -1,6 +1,6 @@
 # ![Pixel Studio](docs/pixel-studio.gif)
 
-Create game art and playable scenes for the web, Godot and Unity with Codex. Generate [playable worlds](docs/generation.md) from one prompt with Codex ImageGen, including [side-view platformers](docs/platform.md) and [prompt-driven controls and mechanics](docs/gameplay.md). Add [combat, mixed enemy groups and multi-phase bosses](docs/combat.md) in the same prompt.
+Create game art and playable scenes for the web, Godot and Unity with Codex. Generate [playable worlds](docs/generation.md) from one prompt with Codex ImageGen, including [side-view platformers](docs/platform.md) and [prompt-driven controls and mechanics](docs/gameplay.md). Add [combat, mixed enemy groups and multi-phase bosses](docs/combat.md) in the same prompt. [Choose from 244 effects](docs/effects.md#playable-scenes) automatically by describing the weather, movement or moments of impact.
 
 [Open the gallery](https://pickle-corporation.github.io/pixel-studio/)
 

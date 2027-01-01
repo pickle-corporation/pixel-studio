@@ -32,6 +32,7 @@ var capture := OS.get_environment("PIXEL_CAPTURE")
 
 func _ready():
     begin_battle(world)
+    begin_fx(world,Vector2(x,y))
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     var assets:=["hero","glow","mist","panorama","soleil","vignette"]
     if world.hot: assets.append_array(["flame","halo","lave"])
@@ -78,6 +79,7 @@ func reset(full: bool):
     facing=1
     done=false
     camera=maxf(0,x-185)
+    begin_fx(world,Vector2(x,y))
 
 func pos(i: int, time: float) -> Vector2:
     var p: Dictionary=platforms[i]
@@ -85,6 +87,7 @@ func pos(i: int, time: float) -> Vector2:
     return Vector2(p.x+p.dx*wave,p.y+p.dy*wave)
 
 func advance(axis: float, pressed: bool, held: bool, action: bool, fire:=false):
+    tick_fx()
     if battle and battle.hp==0:
         defeat_ticks+=1
         if defeat_ticks>=48: reset(true)
@@ -100,9 +103,12 @@ func advance(axis: float, pressed: bool, held: bool, action: bool, fire:=false):
         x+=ride.x
         y+=ride.y
         grace=7
+    var boosting:=motion.boost>0
     motion.step(STEP,ground>=0,pressed and ground<0 and grace==0,action,held,axis!=0)
+    if not boosting and motion.boost>0: emit_fx("dash",Vector2(x,y),axis<0 if axis!=0 else facing<0)
     puff=12 if motion.lift>0 else maxi(0,puff-1)
     if motion.lift>0 or (buffer>0 and grace>0):
+        emit_fx("jump",Vector2(x,y))
         variable_jump=motion.lift==0
         vy=-motion.lift if motion.lift>0 else -411.42857
         ground=-1
@@ -131,6 +137,7 @@ func advance(axis: float, pressed: bool, held: bool, action: bool, fire:=false):
                 y=q.y
                 vy=0
                 landing=6
+                emit_fx("land",Vector2(x,y))
                 if i==world.checkpoint: checkpoint=i
                 break
     if y>268:
@@ -138,11 +145,16 @@ func advance(axis: float, pressed: bool, held: bool, action: bool, fire:=false):
         reset(false)
     if ground>=0 and ground in tokens:
         var w:float=platforms[ground].w
-        if absf(x-pos(ground,t).x-w/2)<=w*.4: taken[ground]=true
+        if absf(x-pos(ground,t).x-w/2)<=w*.4 and not taken.has(ground):
+            taken[ground]=true
+            emit_fx("collect",Vector2(x,y))
     if battle and not done:
         battle.step(Vector2(x,y),Vector2(facing,0),fire,motion.boost>0,func(_p): return true)
+        combat_fx(Vector2(x,y))
         if battle.swing>0 and absf(battle.aim.x)>.1: facing=1 if battle.aim.x>0 else -1
-    if unlocked() and ground==platforms.size()-1 and x>=world.goal-32 and taken.size()==world.tokens.size(): done=true
+    if not done and unlocked() and ground==platforms.size()-1 and x>=world.goal-32 and taken.size()==world.tokens.size():
+        done=true
+        emit_fx("finish",Vector2(x,y))
     camera=lerpf(camera,clampf(x-197,0,world.span),.115)
     queue_redraw()
 
@@ -239,6 +251,7 @@ func _draw():
         tile("halo",0,206,512,86,Color(1,1,1,.46+.065*sin(t*6)))
     var u:=roundf(x-cam)
     var v:=roundf(y)
+    backdrop_fx(Vector2(cam,0),Vector2(u,v),Vector2(512,288),1,absf(vx)>5)
     if ground>=0: tile("glow",u-29,v-4,56,10,Color(.14,.02,.1,.97))
     glow(u-7*facing,v-11,89,60,.46+.12*sin(t*11))
     if puff>0:
@@ -262,7 +275,7 @@ func _draw():
     if landing>0:
         var age:=6-landing
         for j in 9: draw_rect(Rect2(u+sin(j*2.2)*(9+age*4),v-age*(j%3+1)*.86,2,1),Color(1,.81,.26,.88))
-    for j in (95 if world.hot or world.snow else 0):
+    for j in (95 if world.hot or world.snowParticles else 0):
         var b:=fposmod(53*j+(-1 if world.hot else 1)*t*(9+j%12*3),300)
         var a:=fposmod(37*j+8*sin(j+t)-cam*(.4+j%5*.25),520)
         draw_rect(Rect2(a,b,1+j%2,1+j%3),Color(1,.79,.34,(.37+.28*sin(j+t*4))*(.4+b/350)) if world.hot else Color(.91,.97,1,.81))
@@ -275,6 +288,7 @@ func _draw():
         var fade:=smoothstep(12,66,absf(hook-tan(theta)*(v-4)-u))
         if world.chains.size(): chain(hook,91+i%2*52,23,theta,Color(.34,.27,.39,.09+.91*fade))
     tile("vignette",0,0,512,288,Color(.095,.05,.18,.64))
+    foreground_fx(Vector2(cam,0),Vector2(u,v),Vector2(512,288),1)
     battle_hud(512)
     for i in world.tokens.size():
         draw_rect(Rect2(491-i*10,11,9,9),Color("191632",.83))

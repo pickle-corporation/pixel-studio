@@ -1,3 +1,4 @@
+import { withoutEffectIds } from './effect-search.mjs'
 import { combatPlan, wantsCombat } from './combat.mjs'
 import { check } from './io.mjs'
 
@@ -50,7 +51,7 @@ export function positivePrompt(prompt) {
 export function gameplay(prompt, side, custom) {
   const controller = side ? 'platformer' : 'eight-way'
   const normalized = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  const positive = positivePrompt(prompt)
+  const positive = withoutEffectIds(positivePrompt(prompt))
   const text = positive.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   const plan = custom === undefined ? { controller, ...infer(text, side) } : custom
   check(

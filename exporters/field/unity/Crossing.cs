@@ -53,6 +53,7 @@ namespace PixelStudio {
         public class Field {
             public Combat.Config combat;
             public AttackFX attackFX;
+            public SceneFX[] effects;
             public Vector2[] enemies;
             public AirLayer[] air;
             public float[] lux, windLux;
@@ -179,6 +180,7 @@ namespace PixelStudio {
                 effects[f.kind] = f;
             }
             position = field.spawn;
+            BeginFX(field.effects,field.Project(position));
             velocity = Vector2.zero;
             time = phase = distance = steer = 0;
             gait = bikeRow = 0;
@@ -225,6 +227,7 @@ namespace PixelStudio {
             }
         }
         void Tick(Vector2 input, bool run, float dt, bool action, bool fire) {
+            TickFX();
             if (battle!=null && battle.hp==0) {
                 if (++defeatTicks>=48) Select(index);
                 return;
@@ -246,7 +249,9 @@ namespace PixelStudio {
                 if (m.water && m.age > 1) marks.RemoveAt(i); else marks[i] = m;
             }
             bool moving = input.sqrMagnitude > 0;
+            bool boosting=motion.boost>0;
             motion.step(dt, true, false, action, false, moving);
+            if (!boosting && motion.boost>0) EmitFX("dash",field.Project(position),input.x<0);
             int next = moving ? (run ? 2 : 1) : gait;
             float pace = field.perspective ? Scale : field.pace;
             float stride = (next == 2 ? 78 : 52) * pace;
@@ -287,6 +292,7 @@ namespace PixelStudio {
             }
             if (battle!=null) {
                 battle.step(position,new Vector2(Cos(direction*PI/4),Sin(direction*PI/4)),fire,motion.boost>0,field.Clear);
+                CombatFX(field.Project(position),true);
                 if (battle.swing>0) direction=(8+RoundToInt(Atan2(battle.aim.y,battle.aim.x)*4/PI))%8;
             }
             gait = velocity.sqrMagnitude > 0 ? next : 0;
@@ -311,7 +317,7 @@ namespace PixelStudio {
             var feet = field.Project(position) - cam;
             float scale = Scale * (field.custom ? 1 - .48f * Fx("scale") : 1);
             if (field.subject == "rig") DrawRig(cam,feet);
-            else if (Riding) Ride(feet, scale);
+            else if (Riding) Ride(feet, scale, cam);
             else {
                 foreach (var l in field.layers) if (l.depth == -1) Layer(l, cam, feet, scale);
                 Atmosphere(cam);
@@ -335,11 +341,13 @@ namespace PixelStudio {
                         Box(p.x - 5 * m.size, p.y - 1, 9 * m.size, 3 * m.size, 0x20365f, Fx("tracks") * .85f);
                     }
                 }
+                BackdropFX(cam,feet,new Vector2(field.vw,field.vh),1.4f,gait!=0);
                 Walk(feet, scale);
                 foreach (var l in field.layers) if (l.depth > position.y) Layer(l, cam, feet, scale);
                 foreach (var f in field.fx) if (f.kind == "fire" && f.y > position.y) Fire(f, cam);
                 Particles();
             }
+            ForegroundFX(cam,feet,new Vector2(field.vw,field.vh),1.4f);
             BattleHud(field.vw);
             for (int i = cursor; i < pool.Count; i++) pool[i].enabled = false;
         }
@@ -368,6 +376,7 @@ namespace PixelStudio {
                 float y = (i==1?225:135)-cam.y*.5f+Sin(time*.72f+i)*6;
                 for (;x<field.vw;x+=512) Paint(Image("mist"),x,y-66,512,132,Tint(0xa7cee5,field.mist*(i==1?.14f:.19f)));
             }
+            BackdropFX(cam,feet,new Vector2(field.vw,field.vh),1.4f,gait!=0);
             float k = .88f+sun*.32f;
             var glow = new Color(k+warmth*.32f,k+warmth*.11f,.96f+sun*.16f-warmth*.13f);
             Paint(Image(field.sprite+gait,FloorToInt(phase*24),direction,160,160),feet.x-60,feet.y-112,160,160,glow*FlashColor);
@@ -579,7 +588,7 @@ namespace PixelStudio {
                     Paint(Image("vignette"), 0, 0, field.vw, field.vh, Tint(0x020526, .84f * Fx("vignette")));
             }
         }
-        void Ride(Vector2 p, float s) {
+        void Ride(Vector2 p, float s, Vector2 cam) {
             float blur = Fx("speed") * Min(1, speed / 1130);
             var sky = field.layers[0];
             float horizon = -12 - speed / 135;
@@ -620,6 +629,7 @@ namespace PixelStudio {
                 Box(u, y + 234, 15 + (i % 11) * 15 * blur, 1 + i % 2, i % 3 == 0 ? 0xc36388 : 0x100c27, .18f);
             }
             Glow(380, 269, 513, 81, 0xe36989, .29f);
+            BackdropFX(cam,p,new Vector2(field.vw,field.vh),1.4f,true);
             var bike = Image("bike", (int)(distance / 32) % 12, bikeRow, 336, 208);
             float x = p.x - 168 * s;
             Paint(bike, x, p.y + 190 * s * .57f, 336 * s, -208 * s * .57f, Tint(0x7969bb, .48f));

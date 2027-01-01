@@ -27,7 +27,7 @@ export async function collect(jobs, render) {
   return sources
 }
 
-export async function hostImages(jobs, gameplay, prompt) {
+export async function hostImages(jobs, gameplay, prompt, effects) {
   const program = process.env.PIXEL_STUDIO_IMAGEGEN
   if (program) {
     check(path.isAbsolute(program), 'Use an absolute image provider executable path')
@@ -41,7 +41,7 @@ export async function hostImages(jobs, gameplay, prompt) {
   }
   const lines = createInterface({ input: process.stdin, terminal: false })
   try {
-    console.log(json({ type: 'pixel-studio.imagegen', jobs, gameplay }))
+    console.log(json({ type: 'pixel-studio.imagegen', jobs, gameplay, effects }))
     for await (const line of lines) {
       const paths = JSON.parse(line)
       let rules
@@ -49,6 +49,8 @@ export async function hostImages(jobs, gameplay, prompt) {
         rules = validateGameplay(prompt, sideView(prompt), paths.gameplay)
         delete paths.gameplay
       }
+      const selected = gameplay ? paths?.effects : undefined
+      if (gameplay && paths) delete paths.effects
       if (rules && gameplay) {
         jobs = jobs.filter((j) => !j.id.startsWith('enemy'))
         if (rules.combat) jobs.push(...enemyJobs(prompt, rules.combat))
@@ -64,7 +66,9 @@ export async function hostImages(jobs, gameplay, prompt) {
         check(stat.isFile() && stat.size <= 64000000, 'Invalid image: ' + id)
         return fs.readFileSync(file)
       })
-      return rules === undefined ? files : { ...files, gameplay: rules }
+      if (rules) files.gameplay = rules
+      if (selected !== undefined) files.effects = selected
+      return files
     }
     throw Error('ImageGen host required. Open pixel-scene in Codex or configure PIXEL_STUDIO_IMAGEGEN.')
   } finally {
@@ -78,7 +82,7 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
   if (id !== undefined) check(/^[a-z][a-z0-9_-]{0,62}$/.test(id), 'Invalid character ID')
   const side = sideView(prompt)
   const plan = id ? { prompt, jobs: artRequests(prompt, side ? 'profile' : 'character') } : playPlan(prompt)
-  const files = await images(plan.jobs, plan.gameplay, prompt)
+  const files = await images(plan.jobs, plan.gameplay, prompt, plan.effects)
   if (side)
     return id ? sideCast(dest, id, prompt, null, files) : play(dest, prompt, undefined, undefined, files)
   if (!id && files.gameplay) plan.jobs = artRequests(prompt, plan.layout, files.gameplay.combat)
@@ -133,7 +137,7 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
     dest,
     prompt,
     undefined,
-    { landscape: 'landscape', field, near, leaves: false, gameplay: files.gameplay },
+    { landscape: 'landscape', field, near, leaves: false, gameplay: files.gameplay, effects: files.effects },
     { sheets, landscape, plan, props, enemies: files },
   )
 }

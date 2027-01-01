@@ -151,6 +151,10 @@ const delimiter = new RegExp(
 const cue =
   /(?:^|\s)(?:contre|against|defeat|fight|kill|eliminate|affronte[rz]?|[ée]limine[rz]?|vaincre|battre|combat)\b[: ]*(?:(?:contre|against|avec|with) )?/i
 function encounterList(sentence) {
+  const event = fold(sentence).search(
+    /\b(?:a (?:la mort|chaque (?:attaque|elimination|mort|impact))|quand (?:le boss|un ennemi) (?:meurt|attaque)|on (?:each |every )?(?:kill|enemy death|boss attack)|when (?:the boss|an enemy) (?:dies|attacks))\b/,
+  )
+  if (event >= 0) sentence = sentence.slice(0, event)
   const match = cue.exec(sentence) ?? /(?:enemies|ennemis)\s*:\s*/i.exec(sentence)
   const list = match
     ? sentence.slice(match.index + match[0].length)

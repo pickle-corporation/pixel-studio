@@ -1,3 +1,4 @@
+import { effectPlan } from '../../core/scene-effects.mjs'
 import { attackPlan } from '../../core/attack-art.mjs'
 import { gameplay } from '../../core/gameplay.mjs'
 import { sideView, platformPlan } from '../platform/plan.mjs'
@@ -54,6 +55,7 @@ export function playPlan(prompt) {
   if (sideView(prompt)) return platformPlan(prompt)
   const { layout, parallax, snow, mist, beams } = recipePlan(prompt)
   const motion = gameplay(prompt, false)
+  const attackFX = attackPlan(prompt, motion.combat)
   const jobs = artRequests(prompt, layout, motion.combat)
   return {
     prompt,
@@ -62,7 +64,8 @@ export function playPlan(prompt) {
     land: null,
     jobs,
     gameplay: motion,
-    attackFX: attackPlan(prompt,motion.combat),
+    attackFX,
+    effects: effectPlan(prompt, motion, attackFX),
     parallax,
     snow,
     mist,

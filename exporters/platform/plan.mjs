@@ -1,3 +1,4 @@
+import { effectPlan } from '../../core/scene-effects.mjs'
 import { attackPlan } from '../../core/attack-art.mjs'
 import { gameplay } from '../../core/gameplay.mjs'
 import { check, hash } from '../../core/io.mjs'
@@ -9,18 +10,20 @@ export const sideView = (p) =>
     (/\b(?:side[ -]?scroll(?:ing|er)|vue de cote|side[ -]?view)\b/.test(fold(p)) &&
       /plate[ -]?forme|platform|saut|jump/.test(fold(p))))
 
-export function platformPlan(prompt, rules) {
+export function platformPlan(prompt, rules, effects) {
   check(prompt.trim() && prompt.length <= 4000, 'Expected a platform prompt')
   const s = fold(prompt)
   const positive = s.replace(/\b(?:sans|without|no)\b[^,.;]*(?=[,.;]|$)/g, '')
   const motion = gameplay(prompt, true, rules)
+  const attackFX = attackPlan(prompt, motion.combat)
   const length = /\b(court|short|courte)\b/.test(positive) ? 7 : /\b(long|longue)\b/.test(positive) ? 15 : 11
   const snowy = /enneig|neige|glaci|snow|arctic|frozen|blizzard/.test(positive)
   return {
     prompt,
     layout: 'platformer',
     gameplay: motion,
-    attackFX: attackPlan(prompt,motion.combat),
+    attackFX,
+    effects: effectPlan(prompt, motion, attackFX, effects),
     land: null,
     actor: null,
     jobs: artRequests(prompt, 'platformer', motion.combat),

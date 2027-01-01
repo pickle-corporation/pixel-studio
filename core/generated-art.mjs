@@ -151,15 +151,19 @@ export function projectedLand(bytes) {
 }
 export function exportEnemies(attackFX, combat, generated, paths, read, texture) {
   if (!combat) return
+  const sheets = []
   const files = Array.isArray(paths) ? paths : [paths]
   const count = combat.groups?.length ?? 1
   if (!generated) check(files.length === count, 'Expected one enemy sheet per group')
   for (let i = 0; i < count; i++) {
     const id = enemyId(i)
     check(generated ? generated[id] : files[i], 'Combat requires an enemy sprite sheet for ' + id)
-    texture(id, enemySheet(generated ? generated[id] : read(files[i]), combat.groups?.[i].boss ? 2 : 1))
+    const sheet = enemySheet(generated ? generated[id] : read(files[i]), combat.groups?.[i].boss ? 2 : 1)
+    texture(id, sheet)
+    sheets.push(sheet)
   }
   texture('attacks', attackSheet(attackFX))
+  return sheets
 }
 export function enemySheet(bytes, scale = 1) {
   return actorFrames(
