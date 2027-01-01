@@ -313,7 +313,9 @@ func record():
         if battle and pause>=76:
             for foe in battle.foes:
                 if foe.hp<=0: continue
-                if foe.pos.distance_to(Vector2(x,y))<=battle.cfg.range: fire=true
+                var distance:=foe.pos.distance_to(Vector2(x,y))
+                if distance<=battle.cfg.range and foe.shift==0: fire=true
+                if foe.profile.boss and ground>0 and battle.cfg.weapon=="ranged" and distance<minf(140,battle.cfg.range-8): waiting=true
                 if ground>0 and absf(foe.home.x-x)<23: waiting=true
         advance(1 if not waiting and i>=start and x<world.goal-6 else 0,jump and not waiting,jump or vy<0,abilities and i==40,fire)
         if trace: trace.store_line(combat_row())

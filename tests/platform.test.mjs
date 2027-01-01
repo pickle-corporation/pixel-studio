@@ -336,3 +336,47 @@ for (const [id, story] of [
       world(project).platforms.map((_, i) => i),
     )
   })
+
+test('The host can resolve an implicit roster into independent native sprite sheets', (t) => {
+  const dir = scratch(t),
+    out = join(dir, 'roster')
+  const story = 'Side-view platformer. A clock silences the bells and the great chime.'
+  const plan = playPlan(story)
+  const gameplay = {
+    ...plan.gameplay,
+    combat: {
+      groups: [
+        { name: 'bells', count: 2 },
+        { name: 'great chime', boss: true },
+      ],
+    },
+  }
+  const extra = JSON.parse(
+    execFileSync(process.execPath, [studio, 'play-plan', story, '--enemy', JSON.stringify(gameplay)]),
+  )
+  assert.deepEqual(
+    extra.map((j) => j.id),
+    ['enemy', 'enemy2'],
+  )
+  const paths = { gameplay }
+  for (const j of [...plan.jobs, ...extra]) {
+    paths[j.key] = join(dir, j.id + '.png')
+    writeFileSync(paths[j.key], fixture(j))
+  }
+  const exportPlan = (p) =>
+    execFileSync(process.execPath, [studio, 'play', out, story], {
+      input: JSON.stringify(p) + '\n',
+      stdio: 'pipe',
+      env: { ...process.env, PIXEL_STUDIO_IMAGEGEN: '' },
+    })
+  const partial = { ...paths }
+  delete partial[extra[1].key]
+  assert.throws(() => exportPlan(partial), /Incomplete image response/)
+  exportPlan(paths)
+  assert.equal(world(out).enemies.length, 3)
+  for (const [i, j] of extra.entries()) {
+    const data = read(out, 'Godot/' + j.id + '.png')
+    assert.deepEqual(data, read(out, 'Unity/Assets/PixelStudio/Resources/Crossing/' + j.id + '.bytes'))
+    assert.equal(decodeImage(data).width, 256 * (i + 1))
+  }
+})

@@ -343,7 +343,9 @@ public sealed class Crossing : MonoBehaviour {
             if(game.battle!=null && pause>=76)
                 foreach(var foe in game.battle.foes) {
                     if(foe.hp<=0) continue;
-                    if(Vector2.Distance(foe.pos,new Vector2(game.x,game.y))<=game.battle.cfg.range) fire=true;
+                    float distance=Vector2.Distance(foe.pos,new Vector2(game.x,game.y));
+                    if(distance<=game.battle.cfg.range && foe.shift==0) fire=true;
+                    if(foe.profile.boss && game.ground>0 && game.battle.cfg.weapon=="ranged" && distance<Min(140,game.battle.cfg.range-8)) waiting=true;
                     if(game.ground>0 && Abs(foe.home.x-game.x)<23) waiting=true;
                 }
             game.Advance(!waiting&&i>=start&&game.x<game.world.goal-6?1:0,jump&&!waiting,jump||game.vy<0,abilities&&i==40,fire);

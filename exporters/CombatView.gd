@@ -7,7 +7,11 @@ func begin_battle(data: Dictionary):
     if not data.has("combat"): return
     battle = Combat.new(data.combat)
     for p in data.enemies: battle.add(Vector2(p.x,p.y))
-    read_texture("enemy")
+    for i in battle.groups.size():
+        read_texture(enemy_key(i))
+
+func enemy_key(index: int) -> String:
+    return "enemy" if index==0 else "enemy"+str(index+1)
 
 func unlocked() -> bool:
     return not battle or (battle.hp > 0 and (not battle.cfg.required or battle.kills == battle.foes.size()))
@@ -29,7 +33,9 @@ func draw_battle(cam: Vector2, player: Vector2, seconds: float, factor: float):
     var ivory := Color("fff3c4")
     for foe in battle.foes:
         var p := (foe.pos-cam).round()
-        var center := p-Vector2(0,20*factor)
+        var size:=2 if foe.profile.boss else 1
+        var center := p-Vector2(0,20*size*factor)
+        var accent:=Color("ffbf54") if foe.phase==0 else (Color("e587ff") if foe.phase%2 else Color("ff583e"))
         if foe.hp<=0:
             if foe.flash>0:
                 for i in 12:
@@ -37,20 +43,42 @@ func draw_battle(cam: Vector2, player: Vector2, seconds: float, factor: float):
             continue
         var pose := int(seconds*10)%4
         if foe.state=="windup":
-            pose=4 if foe.timer>cfg.windup*.5 else 5
+            pose=4 if foe.timer>foe.tuning.windup*.5 else 5
             flare(center,68*factor,Color(1,.25,.08,.92))
-            for i in 6:
-                spark(center+foe.aim*(i+1)*minf(cfg.reach,100)/6,3,ivory if i%2 else red)
-        elif foe.state=="recover" and foe.timer>cfg.recovery-9:
+
+        elif foe.state=="recover" and foe.timer>foe.tuning.recovery-9:
             pose=6
             p+=foe.aim*6
         if foe.flash>0: pose=7
+        if foe.shift>0:
+            pose=5
+            flare(center,128,accent)
+            for i in 24:
+                var ray:=Vector2.from_angle(i*TAU/24+.032*foe.shift)
+                var spot:=center+ray*(80-foe.shift*1.6)
+                spark(spot,5,Color("471d42"))
+                spark(spot,3,ivory if i%3==0 else accent)
         draw_set_transform(p.round(),0,Vector2(-factor if foe.aim.x<0 else factor,factor))
-        draw_texture_rect_region(textures.enemy,Rect2(-32,-50,64,56),Rect2(pose%4*64,floori(pose/4.0)*56,64,56),Color(1,.45,.4) if foe.flash>3 else Color.WHITE)
+        draw_texture_rect_region(textures[enemy_key(foe.kind)],Rect2(-32*size,-50*size,64*size,56*size),Rect2(pose%4*64*size,floori(pose/4.0)*56*size,64*size,56*size),Color(1,.45,.4) if foe.flash>3 else Color.WHITE)
         draw_set_transform(Vector2.ZERO)
-        var bar := (p-Vector2(12,48*factor)).round()
-        draw_rect(Rect2(bar,Vector2(24,4)),Color("211430"))
-        draw_rect(Rect2(bar+Vector2.ONE,Vector2(roundf(22.0*foe.hp/cfg.enemyHp),2)),red if pose==5 else Color("ffb55e"))
+        if foe.state=="windup":
+            var burst:=int(foe.tuning.burst)
+            for lane in burst:
+                var ray:=foe.aim.rotated(deg_to_rad((lane-(burst-1)*.5)*14))
+                for i in 7:
+                    var spot:=p-Vector2(0,19*factor)+ray*(i+1)*minf(foe.tuning.reach,100)/7
+                    spark(spot,4,Color("50182f"))
+                    spark(spot,2,ivory if i%2 else red)
+        var w:=78 if foe.profile.boss else 22
+        var bar:=(p-Vector2(w*.5,48*size*factor)).round()
+        bar.y=maxf(8,bar.y)
+        var h:=4 if foe.profile.boss else 2
+        var dark:=Color("211430")
+        draw_rect(Rect2(bar-Vector2.ONE,Vector2(w+2,h+2)),dark)
+        draw_rect(Rect2(bar,Vector2(roundf(float(w)*foe.hp/foe.profile.enemyHp),h)),ivory if foe.shift>0 else accent)
+        for k in range(1,foe.profile.phases.size()):
+            var mark:=floorf(foe.profile.phases[k].at*foe.profile.enemyHp/100.0)
+            draw_rect(Rect2(bar+Vector2(roundf(w*mark/foe.profile.enemyHp)-1,-1),Vector2(2,h+2)),dark)
     for shot in battle.shots:
         var p := shot.pos-cam-Vector2(0,19*factor)
         var tint := red if shot.hostile else cyan
@@ -80,4 +108,8 @@ func combat_row() -> String:
     for foe in battle.foes:
         columns.append(foe.state)
         columns.append(str(foe.hp))
+    if battle.cfg.has("groups"):
+        for foe in battle.foes:
+            columns.append(str(foe.kind))
+            columns.append(str(foe.phase))
     return ",".join(columns)

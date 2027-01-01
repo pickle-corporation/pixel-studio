@@ -46,10 +46,11 @@ function infer(text, side) {
 export function gameplay(prompt, side, custom) {
   const controller = side ? 'platformer' : 'eight-way'
   const normalized = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  const text = normalized.replace(
-    /\b(?:sans|without|no|pas de)\b[^,.;]*?(?=\b(?:avec|mais|with|but)\b|[,.;]|$)/g,
+  const positive = prompt.replace(
+    /\b(?:sans|without|no|pas de)\b[^,.;]*?(?=\b(?:avec|mais|with|but)\b|[,.;]|$)/gi,
     '',
   )
+  const text = positive.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   const plan = custom === undefined ? { controller, ...infer(text, side) } : custom
   check(
     record(plan) &&
@@ -103,6 +104,6 @@ export function gameplay(prompt, side, custom) {
     )
   }
   if (plan.combat !== undefined || (custom === undefined && wantsCombat(text, normalized)))
-    return { ...plan, combat: combatPlan(text, side, plan.combat) }
+    return { ...plan, combat: combatPlan(text, side, plan.combat, positive) }
   return plan
 }

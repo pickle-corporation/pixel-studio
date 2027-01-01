@@ -6,7 +6,7 @@ import { characterStudies, resolveStudies } from '../../core/character-studies.m
 import { templates } from '../field/index.mjs'
 import { stageDepth } from './depth.mjs'
 import { platformPlan, course } from './plan.mjs'
-import { profileSheet, enemySheet } from '../../core/generated-art.mjs'
+import { profileSheet, exportEnemies } from '../../core/generated-art.mjs'
 import { castSheet, props } from './art.mjs'
 
 const bundled = (name) => fs.readFileSync(new URL(name, import.meta.url))
@@ -140,10 +140,7 @@ export function exportPlatform(dest, prompt, file, input, files) {
     save('', 'gameplay.json', json(plan.gameplay))
     tex('panorama', panorama)
     tex('hero', actor)
-    if (world.combat) {
-      check(files?.enemy || input.enemy, 'Combat requires an enemy sprite sheet')
-      tex('enemy', enemySheet(files ? files.enemy : read(input.enemy)))
-    }
+    exportEnemies(world.combat, files, input.enemy, read, tex)
     const depth = files?.depth ?? (input.depth ? read(input.depth) : null)
     stageDepth(world, plan, source, depth, !!propArt, tex)
     props(tex, world, plan.seed, propArt)

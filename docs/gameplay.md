@@ -35,7 +35,7 @@ Use any, air or ground for when. Eight-way movement stays on the ground and uses
 - Conditions apply at activation. Timers continue after release. For overlapping effects the last active rule wins. Use at most three decimal places. Never include code, filenames or user strings in rules.
 - Optional collect requires one light per selected platform before the gate opens. Use 1 to 13 lights. The planner expands a short course to the next length when it needs extra decks. Lights travel with their decks. Falls keep progress and R clears it. Omit collect for a normal finish.
 
-The standalone parser recognizes common requests such as double or triple jump, dash, sprint, glide and numbered collection. The host can combine effects and specify timing from other wording. For opponents, follow [combat and enemy behavior](combat.md). Describe unsupported parts explicitly, including mixed enemy types or custom item art. Never substitute a different ability without saying so.
+The standalone parser recognizes common requests such as double or triple jump, dash, sprint, glide and numbered collection. The host can combine effects and specify timing from other wording. For opponents, follow [combat and enemy behavior](combat.md). Describe unsupported parts explicitly, including scripted attack patterns outside the supported phase settings or custom item art. Never substitute a different ability without saying so.
 
 ## Check the result
 

@@ -57,7 +57,22 @@ for (const [engine, [program, ...args]] of Object.entries(tools)) {
     const trace = read(engine)
     const n = entry.combat.count
     assert.ok(trace.length >= (platform ? 720 : 240))
-    assert.ok(trace.every((row) => row.split(',').length === 3 + 2 * n))
+    assert.ok(trace.every((row) => row.split(',').length === 3 + (entry.combat.groups ? 4 : 2) * n))
+    if (entry.combat.groups) {
+      const roster = entry.combat.groups.flatMap((g, kind) => Array(g.count).fill(kind))
+      assert.equal(roster.length, n)
+      for (const row of trace) {
+        const data = row.split(',')
+        for (const [i, kind] of roster.entries()) {
+          const offset = 3 + 2 * (n + i)
+          assert.equal(Number(data[offset]), kind)
+          const phase = Number(data[offset + 1]),
+            last = entry.combat.groups[kind].phases.length - 1
+          assert.ok(phase >= 0 && phase <= last)
+          if (data[3 + 2 * i] === 'dead') assert.equal(phase, last)
+        }
+      }
+    }
     if (platform && entry.combat.required) assert.equal(Number(trace.at(-1).split(',')[1]), n)
     if (engine === 'unity') {
       const other = read('godot')

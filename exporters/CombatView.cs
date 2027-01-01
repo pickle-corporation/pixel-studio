@@ -21,7 +21,9 @@ void DrawBattle(Vector2 cam,Vector2 player,float seconds,float factor) {
     Color cyan=Tint(0x71eaff),red=Tint(0xff5348),ivory=Tint(0xfff3c4);
     foreach(var foe in battle.foes) {
         var p=foe.pos-cam;
-        var center=p-Vector2.up*(20*factor);
+        int size=foe.profile.boss?2:1;
+        var center=p-Vector2.up*(20*size*factor);
+        var accent=Tint(foe.phase==0?0xffbf54:foe.phase%2==1?0xe587ff:0xff583e);
         if(foe.hp<=0) {
             if(foe.flash>0)
                 for(int i=0;i<12;i++)
@@ -30,18 +32,46 @@ void DrawBattle(Vector2 cam,Vector2 player,float seconds,float factor) {
         }
         int pose=(int)(seconds*10)%4;
         if(foe.state=="windup") {
-            pose=foe.timer>cfg.windup*.5f?4:5;
+            pose=foe.timer>foe.tuning.windup*.5f?4:5;
             Flare(center,68*factor,Tint(0xff4014,.92f));
-            for(int i=0;i<6;i++) Spark(center+foe.aim*(i+1)*Min(cfg.reach,100)/6,3,i%2==1?ivory:red);
-        } else if(foe.state=="recover"&&foe.timer>cfg.recovery-9) {
+        } else if(foe.state=="recover"&&foe.timer>foe.tuning.recovery-9) {
             pose=6;
             p+=foe.aim*6;
         }
         if(foe.flash>0) pose=7;
+        if(foe.shift>0) {
+            pose=5;
+            Flare(center,128,accent);
+            for(int i=0;i<24;i++) {
+                float a=i*PI/12+.032f*foe.shift;
+                var spot=center+new Vector2(Cos(a),Sin(a))*(80-foe.shift*1.6f);
+                Spark(spot,5,Tint(0x471d42));
+                Spark(spot,3,i%3==0?ivory:accent);
+            }
+        }
         float sx=foe.aim.x<0?-factor:factor;
-        Paint(Image("enemy",pose%4,pose/4,64,56),p.x-32*sx,p.y-50*factor,64*sx,56*factor,foe.flash>3?Tint(0xff7366):Color.white);
-        Paint(Image(""),p.x-12,p.y-48*factor,24,4,Tint(0x211430));
-        Paint(Image(""),p.x-11,p.y-48*factor+1,Round(22f*foe.hp/cfg.enemyHp),2,pose==5?red:Tint(0xffb55e));
+        Paint(Image(foe.kind==0?"enemy":"enemy"+(foe.kind+1),pose%4,pose/4,64*size,56*size),p.x-32*sx*size,p.y-50*factor*size,64*sx*size,56*factor*size,foe.flash>3?Tint(0xff7366):Color.white);
+        if(foe.state=="windup") {
+            int burst=foe.tuning.burst;
+            for(int lane=0;lane<burst;lane++) {
+                float a=Atan2(foe.aim.y,foe.aim.x)+(lane-(burst-1)*.5f)*14*Deg2Rad;
+                var ray=new Vector2(Cos(a),Sin(a));
+                for(int i=0;i<7;i++) {
+                    var spot=p-Vector2.up*(19*factor)+ray*(i+1)*Min(foe.tuning.reach,100)/7;
+                    Spark(spot,4,Tint(0x50182f));
+                    Spark(spot,2,i%2==1?ivory:red);
+                }
+            }
+        }
+        int w=foe.profile.boss?78:22,h=foe.profile.boss?4:2;
+        float bx=Round(p.x-w*.5f),by=Max(8,Round(p.y-48*size*factor));
+        var dark=Tint(0x211430);
+        Paint(Image(""),bx-1,by-1,w+2,h+2,dark);
+        Paint(Image(""),bx,by,Round((float)w*foe.hp/foe.profile.enemyHp),h,foe.shift>0?ivory:accent);
+        for(int k=1;k<foe.profile.phases.Length;k++) {
+            int mark=foe.profile.phases[k].at*foe.profile.enemyHp/100;
+            Paint(Image(""),bx+Round((float)w*mark/foe.profile.enemyHp)-1,by-1,2,h+2,dark);
+        }
     }
     foreach(var shot in battle.shots) {
         var p=shot.pos-cam-Vector2.up*(19*factor);
@@ -74,5 +104,7 @@ void BattleHud(int width) {
 string CombatRow() {
     var row=$"{battle.hp},{battle.kills},{battle.shots.Count}";
     foreach(var foe in battle.foes) row+=","+foe.state+","+foe.hp;
+    if(battle.cfg.groups!=null && battle.cfg.groups.Length>0)
+        foreach(var foe in battle.foes) row+=","+foe.kind+","+foe.phase;
     return row;
 }

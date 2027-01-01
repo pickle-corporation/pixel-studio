@@ -108,6 +108,18 @@ test(
     const dir = mkdtempSync(join(tmpdir(), 'combat-'))
     t.after(() => rmSync(dir, { recursive: true, force: true }))
     const cfg = gameplay('Duel', true).combat
+    const mixed = gameplay('Duel', true, {
+      controller: 'platformer',
+      rules: [],
+      combat: {
+        power: 20,
+        cooldown: 6,
+        groups: [
+          { name: 'guards', count: 2 },
+          { name: 'crown', boss: true, enemyHp: 9, phases: [{}, {}, {}] },
+        ],
+      },
+    }).combat
     const code = readFileSync(new URL('../exporters/Combat.gd', import.meta.url), 'utf8')
     writeFileSync(join(dir, 'project.godot'), 'config_version=5\n')
     writeFileSync(
@@ -140,6 +152,23 @@ func _initialize():
     assert(turret.shots.size()==1)
     for i in 50: turret.step(Vector2(0,60),Vector2.RIGHT,false,false,clear)
     assert(turret.hp==cfg.hp and turret.shots.is_empty())
+    var mixed:=Combat.new(${JSON.stringify(mixed)})
+    mixed.add(Vector2(620,0))
+    mixed.add(Vector2(640,0))
+    mixed.add(Vector2(30,0))
+    var boss:=mixed.foes[2]
+    assert(mixed.foes[0].kind==0 and mixed.foes[1].kind==0 and boss.kind==1)
+    mixed.shoot(boss.pos,Vector2.LEFT,boss)
+    mixed.step(Vector2.ZERO,Vector2.RIGHT,true,false,clear)
+    assert(boss.hp==6 and boss.phase==1 and boss.shift==24 and mixed.shots.is_empty())
+    for i in 23: mixed.step(Vector2.ZERO,Vector2.RIGHT,true,false,clear)
+    assert(boss.hp==6 and boss.phase==1 and boss.shift==1)
+    mixed.step(Vector2.ZERO,Vector2.RIGHT,true,false,clear)
+    assert(boss.hp==3 and boss.phase==2 and boss.shift==24)
+    for i in 46: mixed.step(Vector2.ZERO,Vector2.RIGHT,false,false,clear)
+    assert(mixed.shots.size()==3 and mixed.shots[0].velocity.y*mixed.shots[2].velocity.y<0)
+    mixed.step(Vector2.ZERO,Vector2.RIGHT,true,false,clear)
+    assert(boss.hp==0 and mixed.kills==1 and mixed.shots.is_empty())
     print("combat checks passed")
     quit()
 `,
@@ -162,3 +191,103 @@ func _initialize():
     assert.match(out, /combat checks passed/)
   },
 )
+
+test('Separate enemy groups, weapon and boss phase count follow the brief', () => {
+  for (const prompt of [
+    'Combat contre deux patrouilleurs et trois archers, puis un boss à 3 phases.',
+    'A platformer with two patrolling guards and three archers. Defeat a boss in three phases.',
+    'Short platformer. Fight 2 patrols, 3 archers and a 3-phase boss.',
+  ]) {
+    const { gameplay: plan, jobs } = playPlan(prompt)
+    const { groups, count, weapon } = plan.combat
+    assert.equal(count, 6)
+    assert.equal(weapon, 'melee')
+    assert.deepEqual(
+      groups.map((g) => [g.count, g.boss, g.phases.length]),
+      [
+        [2, false, 1],
+        [3, false, 1],
+        [1, true, 3],
+      ],
+    )
+    assert.equal(groups[0].phases[0].behavior, 'patrol')
+    assert.equal(groups[1].phases[0].attack, 'ranged')
+    assert.deepEqual(
+      groups[2].phases.map((p) => [p.at, p.attack, p.burst]),
+      [
+        [100, 'melee', 1],
+        [67, 'ranged', 1],
+        [34, 'ranged', 3],
+      ],
+    )
+    assert.deepEqual(gameplay(prompt, plan.controller === 'platformer', plan), plan)
+    const enemies = jobs.filter((j) => j.id.startsWith('enemy'))
+    assert.deepEqual(
+      enemies.map((j) => j.id),
+      ['enemy', 'enemy2', 'enemy3'],
+    )
+    assert.equal(new Set(enemies.map((j) => j.key)).size, 3)
+    enemies.forEach((job, i) => assert.ok(job.request.prompt.includes(groups[i].name)))
+  }
+  assert.equal(playPlan('Un duel sans boss.').gameplay.combat.groups, undefined)
+  assert.equal(playPlan('A boss with three phases').gameplay.combat.groups[0].phases.length, 3)
+  assert.equal(playPlan('Un jardin sans boss.').gameplay.combat, undefined)
+  assert.equal(playPlan('Fight 3 guards with a sword and a shield.').gameplay.combat.groups, undefined)
+  assert.throws(() => playPlan('Fight a boss with 7 phases.'))
+})
+
+test('Reject unplayable thresholds, ambiguous sheets and unsupported moves', () => {
+  const configure = (groups) =>
+    gameplay('Temple', false, { controller: 'eight-way', rules: [], combat: { groups } }).combat
+  const g = { name: 'Light keeper', boss: true }
+  for (const groups of [
+    [],
+    [g, g],
+    [null],
+    [{ ...g, count: 12 }, { name: 'Swarm' }],
+    [{ ...g, phases: [] }],
+    [{ ...g, phases: [{ at: 99 }] }],
+    [{ ...g, phases: [{}, { at: 38 }, { at: 37 }] }],
+    [{ ...g, enemyHp: 1 }],
+    [{ ...g, phases: [{ attack: 'melee', burst: 2 }] }],
+    [{ ...g, phases: [{}, { burst: 6 }] }],
+    [{ ...g, phases: [{ code: 'untrusted' }] }],
+    [{ ...g, behavior: 'constructor' }],
+    [{ ...g, sight: 70, reach: 71 }],
+  ])
+    assert.throws(() => configure(groups))
+  const result = configure([
+    { ...g, phases: [{ behavior: 'patrol' }, { at: 45, attack: 'ranged', burst: 4, behavior: 'sentry' }] },
+  ])
+  assert.equal(result.groups[0].phases[1].burst, 4)
+})
+
+test('Phase instructions stay with one boss and never inflate the roster', () => {
+  const roster = (s) => playPlan(s).gameplay.combat
+  assert.equal(roster('Two enemies and a 3-phase boss.').count, 3)
+  assert.equal(roster('Un jeu de plateforme avec des archers, des gardes et un boss à 3 phases.').count, 3)
+  assert.equal(roster('Fight 2 guards and a boss with your bow.').weapon, 'ranged')
+  const follow = roster(
+    'A platformer with a boss. The boss has three phases. Phase 1: ranged. Phase 2 at 65%: melee. Phase 3 at 30%: 5 shots.',
+  )
+  assert.equal(follow.count, 1)
+  assert.deepEqual(
+    follow.groups[0].phases.map((p) => [p.at, p.attack, p.burst]),
+    [
+      [100, 'ranged', 1],
+      [65, 'melee', 1],
+      [30, 'ranged', 5],
+    ],
+  )
+  const inline = roster('Affronte un boss à trois phases : 1 mêlée, 2 tir, 3 salve.')
+  assert.equal(inline.count, 1)
+  assert.deepEqual(
+    inline.groups[0].phases.map((p) => [p.attack, p.burst]),
+    [
+      ['melee', 1],
+      ['ranged', 1],
+      ['ranged', 3],
+    ],
+  )
+  assert.equal(roster('Fight 2 archers and a boss in two phases, one melee and one ranged.').count, 3)
+})

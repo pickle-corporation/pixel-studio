@@ -1,3 +1,4 @@
+import { enemyId } from './art-requests.mjs'
 import { check } from './io.mjs'
 import { decodeImage, encodeRGBA } from './png.mjs'
 const { min, max, round, floor } = Math
@@ -147,8 +148,29 @@ export function projectedLand(bytes) {
   blit({ src, x: floor((w - width) / 2), y: floor((h - height) / 2), width, height }, out, 0, 0, 960, 540)
   return encodeRGBA(out)
 }
-export function enemySheet(bytes) {
-  return actorFrames(cells(bytes, 'enemy', 4, 2), 4, 2, 64, 56, 32, 50, 42, (i, j) => [4 * j + i, 0])
+export function exportEnemies(combat, generated, paths, read, texture) {
+  if (!combat) return
+  const files = Array.isArray(paths) ? paths : [paths]
+  const count = combat.groups?.length ?? 1
+  if (!generated) check(files.length === count, 'Expected one enemy sheet per group')
+  for (let i = 0; i < count; i++) {
+    const id = enemyId(i)
+    check(generated ? generated[id] : files[i], 'Combat requires an enemy sprite sheet for ' + id)
+    texture(id, enemySheet(generated ? generated[id] : read(files[i]), combat.groups?.[i].boss ? 2 : 1))
+  }
+}
+export function enemySheet(bytes, scale = 1) {
+  return actorFrames(
+    cells(bytes, 'enemy', 4, 2),
+    4,
+    2,
+    64 * scale,
+    56 * scale,
+    32 * scale,
+    50 * scale,
+    42 * scale,
+    (i, j) => [4 * j + i, 0],
+  )
 }
 export function profileSheet(bytes) {
   const frames = cells(bytes, 'poses', 4, 4)

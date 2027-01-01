@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { verifyPassage } from '../../core/passage/index.mjs'
 import { templates } from '../field/index.mjs'
-import { enemySheet } from '../../core/generated-art.mjs'
+import { exportEnemies } from '../../core/generated-art.mjs'
 import { resolvePlay, fieldEnemies } from './plan.mjs'
 import { actions, wardrobe, sheet } from './actor.mjs'
 import { brushes } from '../../core/brushes.mjs'
@@ -223,10 +223,7 @@ export function play(dest, prompt, file, saved, generated) {
     for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
     texture('mist', mistTexture())
     const cache = new Set()
-    if (motion.combat) {
-      check(generated?.enemy || enemy, 'Combat requires an enemy sprite sheet')
-      texture('enemy', enemySheet(generated?.enemy ?? read(enemy)))
-    }
+    exportEnemies(motion.combat, generated?.enemies, enemy, read, texture)
     const scenes = specs.map((s) => ({
       ...makeScene(s, read, texture, cache, specs, generated),
       ...fieldEnemies(motion.combat, s),

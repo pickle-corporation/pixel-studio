@@ -3,7 +3,8 @@ import path from 'node:path'
 import { createInterface } from 'node:readline'
 import { execFileSync } from 'node:child_process'
 import { check, json, hash } from '../core/io.mjs'
-import { artRequests, enemyJob } from '../core/art-requests.mjs'
+import { gameplay as validateGameplay } from '../core/gameplay.mjs'
+import { artRequests, enemyJobs } from '../core/art-requests.mjs'
 import { compassSheets, projectedLand, foreground } from '../core/generated-art.mjs'
 import { sideView } from './platform/plan.mjs'
 import { sideCast } from './platform/index.mjs'
@@ -45,12 +46,12 @@ export async function hostImages(jobs, gameplay, prompt) {
       const paths = JSON.parse(line)
       let rules
       if (gameplay && paths && Object.hasOwn(paths, 'gameplay')) {
-        rules = paths.gameplay
+        rules = validateGameplay(prompt, sideView(prompt), paths.gameplay)
         delete paths.gameplay
       }
       if (rules && gameplay) {
-        jobs = jobs.filter((j) => j.id !== 'enemy')
-        if (rules.combat) jobs.push(enemyJob(prompt))
+        jobs = jobs.filter((j) => !j.id.startsWith('enemy'))
+        if (rules.combat) jobs.push(...enemyJobs(prompt, rules.combat))
       }
       check(paths && Object.keys(paths).length === jobs.length, 'Incomplete image response')
       const files = await collect(jobs, ({ key, id }) => {
@@ -133,6 +134,6 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
     prompt,
     undefined,
     { landscape: 'landscape', field, near, leaves: false, gameplay: files.gameplay },
-    { sheets, landscape, plan, props, enemy: files.enemy },
+    { sheets, landscape, plan, props, enemies: files },
   )
 }
