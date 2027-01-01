@@ -1,4 +1,8 @@
 extends Node2D
+
+# MOTION
+var motion := Motion.new()
+
 # Positions are in logical pixels, with the origin at the ground contact.
 const STEP := 1.0/60
 var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://world.txt"))
@@ -15,11 +19,15 @@ var stride := 0.0
 var ground := 0
 var grace := 0
 var buffer := 0
+var variable_jump := false
 var checkpoint := 0
 var facing := 1
 var landing := 0
 var done := false
 var falls := 0
+var tokens: Array = world.tokens.map(func(index): return int(index))
+var taken := {}
+var puff := 0
 var capture := OS.get_environment("PIXEL_CAPTURE")
 
 func _ready():
@@ -48,11 +56,14 @@ func read_texture(key: String):
     textures[key] = load(path) if ResourceLoader.exists(path) else ImageTexture.create_from_image(Image.load_from_file(path))
 
 func reset(full: bool):
+    motion=Motion.new()
     if full:
+        taken.clear()
         checkpoint=0
         tick=0
         falls=0
         t=0
+    puff=0
     ground=checkpoint
     x=91 if checkpoint==0 else platforms[checkpoint].x+72
     y=platforms[checkpoint].y
@@ -71,7 +82,7 @@ func pos(i: int, time: float) -> Vector2:
     var wave := sin(time*p.hz)
     return Vector2(p.x+p.dx*wave,p.y+p.dy*wave)
 
-func advance(axis: float, pressed: bool, held: bool):
+func advance(axis: float, pressed: bool, held: bool, action: bool):
     var last:=t
     tick+=1
     t=tick*STEP
@@ -82,16 +93,19 @@ func advance(axis: float, pressed: bool, held: bool):
         x+=ride.x
         y+=ride.y
         grace=7
-    if buffer>0 and grace>0:
-        vy=-411.42857
+    motion.step(STEP,ground>=0,pressed and ground<0 and grace==0,action,held,axis!=0)
+    puff=12 if motion.lift>0 else maxi(0,puff-1)
+    if motion.lift>0 or (buffer>0 and grace>0):
+        variable_jump=motion.lift==0
+        vy=-motion.lift if motion.lift>0 else -411.42857
         ground=-1
         grace=0
         buffer=0
     grace=maxi(0,grace-1)
     buffer=maxi(0,buffer-1)
-    if not held and vy < -220: vy=-220
-    vx=move_toward(vx,axis*192,42 if ground>=0 else 28)
+    if variable_jump and not held and vy < -220: vy=-220
     if axis!=0: facing=1 if axis>0 else -1
+    vx=facing*motion.boost if motion.boost>0 else move_toward(vx,axis*192*motion.scale,42 if ground>=0 else 28)
     x=clampf(x+vx*STEP,22,world.span+488)
     stride=fposmod(stride+absf(vx)*STEP/44,1)
     if ground>=0:
@@ -99,7 +113,7 @@ func advance(axis: float, pressed: bool, held: bool):
         if x<left-4 or x>left+platforms[ground].w+4: ground=-1
     if ground<0:
         var before:=y
-        var next:=minf(468,vy+(1175.5102 if vy<-.01 else 2115.9184)*STEP)
+        var next:=minf(motion.limit,vy+(1175.5102 if vy<-.01 else 2115.9184)*STEP)
         y+=(vy+next)*STEP*.5
         vy=next
         for i in platforms.size():
@@ -115,14 +129,17 @@ func advance(axis: float, pressed: bool, held: bool):
     if y>268:
         falls+=1
         reset(false)
-    if ground==platforms.size()-1 and x>=world.goal-32: done=true
+    if ground>=0 and ground in tokens:
+        var w:float=platforms[ground].w
+        if absf(x-pos(ground,t).x-w/2)<=w*.4: taken[ground]=true
+    if ground==platforms.size()-1 and x>=world.goal-32 and taken.size()==world.tokens.size(): done=true
     camera=lerpf(camera,clampf(x-197,0,world.span),.115)
     queue_redraw()
 
 func _physics_process(_dt):
     if Input.is_key_pressed(KEY_R): reset(true)
     var axis:=int(Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_A))
-    advance(axis,Input.is_action_just_pressed("ui_accept"),Input.is_action_pressed("ui_accept"))
+    advance(axis,Input.is_action_just_pressed("ui_accept"),Input.is_action_pressed("ui_accept"),Input.is_key_pressed(KEY_X))
 
 func tile(key:String,u:float,v:float,w:float,h:float,col:=Color.WHITE):
     draw_texture_rect(textures[key],Rect2(roundf(u),roundf(v),w,h),false,col)
@@ -185,6 +202,13 @@ func _draw():
         var u:=roundf(q.x-cam)
         var v:=roundf(q.y)
         if u>520 or u+p.w< -10: continue
+        if i in tokens and not taken.has(i):
+            var cx:float=roundf(u+p.w/2)
+            var cy:=v-24+roundf(3*sin(t*4+i))
+            glow(cx,cy,44,44,.95)
+            draw_rect(Rect2(cx-4,cy-2,9,5),Color("ffb854"))
+            draw_rect(Rect2(cx-2,cy-4,5,9),Color("ffdf76"))
+            draw_rect(Rect2(cx-2,cy-2,4,4),Color("fff9d6"))
         if p.hz and world.chains.size():
             for d in [10,p.w-10]:
                 chain(u+d,v+2,7,0,Color.WHITE)
@@ -207,6 +231,10 @@ func _draw():
     var v:=roundf(y)
     if ground>=0: tile("glow",u-29,v-4,56,10,Color(.14,.02,.1,.97))
     glow(u-7*facing,v-11,89,60,.46+.12*sin(t*11))
+    if puff>0:
+        var age:float=12-puff
+        for j in 9:
+            draw_rect(Rect2(roundf(u+sin(j*3.1)*(6+age)),v+age*(2+j%3),4,3),Color(1,.95,.85,puff/12.0))
     var row:=0
     var col:=tick/5%16
     if ground<0:
@@ -236,15 +264,32 @@ func _draw():
         var fade:=smoothstep(12,66,absf(hook-tan(theta)*(v-4)-u))
         if world.chains.size(): chain(hook,91+i%2*52,23,theta,Color(.34,.27,.39,.09+.91*fade))
     tile("vignette",0,0,512,288,Color(.095,.05,.18,.64))
+    for i in world.tokens.size():
+        draw_rect(Rect2(491-i*10,11,9,9),Color("191632",.83))
+        draw_rect(Rect2(493-i*10,13,5,5),Color("ffdb83") if i<taken.size() else Color("534665"))
+    if motion.meter>=0:
+        draw_rect(Rect2(11,11,45,7),Color("191632",.83))
+        for i in 6:
+            draw_rect(Rect2(13+7*i,13,6,3),Color("ffdb83") if i<roundi(motion.meter*6) else Color("534665"))
 
 func record():
     DirAccess.make_dir_recursive_absolute(capture)
+    var abilities:=OS.get_environment("PIXEL_ABILITIES")=="1"
+    if abilities:
+        var probe:=FileAccess.open(capture+"/ability.csv",FileAccess.WRITE)
+        for i in 100:
+            advance(1 if i>=40 and i<=46 else 0,i==0 or i==17 or i==28,i<40,i>=40 and i<=56)
+            probe.store_line("%s,%s,%s,%s,%s,%s,%s,%s"%[i,x,y,ground,motion.lift,motion.boost,motion.meter,vy])
+        probe.close()
+        reset(true)
     var records:=FileAccess.open(capture+"/positions.csv",FileAccess.WRITE)
-    for i in maxi(720,ceili(world.goal/3.2)+110):
+    var start:=80 if abilities else 40
+    for i in maxi(720,ceili(world.goal/3.2)+70+start):
         var jump:=false
         if ground>=0 and ground<platforms.size()-1:
-            jump=pos(ground,t).x+platforms[ground].w-x<13
-        advance(1 if i>=40 and x<world.goal-6 else 0,jump,true)
+            jump=roundf(pos(ground,t).x+platforms[ground].w-x)<13
+        if abilities and (i==0 or i==17): jump=true
+        advance(1 if i>=start and x<world.goal-6 else 0,jump,jump or vy<0,abilities and i==40)
         records.store_line("%s,%s,%s,%s,%s"%[tick,x,y,ground,falls])
         if i%2==0 and OS.get_environment("PIXEL_LOG")!="1":
             await RenderingServer.frame_post_draw

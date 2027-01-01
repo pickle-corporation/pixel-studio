@@ -1,3 +1,4 @@
+import { gameplay } from '../../core/gameplay.mjs'
 import { sideView } from '../platform/plan.mjs'
 import { exportPlatform } from '../platform/index.mjs'
 import fs from 'node:fs'
@@ -185,7 +186,9 @@ export function play(dest, prompt, file, saved, generated) {
   check(!fs.existsSync(dest), 'Use a fresh destination')
   const input = saved ?? (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : {})
   if (!saved && sideView(prompt)) return exportPlatform(dest, prompt, file, input, generated)
-  const entries = input.scenes ?? [input]
+  const { gameplay: custom, ...world } = input
+  const motion = gameplay(prompt, false, custom)
+  const entries = world.scenes ?? [world]
   check(Array.isArray(entries) && entries.length, 'No scenes')
   const specs = entries.map(({ prompt: story = prompt, ...options }) =>
     resolvePlay(story, options, !!generated),
@@ -213,8 +216,9 @@ export function play(dest, prompt, file, saved, generated) {
   }
   fs.mkdirSync(dest)
   try {
-    templates(save)
-    if (generated) save('', 'plan.json', json(generated.plan))
+    templates(save, motion)
+    save('', 'gameplay.json', json(motion))
+    if (generated) save('', 'plan.json', json({ ...generated.plan, gameplay: motion }))
     for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
     texture('mist', mistTexture())
     const cache = new Set()

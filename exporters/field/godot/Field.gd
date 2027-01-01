@@ -1,5 +1,8 @@
 extends Node2D
 
+# MOTION
+var motion: Motion
+
 const PROJECTION := Vector2(1.0, 0.405)
 const CELLS := {"cast": Vector2(128, 128), "rowan": Vector2(80, 96), "knight": Vector2(208, 152), "bike": Vector2(336, 208)}
 const PIVOTS := {"cast": Vector2(64, 112), "rowan": Vector2(40, 80), "knight": Vector2(104, 120), "bike": Vector2(168, 190)}
@@ -51,6 +54,7 @@ func _ready():
         await record()
 
 func select_scene(number: int):
+    motion = Motion.new()
     index = posmod(number, scenes.size())
     scene = scenes[index]
     get_window().title = scene.title + "    ·    Tab   Next scene    ·    Shift   Run / Boost    ·    R   Reset"
@@ -172,10 +176,12 @@ func walk(axis: Vector2, running: bool, dt: float):
         gait = 2 if running else 1
     var pace: float = depth() if scene.perspective else scene.pace
     var stride := (78.0 if gait == 2 else 52.0) * pace
-    var rate := stride / (0.64 if gait == 2 else 1.12)
+    var rate := stride * motion.scale / (0.64 if gait == 2 else 1.12)
     var ramp := 0.08 if axis == Vector2.ZERO else 0.12
     var dv := velocity.move_toward(axis * rate, dt * rate / ramp) - velocity
     var step := (velocity + dv * 0.5) * dt
+    if motion.boost > 0:
+        step = axis * motion.boost * dt
     velocity += dv
     if not available(actor + step * PROJECTION):
         if step.x and available(actor + Vector2(step.x, 0)):
@@ -213,12 +219,13 @@ func ride(axis: Vector2, boost: bool, dt: float):
         pose = 1 if axis.x < 0 else (2 if boost or axis.x > 0 else 0)
     phase = fposmod(phase + dt * 2 * clampf(speed/780, 0.15, 1.5), 1.0)
 
-func advance(axis: Vector2, running: bool, dt: float):
+func advance(axis: Vector2, running: bool, dt: float, action: bool):
     t += dt
     if scene.subject == "bike":
         ride(axis, running, dt)
     else:
-        var n := ceili(dt*125*maxf(1, depth()))
+        motion.step(dt, true, false, action, false, axis != Vector2.ZERO)
+        var n := ceili(dt*maxf(125*maxf(1, depth()), motion.boost*0.5))
         for i in n:
             walk(axis.normalized(), running, dt/n)
         while wakes and t - wakes.front().start > 1.14:
@@ -267,7 +274,7 @@ func _physics_process(dt: float):
         pressed(KEY_DOWN, KEY_S) - pressed(KEY_UP, KEY_W))
     if axis == Vector2.ZERO and steering.length() > 0.12:
         axis = steering.limit_length()
-    advance(axis, Input.is_key_pressed(KEY_SHIFT) or steering.length() > 1, dt)
+    advance(axis, Input.is_key_pressed(KEY_SHIFT) or steering.length() > 1, dt, Input.is_key_pressed(KEY_X))
 
 func brush(key: String, p: Vector2, size: Vector2, color: Color, amount: float):
     if amount > 0:
@@ -652,6 +659,7 @@ func _draw():
 
 func record():
     DirAccess.make_dir_recursive_absolute(capture)
+    var abilities := OS.get_environment("PIXEL_ABILITIES") == "1"
     for i in scenes.size():
         if i != 0:
             select_scene(i)
@@ -660,7 +668,7 @@ func record():
         for suffix in ["idle","move"]:
             if suffix == "move":
                 for step in 36:
-                    advance(Vector2.DOWN if scene.subject == "bike" else Vector2.RIGHT, true, 1.0/60)
+                    advance(Vector2.DOWN if scene.subject == "bike" else Vector2.RIGHT, true, 1.0/60, abilities and step < 10)
             await RenderingServer.frame_post_draw
             var image := get_viewport().get_texture().get_image()
             if image.save_png(prefix+"-"+suffix+".png") != OK:

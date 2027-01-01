@@ -1,3 +1,4 @@
+import { gameplay } from '../../core/gameplay.mjs'
 import { check, hash } from '../../core/io.mjs'
 import { artRequests, depthOptions } from '../../core/art-requests.mjs'
 const fold = (p) => p.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -7,14 +8,17 @@ export const sideView = (p) =>
     (/\b(?:side[ -]?scroll(?:ing|er)|vue de cote|side[ -]?view)\b/.test(fold(p)) &&
       /plate[ -]?forme|platform|saut|jump/.test(fold(p))))
 
-export function platformPlan(prompt) {
+export function platformPlan(prompt, rules) {
   check(prompt.trim() && prompt.length <= 4000, 'Expected a platform prompt')
   const s = fold(prompt)
   const positive = s.replace(/\b(?:sans|without|no)\b[^,.;]*(?=[,.;]|$)/g, '')
+  const motion = gameplay(prompt, true, rules)
+  const length = /\b(court|short|courte)\b/.test(positive) ? 7 : /\b(long|longue)\b/.test(positive) ? 15 : 11
   const snowy = /enneig|neige|glaci|snow|arctic|frozen|blizzard/.test(positive)
   return {
     prompt,
     layout: 'platformer',
+    gameplay: motion,
     land: null,
     actor: null,
     jobs: artRequests(prompt, 'platformer'),
@@ -28,7 +32,7 @@ export function platformPlan(prompt) {
       /plate[ -]?formes? (?:mobile|mouvant|oscill)|moving platforms?|mobile platforms?|ascenseurs?|lifts?/.test(
         positive,
       ),
-    count: /\b(court|short|courte)\b/.test(positive) ? 7 : /\b(long|longue)\b/.test(positive) ? 15 : 11,
+    count: [7, 11, 15].find((n) => n >= length && n - 2 >= (motion.collect ?? 0)),
     ...depthOptions(prompt),
   }
 }

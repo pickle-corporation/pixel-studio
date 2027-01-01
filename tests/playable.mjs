@@ -32,7 +32,8 @@ const tools = {
   ],
 }
 mkdirSync(output)
-const report = {}
+const report = {},
+  probes = {}
 for (const [engine, [program, ...args]] of Object.entries(tools)) {
   const dir = join(output, engine)
   mkdirSync(dir)
@@ -58,6 +59,15 @@ for (const [engine, [program, ...args]] of Object.entries(tools)) {
       const frames = ['0000', '0090'].map((n) => decodeImage(readFileSync(join(dir, n + '.png')), n))
       assert.ok(frames.every((f) => f.width === 512 && f.height === 288))
       assert.ok(!frames[0].pixels.equals(frames[1].pixels))
+    }
+    if (process.env.PIXEL_ABILITIES === '1') {
+      const ticks = readFileSync(join(dir, 'ability.csv'), 'utf8')
+        .trim()
+        .split('\n')
+        .map((line) => line.split(',').map(Number))
+      assert.equal(ticks.length, 100)
+      assert.ok(ticks.every((row) => row.length === 8 && row.every(Number.isFinite)))
+      probes[engine] = ticks
     }
     report[engine] = rows
     continue
@@ -85,6 +95,13 @@ for (const [engine, [program, ...args]] of Object.entries(tools)) {
   console.log(engine, Object.keys(results).length, 'playable scenes')
 }
 if (platform) {
+  if (probes.godot) {
+    const peak = Math.max(
+      ...probes.godot.flatMap((row, i) => row.map((v, j) => Math.abs(probes.unity[i][j] - v))),
+    )
+    assert.ok(peak < 0.01, 'Ability probe divergence ' + peak)
+    console.log('100 ability samples, peak difference', peak)
+  }
   assert.equal(report.godot.length, report.unity.length)
   const delta = report.godot.map((a, i) => {
     const b = report.unity[i]

@@ -1,3 +1,4 @@
+import { controller } from '../motion.mjs'
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { fieldFiles } from './atlas.mjs'
@@ -13,18 +14,18 @@ const template = (name) => readFileSync(new URL(name, import.meta.url))
 const unityRoot = 'Unity/Assets/PixelStudio'
 const res = unityRoot + '/Resources/Crossing'
 
-export function templates(save) {
+export function templates(save, plan = { rules: [] }, scripts) {
+  function asset(dir, file) {
+    const script = file === 'Crossing.cs' || file === 'Field.gd'
+    const bytes = script && scripts ? scripts(file) : template(dir + '/' + file)
+    return controller(file, bytes, plan)
+  }
   save(res, 'Tree.shader', template('unity/Tree.shader'))
-  for (const file of ['project.godot', 'Field.tscn', 'Field.gd'])
-    save('Godot', file, template('godot/' + file))
+  for (const file of ['project.godot', 'Field.tscn', 'Field.gd']) save('Godot', file, asset('godot', file))
   for (const file of ['Crossing.cs', 'Crossing.cs.meta', 'Crossing.unity', 'Crossing.unity.meta'])
-    save(unityRoot, file, template('unity/' + file))
+    save(unityRoot, file, asset('unity', file))
   save('Unity/ProjectSettings', 'ProjectVersion.txt', 'm_EditorVersion: 6000.7.1f1\n')
-  save(
-    'Unity/ProjectSettings',
-    'EditorBuildSettings.asset',
-    template('unity/EditorBuildSettings.asset'),
-  )
+  save('Unity/ProjectSettings', 'EditorBuildSettings.asset', template('unity/EditorBuildSettings.asset'))
   save(
     'Unity/Packages',
     'manifest.json',

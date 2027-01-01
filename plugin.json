@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pixel-studio",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Create pixel art, animate characters and build playable scenes for the web, Godot and Unity. Export PNG, JSON and Aseprite files.",
   "extensions": {
     "com.openai": {
@@ -9,7 +9,7 @@
         "displayName": "Pixel Studio",
         "shortDescription": "2D and 2.5D game art",
         "longDescription": "Create pixel art, animate characters and build playable scenes for the web, Godot and Unity. Export PNG, JSON and Aseprite files.",
-        "developerName": "craft-man",
+        "developerName": "pickle-corporation",
         "category": "Productivity",
         "defaultPrompt": [
           "Open the Pixel Studio gallery.",

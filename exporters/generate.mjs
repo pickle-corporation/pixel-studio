@@ -26,7 +26,7 @@ export async function collect(jobs, render) {
   return sources
 }
 
-export async function hostImages(jobs) {
+export async function hostImages(jobs, gameplay) {
   const program = process.env.PIXEL_STUDIO_IMAGEGEN
   if (program) {
     check(path.isAbsolute(program), 'Use an absolute image provider executable path')
@@ -40,11 +40,16 @@ export async function hostImages(jobs) {
   }
   const lines = createInterface({ input: process.stdin, terminal: false })
   try {
-    console.log(json({ type: 'pixel-studio.imagegen', jobs }))
+    console.log(json({ type: 'pixel-studio.imagegen', jobs, gameplay }))
     for await (const line of lines) {
       const paths = JSON.parse(line)
+      let rules
+      if (gameplay && paths && Object.hasOwn(paths, 'gameplay')) {
+        rules = paths.gameplay
+        delete paths.gameplay
+      }
       check(paths && Object.keys(paths).length === jobs.length, 'Incomplete image response')
-      return await collect(jobs, ({ key, id }) => {
+      const files = await collect(jobs, ({ key, id }) => {
         const file = paths[key]
         check(
           typeof file === 'string' && path.isAbsolute(file) && path.extname(file).toLowerCase() === '.png',
@@ -54,6 +59,7 @@ export async function hostImages(jobs) {
         check(stat.isFile() && stat.size <= 64000000, 'Invalid image: ' + id)
         return fs.readFileSync(file)
       })
+      return rules === undefined ? files : { ...files, gameplay: rules }
     }
     throw Error('ImageGen host required. Open pixel-scene in Codex or configure PIXEL_STUDIO_IMAGEGEN.')
   } finally {
@@ -67,7 +73,7 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
   if (id !== undefined) check(/^[a-z][a-z0-9_-]{0,62}$/.test(id), 'Invalid character ID')
   const side = sideView(prompt)
   const plan = id ? { prompt, jobs: artRequests(prompt, side ? 'profile' : 'character') } : playPlan(prompt)
-  const files = await images(plan.jobs)
+  const files = await images(plan.jobs, plan.gameplay)
   if (side)
     return id ? sideCast(dest, id, prompt, null, files) : play(dest, prompt, undefined, undefined, files)
   const sheets = compassSheets(files)
@@ -121,7 +127,7 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
     dest,
     prompt,
     undefined,
-    { landscape: 'landscape', field, near, leaves: false },
+    { landscape: 'landscape', field, near, leaves: false, gameplay: files.gameplay },
     { sheets, landscape, plan, props },
   )
 }

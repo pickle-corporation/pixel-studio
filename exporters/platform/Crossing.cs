@@ -6,6 +6,8 @@ using static UnityEngine.Mathf;
 
 namespace PixelStudio {
 public sealed class Crossing : MonoBehaviour {
+    // MOTION
+    Motion motion;
     [Serializable] public class Part {
         public float x, y, w, hz, dx, dy, offset;
         public Vector2 At(float time) => new Vector2(x,y)+new Vector2(dx,dy)*Sin(time*hz);
@@ -18,6 +20,7 @@ public sealed class Crossing : MonoBehaviour {
         public Part[] platforms, chains, falls, gears;
         public Layer[] back, front;
         public int checkpoint, span, goal, backWidth;
+        public int[] tokens;
         public bool hot, snow, parallax;
     }
     World world;
@@ -25,7 +28,9 @@ public sealed class Crossing : MonoBehaviour {
     const float Step=1f/60f;
     float x,y,vx,vy,cam,t,stride;
     int tick, ground, grace, buffer, checkpoint, facing, landing, falls;
-    bool done, pressed;
+    bool done, pressed, variableJump, actionPressed;
+    int puff;
+    readonly HashSet<int> taken=new HashSet<int>();
     int cursor;
     readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
     readonly Dictionary<(string, int, int, int, int), Sprite> sprites = new Dictionary<(string, int, int, int, int), Sprite>();
@@ -86,19 +91,22 @@ public sealed class Crossing : MonoBehaviour {
         Draw();
     }
     void Restart(bool full) {
-        if(full) { checkpoint=tick=falls=0; t=0; }
+        motion=new Motion();
+        puff=0;
+        if(full) { taken.Clear(); checkpoint=tick=falls=0; t=0; }
         ground=checkpoint;
         x=checkpoint==0?91:platforms[checkpoint].x+72;
         y=platforms[checkpoint].y;
         vx=vy=stride=0;
         landing=buffer=grace=0;
         facing=1;
-        done=pressed=false;
+        done=pressed=actionPressed=false;
         cam=Max(0,x-185);
     }
     void Update() {
         if(Input.GetKeyDown(KeyCode.R)) Restart(true);
         pressed|=Input.GetKeyDown(KeyCode.Space);
+        actionPressed|=Input.GetKeyDown(KeyCode.X);
         float ratio=Screen.width*9f/(Screen.height*16);
         view.rect=ratio>=1?new Rect((1-1/ratio)*.5f,0,1/ratio,1):new Rect(0,(1-ratio)*.5f,1,ratio);
         Draw();
@@ -106,10 +114,10 @@ public sealed class Crossing : MonoBehaviour {
     void FixedUpdate() {
         int right=Input.GetKey(KeyCode.RightArrow)||Input.GetKey(KeyCode.D)?1:0;
         int left=Input.GetKey(KeyCode.LeftArrow)||Input.GetKey(KeyCode.Q)||Input.GetKey(KeyCode.A)?1:0;
-        Advance(right-left,pressed,Input.GetKey(KeyCode.Space));
-        pressed=false;
+        Advance(right-left,pressed,Input.GetKey(KeyCode.Space),actionPressed||Input.GetKey(KeyCode.X));
+        actionPressed=pressed=false;
     }
-    void Advance(int axis,bool jump,bool held) {
+    void Advance(int axis,bool jump,bool held,bool action) {
         float last=t;
         t=++tick*Step;
         landing=Max(0,landing-1);
@@ -118,13 +126,17 @@ public sealed class Crossing : MonoBehaviour {
             var ride=platforms[ground].At(t)-platforms[ground].At(last);
             x+=ride.x; y+=ride.y; grace=7;
         }
-        if(buffer>0 && grace>0) {
-            vy=-411.42857f; ground=-1; grace=buffer=0;
+        motion.step(Step,ground>=0,jump && ground<0 && grace==0,action,held,axis!=0);
+        puff=motion.lift>0?12:Max(0,puff-1);
+        if(motion.lift>0 || (buffer>0 && grace>0)) {
+            variableJump=motion.lift==0;
+            vy=motion.lift>0?-motion.lift:-411.42857f;
+            ground=-1; grace=buffer=0;
         }
         grace=Max(0,grace-1); buffer=Max(0,buffer-1);
-        if(!held && vy< -220) vy=-220;
-        vx=MoveTowards(vx,axis*192,ground>=0?42:28);
+        if(variableJump && !held && vy< -220) vy=-220;
         if(axis!=0) facing=axis;
+        vx=motion.boost>0?facing*motion.boost:MoveTowards(vx,axis*192*motion.scale,ground>=0?42:28);
         x=Clamp(x+vx*Step,22,world.span+488);
         stride=Repeat(stride+Abs(vx)*Step/44,1);
         if(ground>=0) {
@@ -133,7 +145,7 @@ public sealed class Crossing : MonoBehaviour {
         }
         if(ground<0) {
             float before=y;
-            float next=Min(468,vy+(vy<-.01f?1175.5102f:2115.9184f)*Step);
+            float next=Min(motion.limit,vy+(vy<-.01f?1175.5102f:2115.9184f)*Step);
             y+=(vy+next)*Step*.5f;
             vy=next;
             for(int i=0;i<platforms.Length;i++) {
@@ -148,7 +160,11 @@ public sealed class Crossing : MonoBehaviour {
             }
         }
         if(y>268) { falls++; Restart(false); }
-        if(ground==platforms.Length-1 && x>=world.goal-32) done=true;
+        if(ground>=0 && Array.IndexOf(world.tokens,ground)>=0) {
+            var p=platforms[ground];
+            if(Abs(x-p.At(t).x-p.w/2)<=p.w*.4f) taken.Add(ground);
+        }
+        if(ground==platforms.Length-1 && x>=world.goal-32 && taken.Count==world.tokens.Length) done=true;
         cam=Lerp(cam,Clamp(x-197,0,world.span),.115f);
     }
     void Glow(float u,float v,float w,float h,float a) =>
@@ -207,6 +223,13 @@ public sealed class Crossing : MonoBehaviour {
             var q=p.At(t);
             float u=Round(q.x-c),v=Round(q.y);
             if(u>520||u+p.w< -10) continue;
+            if(Array.IndexOf(world.tokens,i)>=0&&!taken.Contains(i)) {
+                float cx=Round(u+p.w/2),cy=v-24+Round(3*Sin(t*4+i));
+                Glow(cx,cy,44,44,.95f);
+                Paint(Image(""),cx-4,cy-2,9,5,Tint(0xffb854));
+                Paint(Image(""),cx-2,cy-4,5,9,Tint(0xffdf76));
+                Paint(Image(""),cx-2,cy-2,4,4,Tint(0xfff9d6));
+            }
             if(p.hz!=0&&world.chains.Length>0) {
                 Chain(u+10,v+2,7,0,Color.white); Chain(u+p.w-10,v+2,7,0,Color.white);
             } else if(i==world.checkpoint||i==platforms.Length-1) {
@@ -232,6 +255,10 @@ public sealed class Crossing : MonoBehaviour {
         float sx=Round(x-c),sy=Round(y);
         if(ground>=0) Paint(Image("glow"),sx-29,sy-4,56,10,Tint(0x24051a,.97f));
         Glow(sx-7*facing,sy-11,89,60,.46f+.12f*Sin(t*11));
+        if(puff>0) {
+            float age=12-puff;
+            for(int j=0;j<9;j++) Paint(Image(""),sx+Sin(j*3.1f)*(6+age),sy+age*(2+j%3),4,3,Tint(0xfff2d9,puff/12f));
+        }
         int row=0,col=tick/5%16;
         if(ground<0) { row=vy< -120?2:vy>120?4:3; col=tick/2%16; }
         else if(landing>=3) { row=5; col=(6-landing)*4; }
@@ -254,6 +281,14 @@ public sealed class Crossing : MonoBehaviour {
             if(world.chains.Length>0) Chain(hook,91+i%2*52,23,theta,Tint(0x574563,.09f+.91f*fade));
         }
         Paint(Image("vignette"),0,0,512,288,Tint(0x180d2e,.64f));
+        for(int i=0;i<world.tokens.Length;i++) {
+            Paint(Image(""),491-i*10,11,9,9,Tint(0x191632,.83f));
+            Paint(Image(""),493-i*10,13,5,5,Tint(i<taken.Count?0xffdb83:0x534665));
+        }
+        if(motion.meter>=0) {
+            Paint(Image(""),11,11,45,7,Tint(0x191632,.83f));
+            for(int i=0;i<6;i++) Paint(Image(""),13+7*i,13,6,3,Tint(i<RoundToInt(motion.meter*6)?0xffdb83:0x534665));
+        }
         while(cursor<pool.Count) pool[cursor++].enabled=false;
     }
 #if UNITY_EDITOR
@@ -268,14 +303,26 @@ public sealed class Crossing : MonoBehaviour {
         game.view.targetTexture=target;
         game.view.aspect=16f/9;
         var image=new Texture2D(512,288,TextureFormat.RGBA32,false);
+        bool abilities=Environment.GetEnvironmentVariable("PIXEL_ABILITIES")=="1";
+        if(abilities) {
+            using var probe=new StreamWriter(Path.Combine(folder,"ability.csv"));
+            for(int i=0;i<100;i++) {
+                game.Advance(i>=40&&i<=46?1:0,i==0||i==17||i==28,i<40,i>=40&&i<=56);
+                var m=game.motion;
+                probe.WriteLine(FormattableString.Invariant($"{i},{game.x},{game.y},{game.ground},{m.lift},{m.boost},{m.meter},{game.vy}"));
+            }
+            game.Restart(true);
+        }
         using var log=new StreamWriter(Path.Combine(folder,"positions.csv"));
-        for(int i=0;i<Max(720,CeilToInt(game.world.goal/3.2f)+110);i++) {
+        int start=abilities?80:40;
+        for(int i=0;i<Max(720,CeilToInt(game.world.goal/3.2f)+70+start);i++) {
             bool jump=false;
             if(game.ground>=0 && game.ground<game.platforms.Length-1) {
                 var p=game.platforms[game.ground];
-                jump=p.At(game.t).x+p.w-game.x<13;
+                jump=Round(p.At(game.t).x+p.w-game.x)<13;
             }
-            game.Advance(i>=40&&game.x<game.world.goal-6?1:0,jump,true);
+            if(abilities&&(i==0||i==17)) jump=true;
+            game.Advance(i>=start&&game.x<game.world.goal-6?1:0,jump,jump||game.vy<0,abilities&&i==40);
             log.WriteLine(FormattableString.Invariant($"{game.tick},{game.x},{game.y},{game.ground},{game.falls}"));
             if(i%2!=0||Environment.GetEnvironmentVariable("PIXEL_LOG")=="1") continue;
             game.Draw();

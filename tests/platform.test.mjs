@@ -187,7 +187,15 @@ test('Host responses are bound to exact jobs and no failed render leaves a parti
     collect(playPlan(prompt).jobs, () => Buffer.alloc(1)),
     /Duplicate/,
   )
+  paths.gameplay = {
+    controller: 'platformer',
+    rules: [{ trigger: 'press', when: 'air', charges: 2, duration: 0.1, effects: { lift: 274, boost: 319 } }],
+    collect: 3,
+  }
   run(unfamiliar)
+  assert.deepEqual(JSON.parse(read(out, 'gameplay.json')), paths.gameplay)
+  assert.deepEqual(JSON.parse(read(out, 'plan.json')).gameplay, paths.gameplay)
+  assert.deepEqual(world(out).tokens, [1, 3, 5])
   assert.equal(world(out).platforms.length, 7)
   assert.ok(world(out).platforms.every((p) => !p.hz))
   const file = join(dir, 'world.json')
@@ -237,6 +245,7 @@ test('Procedural jumps fit the flight envelope even at opposite extremes of trav
 for (const [id, story] of [
   ['forge', prompt],
   ['snow', snow],
+  ['air', unfamiliar + ' Double jump, dash and collect 3 lights.'],
 ])
   test('Godot plays every jump at 60 Hz: ' + id, { skip: !process.env.PIXEL_GODOT }, async (t) => {
     const dir = scratch(t),
@@ -252,9 +261,33 @@ for (const [id, story] of [
         '--log-file',
         join(dir, 'engine.log'),
       ],
-      { env: { ...process.env, PIXEL_CAPTURE: dir, PIXEL_LOG: '1' }, encoding: 'utf8', timeout: 30000 },
+      {
+        env: {
+          ...process.env,
+          PIXEL_CAPTURE: dir,
+          PIXEL_LOG: '1',
+          PIXEL_ABILITIES: id === 'air' ? '1' : '0',
+        },
+        encoding: 'utf8',
+        timeout: 30000,
+      },
     )
     assert.match(output, /END .* 0 true/)
+    if (id === 'air') {
+      const frames = read(dir, 'ability.csv')
+        .toString()
+        .trim()
+        .split('\n')
+        .map((l) => l.split(',').map(Number))
+      assert.equal(frames[17][4], 345)
+      assert.ok(frames[17][7] < frames[16][7])
+      assert.equal(frames[28][4], 0)
+      assert.equal(frames[28][6], 0)
+      assert.equal(frames[40][5], 396)
+      assert.ok(frames[41][1] - frames[40][1] > 6)
+      assert.equal(frames[53][5], 0)
+      assert.equal(frames.at(-1)[6], 1)
+    }
     const rows = read(dir, 'positions.csv')
       .toString()
       .trim()

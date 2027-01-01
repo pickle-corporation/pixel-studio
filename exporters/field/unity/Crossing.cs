@@ -6,6 +6,10 @@ using static UnityEngine.Mathf;
 
 namespace PixelStudio {
     public sealed class Crossing : MonoBehaviour {
+        // MOTION
+        Motion motion;
+        float remainder;
+        bool actionPending;
         [Serializable] public class Wall {
             public Vector2[] points;
             public bool Blocks(Vector2 p) {
@@ -160,6 +164,9 @@ namespace PixelStudio {
         }
 
         void Select(int slot) {
+            motion = new Motion();
+            remainder = 0;
+            actionPending = false;
             field = book.scenes[index = slot % book.scenes.Length];
             effects.Clear();
             marks.Clear();
@@ -196,14 +203,23 @@ namespace PixelStudio {
             if (Input.GetKeyDown(KeyCode.R)) Select(index);
             int x = Held(KeyCode.RightArrow, KeyCode.D) - Held(KeyCode.LeftArrow, KeyCode.A, KeyCode.Q);
             int y = Held(KeyCode.DownArrow, KeyCode.S) - Held(KeyCode.UpArrow, KeyCode.W, KeyCode.Z);
-            Advance(new Vector2(x, y), Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift), Min(Time.deltaTime, .05f));
+            Advance(new Vector2(x, y), Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift), Min(Time.deltaTime, .05f), Input.GetKey(KeyCode.X) || Input.GetKeyDown(KeyCode.X));
             Draw();
         }
         Vector2 CameraTarget() => new Vector2(
             Clamp(position.x + velocity.x * .32f - field.vw / 2, 0, field.width - field.vw),
             Clamp(position.y + velocity.y * .08f - 38 - field.vh / 2, 0, field.height - field.vh));
-        public void Advance(Vector2 input, bool run, float dt) {
-            if (dt <= 0) return;
+        public void Advance(Vector2 input, bool run, float dt, bool action = false) {
+            const float step = 1f / 60;
+            actionPending |= action;
+            remainder += dt;
+            while (remainder >= step) {
+                Tick(input, run, step, actionPending || action);
+                actionPending = false;
+                remainder -= step;
+            }
+        }
+        void Tick(Vector2 input, bool run, float dt, bool action) {
             time += dt;
             if (Riding) {
                 float target = input.x < 0 ? 0 : run ? 1230 : input.x > 0 ? 1060 : 780;
@@ -221,19 +237,21 @@ namespace PixelStudio {
                 if (m.water && m.age > 1) marks.RemoveAt(i); else marks[i] = m;
             }
             bool moving = input.sqrMagnitude > 0;
+            motion.step(dt, true, false, action, false, moving);
             int next = moving ? (run ? 2 : 1) : gait;
             float pace = field.perspective ? Scale : field.pace;
             float stride = (next == 2 ? 78 : 52) * pace;
-            float rate = stride / (next == 2 ? .64f : 1.12f);
+            float rate = stride * motion.scale / (next == 2 ? .64f : 1.12f);
             var targetV = input.normalized * rate;
             float acceleration = rate / (moving ? .12f : .08f);
-            int steps = CeilToInt(dt * 125 * Max(1, pace));
+            int steps = CeilToInt(dt * Max(125 * Max(1, pace), motion.boost * .5f));
             float seconds = dt / steps, travel = 0;
             for (int i = 0; i < steps; i++) {
                 var old = velocity;
                 float ramp = Min(seconds, (targetV - old).magnitude / acceleration);
                 velocity = Vector2.MoveTowards(old, targetV, acceleration * seconds);
                 var step = velocity * seconds - (velocity - old) * (.5f * ramp);
+                if (motion.boost > 0) step = input.normalized * motion.boost * seconds;
                 if (step.sqrMagnitude == 0) break;
                 var projected = new Vector2(step.x, step.y * .405f);
                 if (!field.Clear(position + projected)) {
@@ -598,7 +616,7 @@ namespace PixelStudio {
         }
 
 #if UNITY_EDITOR
-    [Serializable] class Motion { public float x,y,startX,startY; }
+    [Serializable] class CaptureState { public float x,y,startX,startY; }
     public static void Capture() {
         string folder=Environment.GetEnvironmentVariable("PIXEL_CAPTURE");
         if(string.IsNullOrEmpty(folder)) throw new InvalidOperationException("Set PIXEL_CAPTURE");
@@ -619,13 +637,14 @@ namespace PixelStudio {
             RenderTexture.active=null;
             File.WriteAllBytes(Path.Combine(folder,game.field.id+suffix+".png"),image.EncodeToPNG());
         }
+        bool abilities=Environment.GetEnvironmentVariable("PIXEL_ABILITIES")=="1";
         for(int i=0;i<game.book.scenes.Length;i++) {
             game.Select(i);
             Shot("-idle");
             var start=game.position;
-            for(int j=0;j<36;j++) game.Advance(game.Riding?Vector2.up:Vector2.right,true,1f/60);
+            for(int j=0;j<18;j++) game.Advance(game.Riding?Vector2.up:Vector2.right,true,1f/30,abilities&&j<5);
             Shot("-move");
-            var state=new Motion{x=game.position.x,y=game.position.y,startX=start.x,startY=start.y};
+            var state=new CaptureState{x=game.position.x,y=game.position.y,startX=start.x,startY=start.y};
             File.WriteAllText(Path.Combine(folder,game.field.id+".json"),JsonUtility.ToJson(state));
         }
         game.view.targetTexture=null;

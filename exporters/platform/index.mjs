@@ -53,6 +53,10 @@ export function sideCast(root, id, prompt, file, files) {
 function scene(plan, backWidth) {
   const level = course(plan)
   const { hot, snow, mobile } = plan
+  const count = plan.gameplay.collect ?? 0
+  const slots = level.platforms.length - 2
+  check(count <= slots, 'More collectibles than available platforms')
+  const tokens = Array.from({ length: count }, (_, i) => 1 + Math.floor(((i + 0.5) * slots) / count))
   const gears = [],
     chains = []
   for (let i = 0; i < level.platforms.length; i++) {
@@ -78,6 +82,7 @@ function scene(plan, backWidth) {
     : []
   return {
     ...level,
+    tokens,
     backWidth,
     back: [],
     front: [],
@@ -93,10 +98,12 @@ function scene(plan, backWidth) {
 
 export function exportPlatform(dest, prompt, file, input, files) {
   check(
-    Object.keys(input).every((k) => ['landscape', 'sheet', 'design', 'poses', 'props', 'depth'].includes(k)),
+    Object.keys(input).every((k) =>
+      ['landscape', 'sheet', 'design', 'poses', 'props', 'depth', 'gameplay'].includes(k),
+    ),
     'Unsupported platform option',
   )
-  const plan = platformPlan(prompt)
+  const plan = platformPlan(prompt, files ? files.gameplay : input.gameplay)
   const read = (name) => fs.readFileSync(local(path.dirname(file), name))
   check(files || input.landscape, 'Generate artwork with play or supply landscape')
   const panorama = files ? files.landscape : read(input.landscape)
@@ -121,6 +128,7 @@ export function exportPlatform(dest, prompt, file, input, files) {
       save(res, name + '.bytes', bytes)
     }
     save('', 'plan.json', json(plan))
+    save('', 'gameplay.json', json(plan.gameplay))
     tex('panorama', panorama)
     tex('hero', actor)
     const depth = files?.depth ?? (input.depth ? read(input.depth) : null)
@@ -129,18 +137,21 @@ export function exportPlatform(dest, prompt, file, input, files) {
     const data = json(world)
     save('Godot', 'world.txt', data)
     save(res, 'world.json', data)
-    templates((dir, name, bytes) => {
-      if (name === 'Tree.shader') return
-      if (name === 'Crossing.cs' || name === 'Field.gd') bytes = bundled(name)
-      if (name === 'project.godot')
-        bytes =
-          String(bytes)
-            .replace('Pixel Studio Crossing', 'Pixel Studio Platformer')
-            .replace('640', '512')
-            .replace('360', '288')
-            .replace('1440', '1024')
-            .replace('810', '576') + '\n[debug]\nfile_logging/enable_file_logging=false\n'
-      save(dir, name, bytes)
-    })
+    templates(
+      (dir, name, bytes) => {
+        if (name === 'Tree.shader') return
+        if (name === 'project.godot')
+          bytes =
+            String(bytes)
+              .replace('Pixel Studio Crossing', 'Pixel Studio Platformer')
+              .replace('640', '512')
+              .replace('360', '288')
+              .replace('1440', '1024')
+              .replace('810', '576') + '\n[debug]\nfile_logging/enable_file_logging=false\n'
+        save(dir, name, bytes)
+      },
+      plan.gameplay,
+      bundled,
+    )
   })
 }

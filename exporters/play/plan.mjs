@@ -1,3 +1,4 @@
+import { gameplay } from '../../core/gameplay.mjs'
 import { sideView, platformPlan } from '../platform/plan.mjs'
 import { artRequests } from '../../core/art-requests.mjs'
 import { passagePlan, recipeFor } from '../../core/passage/plan.mjs'
@@ -58,6 +59,7 @@ export function playPlan(prompt) {
     actor: null,
     land: null,
     jobs,
+    gameplay: gameplay(prompt, false),
     parallax,
     snow,
     mist,

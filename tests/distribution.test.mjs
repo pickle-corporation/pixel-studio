@@ -10,7 +10,7 @@ import { animationDocument } from '../core/animation-aseprite.mjs'
 import { createRequire } from 'node:module'
 
 test('Distribution · versions, sources and agent references', () => {
-  assert.equal(identify(), '1.10.0')
+  assert.equal(identify(), '1.11.0')
   const list = packageFiles()
   assert.equal(projects.length, 8)
   const readme = fs.readFileSync('README.md', 'utf8')
