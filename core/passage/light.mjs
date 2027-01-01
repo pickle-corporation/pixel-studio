@@ -207,7 +207,7 @@ export function lighting(image, recipe) {
         halo[k] += a * exp(-d / 28)
       }
   }
-  function landscape(frame, strength = 1) {
+  function landscape(frame, strength = 1, vignette = true) {
     const { t, cx, cy } = frame
     volume(cx, cy, t)
     const out = new Uint8ClampedArray(640 * 360 * 4),
@@ -255,7 +255,7 @@ export function lighting(image, recipe) {
           spot = strength * ground[m] * 0.38
         const veil = ray * 0.54 + fog * strength
         const sunlit = 0.89 + spot * 0.58 - veil * 0.56
-        let vign = 1 - 0.22 * ((i - 315) ** 2 / 102400 + (j - 176) ** 2 / 32400) ** 2 * 0.52
+        let vign = vignette ? 1 - 0.22 * ((i - 315) ** 2 / 102400 + (j - 176) ** 2 / 32400) ** 2 * 0.52 : 1
         out[p] =
           ((r * 0.97 - 5) * sunlit +
             ray * (cold ? 80 : 168) +
@@ -287,5 +287,5 @@ export function lighting(image, recipe) {
     return out
   }
 
-  return { landscape, sample, rng, plan }
+  return { landscape, sample, rng, plan, inside }
 }

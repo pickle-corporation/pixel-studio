@@ -1,0 +1,22 @@
+{
+  "scenes": [
+    {
+      "id": "serre",
+      "prompt": "L’éclaireuse explore la serre aux papillons",
+      "title": "La serre aux papillons",
+      "doors": [{ "at": [480, 477], "radius": 41, "to": "givre" }]
+    },
+    {
+      "id": "givre",
+      "prompt": "Une gardienne du givre sur un aqueduc enneigé devant un observatoire suspendu",
+      "title": "Le dernier observatoire",
+      "doors": [{ "at": [90, 247], "radius": 31, "to": "halte" }]
+    },
+    {
+      "id": "halte",
+      "prompt": "L’éclaireuse explore la halte engloutie",
+      "title": "La halte engloutie",
+      "doors": [{ "at": [90, 212], "radius": 31, "to": "serre" }]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Compose a playable scene
 
+For new Godot and Unity scenes with full eight-way costume animation, lighting and parallax, start with [playable worlds](play.md). This page covers the web composition and its companion exports.
+
 For a request like "Let a knight cross a frozen pass and leave footprints near a fire", write a recipe and run it. Pick a new lowercase slug outside the [gallery IDs](studies.md).
 
 Place a 16:9 landscape next to the recipe under `sources/images/pass.png`. Use a clean 8-bit RGB or RGBA PNG. Leave moving characters, fire and interactive effects out of the painting. To try the example with bundled art, copy `viewer/studies/pass-land.png` there.

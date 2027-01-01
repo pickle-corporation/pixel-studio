@@ -13,7 +13,7 @@ const template = (name) => readFileSync(new URL(name, import.meta.url))
 const unityRoot = 'Unity/Assets/PixelStudio'
 const res = unityRoot + '/Resources/Crossing'
 
-function templates(save) {
+export function templates(save) {
   save(res, 'Tree.shader', template('unity/Tree.shader'))
   for (const file of ['project.godot', 'Field.tscn', 'Field.gd'])
     save('Godot', file, template('godot/' + file))

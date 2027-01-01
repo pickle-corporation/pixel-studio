@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { playPlan } from './exporters/play/plan.mjs'
+import { play, playPassage } from './exporters/play/index.mjs'
 import { passagePlan } from './core/passage/plan.mjs'
 import { passage, verifyPassage } from './core/passage/index.mjs'
 import { characterStudies } from './core/character-studies.mjs'
@@ -17,6 +19,8 @@ import { buildLibrary } from './core/library.mjs'
 const [command, root, ...args] = process.argv.slice(2)
 const count = (n) => n + (n === 1 ? ' asset' : ' assets')
 const usage = [
+  'node studio.mjs play-plan PROMPT',
+  'node studio.mjs play NEW_DIR PROMPT [WORLD.json]',
   'node studio.mjs passage-plan PROMPT',
   'node studio.mjs passage NEW_DIR PROMPT [DIRECTION.json] [--preview]',
   'node studio.mjs verify-passage DIR',
@@ -46,7 +50,11 @@ const usage = [
 ].join('\n')
 
 try {
-  if (command === 'passage-plan' && root && !args.length) {
+  if (command === 'play-plan' && root && !args.length) {
+    console.log(JSON.stringify(playPlan(root),null,2))
+  } else if(command==='play' && root && args.length>=1 && args.length<=2){
+    console.log(play(root,args[0],args[1]))
+  } else if (command === 'passage-plan' && root && !args.length) {
     console.log(JSON.stringify(passagePlan(root), null, 2))
   } else if (command === 'passage' && root && args.length) {
     const preview = args.at(-1) === '--preview'
@@ -80,7 +88,7 @@ try {
   } else if (command === 'retouch' && root && args.length === 2) {
     console.log(retouch(root, ...args))
   } else if (command === 'native' && root && args.length === 2) {
-    console.log(nativeExport(root, ...args))
+    console.log(args[0]==='passage'?playPassage(root,args[1]):nativeExport(root, ...args))
   } else if (command === 'volume' && root && args.length === 1) {
     console.log(bakeVolume(root, args[0]))
   } else if (command === 'mode' && root && args.length === 2) {

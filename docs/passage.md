@@ -15,7 +15,7 @@ Use this workflow in Codex for an original moving character in a cinematic game-
 ```
 
 6. Run `node studio.mjs passage PREVIEW "PROMPT" DIRECTION.json --preview` into a fresh temporary directory. Inspect all six views at native scale. Verify that feet remain on the painted path, head and coat stay connected, limbs exchange correctly, highlights match the painting and the foreground frames the action. Correct the direction or regenerate the affected art. Reuse satisfactory inputs.
-7. Run `node studio.mjs passage OUTPUT "PROMPT" DIRECTION.json` into a fresh output directory, then `node studio.mjs verify-passage OUTPUT`. Show the short GIF inline and link the MP4. Preserve the reusable recipe and art. Remove the temporary preview. No account upload or publishing. For playable games and native exports use the [composition workflow](scenes.md). This renderer outputs a three-quarter tracking shot, not a directional game project.
+7. Run `node studio.mjs passage OUTPUT "PROMPT" DIRECTION.json` into a fresh output directory, then `node studio.mjs verify-passage OUTPUT`. Show the short GIF inline and link the MP4. Preserve the reusable recipe and art. Remove the temporary preview. No account upload or publishing. For a playable version export the saved scene via [playable worlds](play.md).
 
 ## Direction
 

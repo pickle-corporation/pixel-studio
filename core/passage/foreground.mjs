@@ -115,17 +115,7 @@ function bough(x, y, angle, len, w, level, t, id, light) {
     bough(mx, my, a + side, len * pick(0.52, 0.86), w * 0.48, level - 1, t, id + 0.18, light)
     bough(X, Y, a - pick(0.24, 0.57) * d, len * pick(0.52, 0.79), w * 0.62, level - 1, t, id + 0.42, light)
     if (rand() < 0.46 || level === 3)
-      bough(
-        X,
-        Y,
-        a + pick(0.27, 0.75) * d,
-        len * pick(0.38, 0.69),
-        w * 0.44,
-        level - 1,
-        t,
-        id + 0.72,
-        light,
-      )
+      bough(X, Y, a + pick(0.27, 0.75) * d, len * pick(0.38, 0.69), w * 0.44, level - 1, t, id + 0.72, light)
   } else {
     const autumn = rand() < light
     let count = 3 + floor(rand() * 5)
@@ -139,7 +129,7 @@ function bough(x, y, angle, len, w, level, t, id, light) {
     }
   }
 }
-function reeds(bx, by, height, width, count, t, near) {
+function reeds(bx, by, height, width, count, t, near, anchor = false) {
   for (let i = 0; i < count; i++) {
     const z = rand(),
       x = bx + pick(-1, 1) * width,
@@ -153,6 +143,7 @@ function reeds(bx, by, height, width, count, t, near) {
       p = pick(-0.46, 0.46)
     const base = shade(z > 0.53 ? 0x10252b : 0x101c23, hue)
     const brim = shade(z > 0.8 ? 0x66542e : z > 0.57 ? 0x405043 : 0x1e3334, hue)
+    if (anchor) line(x, y - 1, x, y + 210, w, w * 1.1, base)
     let A = x,
       B = y,
       P = x - w,
@@ -228,6 +219,11 @@ function composite(out, stats) {
         }
       }
       if (!total) continue
+      if (!stats) {
+        const p = 4 * (y * W + x)
+        out.set([r / total, g / total, b / total, (255 * total) / 36], p)
+        continue
+      }
       const gap = stats ? stats(x, y) : Infinity
       if (gap <= 2) continue
       const ix = 4 * (y * W + x),
@@ -286,13 +282,21 @@ function stone(x, y, w, h, t) {
     line(u, top + 19, end, top + 40 + 12 * sin(j), 1.6, 0.6, 0x594634)
   }
 }
+// A free camera can reveal the end of a branch that was outside the
+// cinematic route. Extend the trunk past the full vertical camera range.
+function anchor(x, y, a, w, top) {
+  const dx = -cos(a) * 77
+  const dy = top ? -105 : 105
+  line(x, y, x + dx, y + dy, w, w * 1.42, 0x08131b)
+  line(x + dx, y + dy, x + dx * 1.55, y + dy * 2.7, w * 1.42, w * 1.87, 0x08131b)
+}
 export function undergrowth(out, { camX: cx, camY: cy, t }, stats, recipe) {
   high.fill(0)
 
   const style = recipe.foreground
   // Keep roots out of the picture when the auto-fitted grade is steep.
-  cy = Math.min(cy, style === 'pine' ? 94 : 137)
-  if (recipe.land !== 'halt') cy = Math.max(cy, cx * 0.27)
+  if (stats) cy = Math.min(cy, style === 'pine' ? 94 : 137)
+  if (stats && recipe.land !== 'halt') cy = Math.max(cy, cx * 0.27)
   if (style === 'pine') {
     for (const [x, y, a, l, z] of [
       [-45, 391, -1.06, 131, 1.55],
@@ -304,9 +308,11 @@ export function undergrowth(out, { camX: cx, camY: cy, t }, stats, recipe) {
       [1126, 539, -1.07, 149, 1.83],
       [1460, 629, -2.14, 208, 2.37],
     ]) {
+      if (recipe.band && (z < 1.95 ? 1 : 2) !== recipe.band) continue
       seed = x * x + (recipe.seed % 473)
-      drift = cx * z
-      pine(x - drift, y - cy * z, a, l, t, x, 2)
+      drift = cx * (recipe.rate ?? z)
+      if (recipe.band) anchor(x - drift, y - cy * recipe.rate, a, 4.7, y < 300)
+      pine(x - drift, y - cy * (recipe.rate ?? z), a, l, t, x, 2)
     }
   } else if (style === 'stone' || style === 'cables') {
     for (const [x, y, z, h] of [
@@ -315,15 +321,22 @@ export function undergrowth(out, { camX: cx, camY: cy, t }, stats, recipe) {
       [721, 596, 2.07, 143],
       [1210, 644, 2.1, 204],
     ]) {
-      drift = z * cx
-      stone(x - drift, y - cy * z, 47, h, t)
+      if (recipe.band && (z < 1.95 ? 1 : 2) !== recipe.band) continue
+      drift = (recipe.rate ?? z) * cx
+      if (recipe.band) {
+        const X = x - drift,
+          Y = y - cy * recipe.rate
+        poly([X - 47, Y - 1, X + 47, Y - 1, X + 47, Y + 300, X - 47, Y + 300], 0x121725)
+      }
+      stone(x - drift, y - cy * (recipe.rate ?? z), 47, h, t)
     }
     if (style === 'cables') {
       for (const z of [1.73, 2.3]) {
+        if (recipe.band && (z < 1.95 ? 1 : 2) !== recipe.band) continue
         let last
         for (let i = 0; i <= 200; i++) {
-          const x = i * 8 - z * cx,
-            y = 90 + sin(i * 0.042 + t * 0.015 + z) * 93 - z * cy + wind(i, t) * 2
+          const x = i * 8 - (recipe.rate ?? z) * cx,
+            y = 90 + sin(i * 0.042 + t * 0.015 + z) * 93 - (recipe.rate ?? z) * cy + wind(i, t) * 2
           if (last) line(...last, x, y, 1.6, 1.6, 0x0a0f1a)
           if (i % 11 === 0) line(x, y, x + sin(t + i) * 2, y + 9, 2, 1.8, 0x783c23)
           last = [x, y]
@@ -340,9 +353,11 @@ export function undergrowth(out, { camX: cx, camY: cy, t }, stats, recipe) {
       [725, 690, -2.14, 119, 9, 3, 2.22, 135, 0.13],
       [1417, 701, -2.46, 88, 9, 3, 2.23, 63, 0.37],
     ]) {
+      if (recipe.band && (z < 1.95 ? 1 : 2) !== recipe.band) continue
       seed = id * 100 + (recipe.land === 'halt' ? 0 : recipe.seed % 109)
-      drift = z * cx
-      bough(x - z * cx, y - z * cy, a, l, w, h, t, id, light)
+      drift = (recipe.rate ?? z) * cx
+      if (recipe.band) anchor(x - drift, y - cy * recipe.rate, a, w, y < 300)
+      bough(x - drift, y - (recipe.rate ?? z) * cy, a, l, w, h, t, id, light)
     }
     if (style === 'marsh')
       for (const [x, y, h, w, n, z, id] of [
@@ -355,9 +370,10 @@ export function undergrowth(out, { camX: cx, camY: cy, t }, stats, recipe) {
         [844, 717, 144, 48, 26, 2.36, 95],
         [1320, 706, 151, 87, 31, 2.39, 36],
       ]) {
+        if (recipe.band && (z < 1.95 ? 1 : 2) !== recipe.band) continue
         seed = id
-        drift = z * cx
-        reeds(x - z * cx, y - z * cy, h, w, n, t, z > 1.8)
+        drift = (recipe.rate ?? z) * cx
+        reeds(x - drift, y - (recipe.rate ?? z) * cy, h, w, n, t, z > 1.8, !!recipe.band)
       }
   }
   composite(out, stats)

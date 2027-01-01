@@ -78,9 +78,13 @@ func select_scene(number: int):
         effects[fx.kind] = fx
         if fx.kind == "plants":
             plants.append({"zone": fx, "bend": 0.0, "rate": 0.0})
+    if scene.subject == "rig":
+        for i in 3:
+            read_texture(scene.sprite+str(i))
+        read_texture("mist")
     if scene.has("air"):
         read_texture("mist")
-    for key in ["glow", "oval", "ring", "vignette", "rays", "flame", scene.get("sprite", scene.subject)]:
+    for key in ["glow", "oval", "ring", "vignette", "rays", "flame", scene.sprite+"0" if scene.subject=="rig" else scene.get("sprite", scene.subject)]:
         read_texture(key)
     for layer in scene.layers:
         read_texture(layer.file)
@@ -134,6 +138,16 @@ func available(p: Vector2) -> bool:
         if p.y < lerpf(a.top, b.top, f) or p.y > lerpf(a.bottom, b.bottom, f):
             return false
         break
+    for wall in scene.get("walls", []):
+        var hit := false
+        var prev := xy(wall.points.back())
+        for point in wall.points:
+            var v := xy(point)
+            if (p.y < v.y) != (p.y < prev.y) and p.x < (prev.x-v.x)*(p.y-v.y)/(prev.y-v.y)+v.x:
+                hit = not hit
+            prev = v
+        if hit:
+            return false
     for r in scene.rocks:
         if ((p - xy(r)) / Vector2(r.rx, r.ry)).length_squared() < 1:
             return false
@@ -228,6 +242,11 @@ func _input(event):
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode == KEY_TAB:
             select_scene(index + (-1 if event.shift_pressed else 1))
+        elif event.keycode == KEY_E:
+            for door in scene.get("doors", []):
+                if actor.distance_to(xy(door)) <= door.radius:
+                    select_scene(door.target)
+                    break
         elif event.keycode == KEY_R:
             select_scene(index)
     if event is InputEventScreenTouch:
@@ -262,7 +281,12 @@ func draw_occluders():
     reveal.set_shader_parameter("center", focus*scale)
     reveal.set_shader_parameter("radius", Vector2(36, 54)*depth()*scale)
     for layer in scene.layers:
-        if layer.depth > actor.y and layer.depth < 9999:
+        if scene.subject == "rig" and layer.depth == 9999:
+            var rate: float = layer.parallax
+            var point := xy(layer)-camera*Vector2(rate,1.0+0.29*(rate-1.0))
+            point.x += sin(t*1.6+rate*5)*2
+            foreground.draw_texture_rect(textures[layer.file],Rect2(point.round(), Vector2(layer.w,layer.h)),false)
+        elif layer.depth > actor.y and layer.depth < 9999:
             draw_prop(foreground, layer)
 
 func draw_prop(target: Node2D, layer: Dictionary):
@@ -563,8 +587,43 @@ func draw_weather():
     if fx("snow") or fx("lamp"):
         brush("vignette",view/2,view,Color("020526"),0.84*fx("vignette"))
 
+func exposure(data: Array) -> float:
+    var p := actor/16.0
+    var i := mini(58,int(p.x)) + 60*mini(32,int(p.y))
+    var u := fposmod(p.x,1)
+    return lerpf(lerpf(data[i],data[i+1],u),lerpf(data[i+60],data[i+61],u),fposmod(p.y,1))*0.01
+
+func draw_rig(feet: Vector2):
+    var blend := 0.5-0.5*cos(t*1.15)
+    var sun := lerpf(exposure(scene.lux),exposure(scene.windLux),blend)
+    var warmth := 0.0
+    for layer in scene.layers:
+        if layer.depth == -1:
+            var alpha := blend if layer.key == "wind" else 1.0
+            draw_texture(textures[layer.file],-camera.round(),Color(1,1,1,alpha))
+        elif layer.depth <= actor.y and layer.key.begins_with("prop"):
+            draw_prop(self,layer)
+    for lamp in scene.lamps:
+        var power: float = lamp.power*(0.78+0.13*sin(t*4.0+lamp.x)+0.09*cos(t*13))
+        brush("glow", xy(lamp)-camera, Vector2(102,102),Color("ffb14d"),power*.33)
+        warmth += power*exp(-actor.distance_squared_to(xy(lamp)+Vector2(0,39))/4200.0)
+    for i in 2:
+        var u := fposmod(t*(11 if i else -7)-camera.x*(1.0 if i else .84),512)-512
+        var y := (225 if i else 135)-camera.y*.5+sin(t*.72+i)*6
+        while u < view.x:
+            brush("mist",Vector2(u+256,y),Vector2(512,132),Color("a7cee5"),scene.mist*(.14 if i else .19))
+            u += 512
+    var k := .88+sun*.32
+    var glow := Color(k+warmth*.32,k+warmth*.11,.96+sun*.16-warmth*.13)
+    var src := Rect2(floori(phase*24)*160,direction*160,160,160)
+    draw_texture_rect_region(textures[scene.sprite+str(gait)],Rect2(feet-Vector2(60,112),Vector2(160,160)),src,glow)
+    draw_weather()
+
 func _draw():
     var feet := screen(actor).round()
+    if scene.subject == "rig":
+        draw_rig(feet)
+        return
     var sky := true
     for layer in scene.layers:
         if layer.depth == -1:

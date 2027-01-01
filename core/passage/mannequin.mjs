@@ -22,8 +22,9 @@ import {
 
 import { decodeImage } from '../png.mjs'
 import { atlasCells, dress } from './costume.mjs'
-export function mannequin(bytes, H, atlas = false, tail = true) {
+export function mannequin(bytes, H, atlas = false, tail = true, views = null, column = -1) {
   const { pixels: tex, width: tw, height: th } = decodeImage(bytes, 'character', 8000000)
+  const alternate = views && column >= 0
   const cells = atlas ? atlasCells(tex, tw, th) : null
   if (!atlas && (tw !== 1024 || th !== 1536)) throw Error('wrong pose texture')
   const view = unit([sin(H), 0.405, cos(H)]),
@@ -52,17 +53,17 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
     ? {}
     : {
         head: mask([
-          550, 170, 552, 144, 578, 122, 633, 108, 712, 109, 810, 200, 830, 337, 756, 370, 700, 322, 690,
-          341, 678, 341, 648, 325, 632, 311, 621, 296, 608, 311, 599, 329, 589, 326, 586, 306, 550, 264,
-          523, 252, 518, 219,
+          550, 170, 552, 144, 578, 122, 633, 108, 712, 109, 810, 200, 830, 337, 756, 370, 700, 322, 690, 341,
+          678, 341, 648, 325, 632, 311, 621, 296, 608, 311, 599, 329, 589, 326, 586, 306, 550, 264, 523, 252,
+          518, 219,
         ]),
         pony: mask([
           18, 0, 638, 0, 627, 106, 599, 113, 569, 125, 550, 148, 546, 190, 503, 229, 479, 259, 384, 324, 52,
           346,
         ]),
         scarf: mask([
-          446, 319, 489, 283, 507, 246, 550, 257, 591, 303, 587, 325, 639, 354, 657, 332, 686, 344, 700,
-          322, 740, 374, 708, 450, 647, 451, 603, 431, 550, 402, 497, 385, 470, 365,
+          446, 319, 489, 283, 507, 246, 550, 257, 591, 303, 587, 325, 639, 354, 657, 332, 686, 344, 700, 322,
+          740, 374, 708, 450, 647, 451, 603, 431, 550, 402, 497, 385, 470, 365,
         ]),
         tail: mask([
           2, 349, 219, 322, 361, 304, 445, 304, 490, 323, 533, 362, 473, 378, 408, 427, 370, 513, 171, 518,
@@ -74,8 +75,7 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
         handL: mask([755, 758, 796, 727, 856, 815, 835, 880, 758, 884]),
         flap: mask([
           166, 1166, 157, 1011, 317, 873, 362, 846, 396, 867, 421, 880, 438, 811, 465, 706, 540, 663, 652,
-          661, 615, 719, 548, 785, 508, 875, 460, 929, 422, 1009, 383, 1100, 280, 1042, 235, 1092, 196,
-          1180,
+          661, 615, 719, 548, 785, 508, 875, 460, 929, 422, 1009, 383, 1100, 280, 1042, 235, 1092, 196, 1180,
         ]),
       }
   const ink = 0x1e122b,
@@ -138,10 +138,12 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
           if (A[3] !== 0 || D[3] !== 0 || C[3] !== 0) {
             let u = floor(a * A[3] + b * D[3] + c * C[3]),
               t = floor(a * A[4] + b * D[4] + c * C[4])
-            const at = t * tw + u
+            const turn = alternate && t >= th
+            const at = turn ? (t - th) * views.width + u : t * tw + u
+            const texture = turn ? views.pixels : tex
             if (cut && !cut[at]) continue
-            if (tex[at * 4 + 3] > 130) {
-              k = (tex[at * 4] << 16) | (tex[at * 4 + 1] << 8) | tex[at * 4 + 2]
+            if (texture[at * 4 + 3] > 130) {
+              k = (texture[at * 4] << 16) | (texture[at * 4 + 1] << 8) | texture[at * 4 + 2]
               if (
                 cut === masks.head &&
                 blink &&
@@ -184,9 +186,7 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
       }
     }
     function strip(n, m, fn) {
-      grid(
-        Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => fn(i / n, j / m))),
-      )
+      grid(Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => fn(i / n, j / m))))
     }
     // Rounded sections perpendicular to each bone. The angular texture coordinate
     // follows the visible meridian, so the far half can turn under the form.
@@ -237,8 +237,35 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
       beat = sin(2 * q - 0.61) * w
     // Tailored trousers and ankle boots. The shoe rolls around the V02 forefoot joint.
     const soleY = { L: Infinity, R: Infinity }
+    function turned(slot) {
+      const [x, y, w, h] = views.cells[column + 4 * slot]
+      return [x, y + th, w, h]
+    }
+    function facing(P, slot, a, b, lum = 1) {
+      const [x, y, w, h] = turned(slot)
+      return v(P, x + w * a, y + h * b, lum)
+    }
     if (atlas) {
-      dress({ p, cells, tail, f, w, r, clock, basis, strip, v, use, soleY, view, ball, right, down })
+      const maps = alternate ? [turned(0), turned(1), ...cells.slice(2)] : cells
+      dress({
+        p,
+        column,
+        cells: maps,
+        tail,
+        f,
+        w,
+        r,
+        clock,
+        basis,
+        strip,
+        v,
+        use,
+        soleY,
+        view,
+        ball,
+        right,
+        down,
+      })
     } else {
       function leg(k) {
         const [A, K, T] = ['hip', 'knee', 'heel'].map((s) => p[s + k]),
@@ -636,7 +663,15 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
         const y =
           dx * sin(phi) + dy * cos(phi) + 1.2 * g * sin(wind - 5 * g) - 4.55 * s * smooth((t - 0.86) / 0.14)
         const z = Z + 1.24 * s + 1.42 * g * sin(q) * w + sw * rightStep[2] * 0.16
-        let pt = basis(hip, x, y, z)
+        const frontal = column === 0 || column === 3
+        let pt = frontal
+          ? basis(
+              hip,
+              lerp(x, (u - 0.5) * 12 - 6 + 3 * soft, g),
+              lerp(y, 21 + 3 * soft - 4 * s, g),
+              z + (column === 3 ? 1 : -1) * 10 * g,
+            )
+          : basis(hip, x, y, z)
         pt = mix(root, pt, sat(t / 0.16))
         const U = lerp(ul, ur, u)
         const V = lerp(vl, vr, u) - 13 * (2 * u - 1) ** 2 * (1 - smooth(t / 0.17))
@@ -707,7 +742,15 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
           t = lip(u) + b * 38
         return v(collarAt(u, t), u, t, b < 0.02 ? 0.51 : 1)
       })
-      const neckBase = basis(neck, -5.22, 0.58, 0)
+      if (alternate) {
+        use(20, 0, 1.05, null, 1.8)
+        strip(22, 22, (a, b) => {
+          const center = mix(chest, hip, 1.28 * b - 0.33)
+          return facing(basis(center, (a - 0.5) * (column === 1 ? 15 : 19), 0, 6.4 * sin(PI * a)), 1, a, b)
+        })
+      }
+      const vertical = column === 0 || column === 3
+      const neckBase = basis(neck, vertical ? -1 : -5.22, 0.58, column >= 2 ? 7 : 0)
       // Free edges follow delayed oscillations along a segmented 3D centreline.
       function flow(root, kind) {
         const hair = kind === 'hair',
@@ -733,6 +776,13 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
             mul(right, -cos(pitch) * cos(yaw)),
             add(mul(view, -sin(yaw)), mul(down, sin(pitch) * cos(yaw))),
           )
+          if (vertical)
+            dir = unit(
+              add(
+                mul(right, -0.5 + 0.23 * wave),
+                add(mul(down, column === 3 ? 0.8 : 0.2), mul(view, column === 3 ? 0.58 : -1)),
+              ),
+            )
           points.push(move(points.at(-1), dir, (len / N) * (1 + speed * 0.097)))
         }
         use(hair ? 22 : 21, 0, 1, hair ? masks.pony : masks.tail)
@@ -743,7 +793,9 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
             i = max(0, min(N - 1, floor(k * N)))
           let P = mix(points[i], points[i + 1], k * N - i)
           let theta = k * (0.23 * sin((clock * 5 * tau) / 10.04 - 5 * k) + 0.11 * r)
-          let normal = add(mul(down, cos(theta)), mul(view, sin(theta)))
+          let normal = vertical
+            ? unit(add(right, mul(down, 0.57)))
+            : add(mul(down, cos(theta)), mul(view, sin(theta)))
           const twist = sin(2 * q - 4.65 * k) * w
           let height = (t - baseY) / span
           P = move(P, normal, height * (1 - 0.075 * speed + 0.054 * twist))
@@ -752,9 +804,11 @@ export function mannequin(bytes, H, atlas = false, tail = true) {
         })
       }
       flow(move(neckBase, view, -3.05), 'cloth')
-      flow(head(-5.6, -5.86, -3.2), 'hair')
-      use(23, 0, 1.024, masks.head, 1.22)
+      flow(head(vertical ? 0 : -5.6, -5.86, column >= 2 ? 7 : -3.2), 'hair')
+      use(23, 0, 1.024, alternate ? null : masks.head, 1.22)
       strip(24, 22, (a, b) => {
+        if (alternate)
+          return facing(head((a - 0.5) * 20, 24 * b - 14.4, 1.39 + 5.62 * sin(a * PI) * sin(b * PI)), 0, a, b)
         const u = 510 + 321 * a,
           t = 98 + 276 * b
         const X = (u - 661) / 15.47,

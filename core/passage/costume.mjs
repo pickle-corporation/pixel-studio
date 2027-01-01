@@ -36,6 +36,7 @@ export function atlasCells(pixels, width, height) {
 // through the elbow, and the ankle and toe rotate about separate contact points.
 export function dress({
   p,
+  column,
   cells,
   tail,
   f,
@@ -75,15 +76,18 @@ export function dress({
       )
     })
   }
+  const vertical = column === 0 || column === 3
   if (tail) {
-    const root = basis(p.neck, -4, -1, -5),
+    const root = basis(p.neck, vertical ? 0 : -4, -1, column >= 2 ? 9 : -5),
       path = [root]
     for (let j = 1; j <= 32; j++) {
       const k = j / 32,
         delay = k * 5.9
       const wave = 0.29 * sin(clock * 3.4 - delay) + 0.19 * w * sin(4 * PI * f.t - delay) + 0.17 - 0.22 * r
       path.push(
-        basis(path[j - 1], -1.11 * cos(wave), 1.11 * sin(wave), -0.18 + 0.24 * cos(clock * 2 - delay)),
+        vertical
+          ? basis(path[j - 1], -0.45 + 0.28 * sin(delay + clock * 3), 0.52 + wave, column === 3 ? 0.8 : -0.79)
+          : basis(path[j - 1], -1.11 * cos(wave), 1.11 * sin(wave), -0.18 + 0.24 * cos(clock * 2 - delay)),
       )
     }
     use(21, 0, 1, null, -3)
@@ -91,7 +95,7 @@ export function dress({
       const n = Math.round(a * 32),
         bend = 0.38 * sin(2.7 * clock - a * 4),
         amp = (b - 0.35) * 13
-      return uv(7, basis(path[n], 0, amp * cos(bend), amp * sin(bend)), 1 - a, b)
+      return uv(7, basis(path[n], vertical ? amp * 0.8 : 0, amp * cos(bend), amp * sin(bend)), 1 - a, b)
     })
   }
   for (const k of ['L', 'R']) {
@@ -107,6 +111,18 @@ export function dress({
     use(near ? 6 : 4, 0, near ? 1.05 : 0.78, null, near ? 2 : -2)
     const ground = (P) => move(P, [0, 1, 0], -3.45)
     soleY[k] = Math.max(0, Math.min(heel[1], toe[1], tip[1]) - 3.45)
+    if (column >= 0) ball(mix(heel, toe, 0.4), 3.7, 0x552432)
+    if (vertical) {
+      strip(14, 10, (a, b) =>
+        uv(
+          6,
+          basis(mix(heel, tip, column === 3 ? 1 - b : b), (a - 0.5) * 7.4, 7 * b - 3, 3 * sin(a * PI)),
+          column === 3 ? 0.12 + 0.25 * a : 0.54 + 0.44 * a,
+          b,
+        ),
+      )
+      continue
+    }
     strip(22, 9, (a, b) => {
       const P = a < 0.76 ? mix(heel, toe, a / 0.76) : mix(toe, tip, (a - 0.76) / 0.24)
       const base = ground(P)

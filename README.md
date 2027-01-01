@@ -77,6 +77,10 @@ Add snowfall, reflections and a campfire. Export to Godot and Unity.
 </tr>
 </table>
 
+## Playable worlds
+
+[Build a world from a prompt](docs/play.md) with original locations, free movement, eight-view character animation, atmospheric lighting, foreground depth and exits between locations. Includes matching Godot and Unity projects.
+
 ## Animated crossings
 
 Ask Pixel Studio for a character moving through a place. Codex creates the art, animates the character and renders the light, fog and near foliage at game scale. [Workflow and offline examples](docs/passage.md).

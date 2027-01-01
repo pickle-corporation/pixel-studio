@@ -68,8 +68,7 @@ export function passagePlan(prompt) {
     studies: characterStudies(prompt),
   }
 }
-export function recipeFor(prompt, options = {}) {
-  const p = passagePlan(prompt)
+export function recipeFor(prompt, options = {}, p = passagePlan(prompt)) {
   const { art, studies, ...defaults } = p
   const r = { ...defaults, ...options, prompt }
   check(
@@ -85,8 +84,7 @@ export function recipeFor(prompt, options = {}) {
   check(['walk', 'mixed', 'run'].includes(r.pace), 'Invalid pace')
   for (const k of ['cold', 'wet', 'leaves', 'tail', 'parallax', 'snow'])
     check(typeof r[k] === 'boolean', 'Expected boolean ' + k)
-  for (const k of ['beams', 'mist'])
-    check(Number.isFinite(r[k]) && r[k] >= 0 && r[k] <= 1.5, 'Invalid ' + k)
+  for (const k of ['beams', 'mist']) check(Number.isFinite(r[k]) && r[k] >= 0 && r[k] <= 1.5, 'Invalid ' + k)
   check(Number.isSafeInteger(r.seed) && r.seed > 0 && r.seed < 2147483647, 'Invalid seed')
   r.path ??= r.land === 'observatory' ? [229, 0.204] : [189, 0.25]
   check(
@@ -175,8 +173,7 @@ export function lightingPlan(recipe, pixels, stationLamps) {
     }
   const lamps = []
   for (const [x, y] of points.sort((a, b) => b[2] - a[2])) {
-    if (lamps.every(([u, v]) => Math.hypot(u - x, v - y) > 62))
-      lamps.push([x, y, lamps.length ? 0.48 : 0.89])
+    if (lamps.every(([u, v]) => Math.hypot(u - x, v - y) > 62)) lamps.push([x, y, lamps.length ? 0.48 : 0.89])
     if (lamps.length === 7) break
   }
   const gaps = []

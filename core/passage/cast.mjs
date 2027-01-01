@@ -3,10 +3,10 @@ import { castDesign } from '../cast.mjs'
 
 // Adapt existing directional characters (including animal and wheel rigs)
 // to the same contact origin and lighting pass.
-export function castRenderer(recipe) {
+export function castRenderer(recipe, direction = 'se') {
   const design = castDesign({ prompt: recipe.prompt, design: recipe.design })
   return (f, { scale }) => {
-    const { pixels: src } = paintPose(design, 'se', f.action, f.t, f.stride)
+    const { pixels: src } = paintPose(design, direction, f.action, f.t, f.stride)
     const width = 104 * scale,
       height = 124 * scale
     const pixels = Buffer.alloc(width * height * 4),

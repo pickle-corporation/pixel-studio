@@ -6,6 +6,21 @@ using static UnityEngine.Mathf;
 
 namespace PixelStudio {
     public sealed class Crossing : MonoBehaviour {
+        [Serializable] public class Wall {
+            public Vector2[] points;
+            public bool Blocks(Vector2 p) {
+                bool hit = false;
+                Vector2 prev = points[points.Length-1];
+                foreach (var v in points) {
+                    if ((p.y < v.y) != (p.y < prev.y) && p.x < (prev.x-v.x)*(p.y-v.y)/(prev.y-v.y)+v.x)
+                        hit = !hit;
+                    prev = v;
+                }
+                return hit;
+            }
+        }
+        [Serializable] public class Door { public float x, y, radius; public int target; }
+        [Serializable] public class Source { public float x, y, power; }
         [Serializable] public class Bound { public float x, top, bottom; }
         [Serializable] public class Rock { public float x, y, rx, ry; }
         [Serializable]
@@ -33,6 +48,11 @@ namespace PixelStudio {
         [Serializable]
         public class Field {
             public AirLayer[] air;
+            public float[] lux, windLux;
+            public float mist;
+            public Door[] doors;
+            public Wall[] walls;
+            public Source[] lamps;
             public string id, title, subject, climate, sprite, form;
             public int width, height, vw, vh, facing;
             public float pace, @base, origin, slope, ax, ay, bx, by, edge, scroll;
@@ -52,6 +72,7 @@ namespace PixelStudio {
                     if (p.y < Lerp(a.top, b.top, t) || p.y > Lerp(a.bottom, b.bottom, t)) return false;
                     break;
                 }
+                if (walls != null) foreach (var wall in walls) if (wall.Blocks(p)) return false;
                 foreach (var r in rocks) {
                     var d = new Vector2((p.x - r.x) / r.rx, (p.y - r.y) / r.ry);
                     if (d.sqrMagnitude < 1) return false;
@@ -166,6 +187,12 @@ namespace PixelStudio {
             Input.GetKey(arrow) || Input.GetKey(key) || Input.GetKey(alternate) ? 1 : 0;
         void Update() {
             if (Input.GetKeyDown(KeyCode.Tab)) Select(index + 1);
+            if (Input.GetKeyDown(KeyCode.E) && field.doors != null)
+                foreach (var door in field.doors)
+                    if (Vector2.Distance(position, new Vector2(door.x,door.y)) <= door.radius) {
+                        Select(door.target);
+                        break;
+                    }
             if (Input.GetKeyDown(KeyCode.R)) Select(index);
             int x = Held(KeyCode.RightArrow, KeyCode.D) - Held(KeyCode.LeftArrow, KeyCode.A, KeyCode.Q);
             int y = Held(KeyCode.DownArrow, KeyCode.S) - Held(KeyCode.UpArrow, KeyCode.W, KeyCode.Z);
@@ -252,7 +279,8 @@ namespace PixelStudio {
             var cam = new Vector2(Round(cameraPos.x), Round(y));
             var feet = field.Project(position) - cam;
             float scale = Scale * (field.custom ? 1 - .48f * Fx("scale") : 1);
-            if (Riding) Ride(feet, scale);
+            if (field.subject == "rig") DrawRig(cam,feet);
+            else if (Riding) Ride(feet, scale);
             else {
                 foreach (var l in field.layers) if (l.depth == -1) Layer(l, cam, feet, scale);
                 Atmosphere(cam);
@@ -282,6 +310,50 @@ namespace PixelStudio {
                 Particles();
             }
             for (int i = cursor; i < pool.Count; i++) pool[i].enabled = false;
+        }
+        float Exposure(float[] data) {
+            var p = position / 16;
+            int i = Min(58,(int)p.x) + 60 * Min(32,(int)p.y);
+            float u = p.x % 1;
+            return Lerp(Lerp(data[i],data[i+1],u), Lerp(data[i+60],data[i+61],u), p.y % 1) * .01f;
+        }
+        void DrawRig(Vector2 cam, Vector2 feet) {
+            float blend = .5f - .5f * Cos(time * 1.15f);
+            float sun = Lerp(Exposure(field.lux), Exposure(field.windLux),blend), warmth = 0;
+            foreach (var l in field.layers) {
+                if (l.depth == -1)
+                    Paint(Image(l.file),-cam.x,-cam.y,l.w,l.h,Tint(0xffffff,l.key=="wind"?blend:1));
+                else if (l.depth <= position.y && l.key.StartsWith("prop",StringComparison.Ordinal))
+                    Paint(Image(l.file),l.x-cam.x,l.y-cam.y,l.w,l.h,Color.white);
+            }
+            foreach (var lamp in field.lamps) {
+                float power = lamp.power*(.78f+.13f*Sin(time*4+lamp.x)+.09f*Cos(time*13));
+                Glow(lamp.x-cam.x,lamp.y-cam.y,102,102,0xffb14d,power*.33f);
+                warmth += power*Exp(-(position-new Vector2(lamp.x,lamp.y+39)).sqrMagnitude/4200);
+            }
+            for (int i=0;i<2;i++) {
+                float x = Repeat(time*(i==1?11:-7)-cam.x*(i==1?1:.84f),512)-512;
+                float y = (i==1?225:135)-cam.y*.5f+Sin(time*.72f+i)*6;
+                for (;x<field.vw;x+=512) Paint(Image("mist"),x,y-66,512,132,Tint(0xa7cee5,field.mist*(i==1?.14f:.19f)));
+            }
+            float k = .88f+sun*.32f;
+            var glow = new Color(k+warmth*.32f,k+warmth*.11f,.96f+sun*.16f-warmth*.13f);
+            Paint(Image(field.sprite+gait,FloorToInt(phase*24),direction,160,160),feet.x-60,feet.y-112,160,160,glow);
+            Particles();
+            foreach (var l in field.layers) {
+                if(l.depth <= position.y) continue;
+                float x=l.x-cam.x, y=l.y-cam.y;
+                if(l.depth==9999) {
+                    x=l.x-cameraPos.x*l.parallax+Sin(time*1.6f+l.parallax*5)*2;
+                    y=l.y-cameraPos.y*(1+.29f*(l.parallax-1));
+                }
+                var item=Paint(Image(l.file),x,y,l.w,l.h,Color.white);
+                if (!reveal) continue;
+                item.sharedMaterial=reveal;
+                props.SetVector("_Crown",Vector4.zero);
+                props.SetVector("_Reveal",new Vector4(feet.x,-feet.y+36,1,1));
+                item.SetPropertyBlock(props);
+            }
         }
         void Layer(Plane l, Vector2 cam, Vector2 feet, float scale) {
             float shift = (field.spawn.x - position.x) * l.parallax;
