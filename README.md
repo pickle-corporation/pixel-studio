@@ -2,12 +2,12 @@
 
 Create game art and playable scenes for the web, Godot and Unity with Codex.
 
-[Open the gallery](https://craft-man.github.io/pixel-studio/)
+[Open the gallery](https://pickle-corporation.github.io/pixel-studio/)
 
 **Terminal** · Node.js 22.15+
 
 ```sh
-codex plugin marketplace add https://github.com/craft-man/pixel-studio.git
+codex plugin marketplace add https://github.com/pickle-corporation/pixel-studio.git
 ```
 
 ```sh
