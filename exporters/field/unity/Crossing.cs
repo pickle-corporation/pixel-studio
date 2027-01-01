@@ -33,7 +33,7 @@ namespace PixelStudio {
         [Serializable]
         public class Field {
             public AirLayer[] air;
-            public string id, title, subject, climate;
+            public string id, title, subject, climate, sprite, form;
             public int width, height, vw, vh, facing;
             public float pace, @base, origin, slope, ax, ay, bx, by, edge, scroll;
             public bool perspective, custom, courtyard;
@@ -221,8 +221,10 @@ namespace PixelStudio {
                 direction = (8 + RoundToInt(Atan2(step.y, step.x) * 4 / PI)) % 8;
             }
             float advance = travel > 0 ? travel / stride : dt / 1.6f;
-            if (travel > 0 && (gait == 0 || Floor(phase * 2) != Floor((phase + advance) * 2))) {
+            int contacts = field.form == "wheel" ? 12 : 2;
+            if (field.form != "hover" && travel > 0 && (gait == 0 || Floor(phase * contacts) != Floor((phase + advance) * contacts))) {
                 var foot = position + new Vector2(-Sin(direction * PI / 4), Cos(direction * PI / 4) * .405f) * (phase < .5f ? 5 : -5) * Scale;
+                if (field.form == "wheel") foot = position;
                 bool wet = Fx("water") > 0 && effects["water"].Inside(foot);
                 if (wet || Fx("tracks") > 0) {
                     if (marks.Count >= 160) marks.RemoveAt(0);
@@ -406,10 +408,11 @@ namespace PixelStudio {
         }
         void Walk(Vector2 p, float s) {
             bool knight = field.subject == "knight";
-            int w = knight ? 208 : 80, h = knight ? 152 : 96;
+            bool cast = field.subject == "cast";
+            int w = cast ? 128 : knight ? 208 : 80, h = cast ? 128 : knight ? 152 : 96;
             int col = (int)(phase * (gait == 0 ? 8 : 16));
-            var sprite = Image(field.subject, col, gait * 8 + direction, w, h);
-            float x = p.x - w * s / 2, y = p.y - (knight ? 120 : 80) * s;
+            var sprite = Image(cast ? field.sprite : field.subject, col, gait * 8 + direction, w, h);
+            float x = p.x - w * s / 2, y = p.y - (cast ? 112 : knight ? 120 : 80) * s;
             float a = !field.custom && effects.ContainsKey("scale") ? Fx("scale") : 1;
             float sunset = Fx("sunset");
             bool wet = Fx("water") > 0 && effects["water"].Inside(position);

@@ -8,6 +8,7 @@ import { makeVolume } from './volumes.mjs'
 import { makeScene } from './maps.mjs'
 import { makeKit } from './terrain.mjs'
 import { assemble } from './assemblies.mjs'
+import { castAsset } from './cast.mjs'
 import { bake, loadCharacter } from './characters.mjs'
 import { readStyle } from './direction.mjs'
 import { prepare, inspectSprite } from './sprites.mjs'
@@ -113,6 +114,7 @@ export function addVariant(root, assetId, key, file, title = key) {
   check(!doc.volume, 'Configure the renderer in the volume record')
   check(!doc.effect, 'Configure renderers in the effect record')
   check(!doc.assembly, 'Configure controls in the assembly record')
+  check(!doc.cast, 'Edit the cast design instead')
   check(!doc.rig, 'Configure equipment in the character record')
   check(!doc.generation, 'Create a new record for each generation')
   check(
@@ -251,6 +253,10 @@ export function loadProject(root) {
     if (a.assembly) {
       check(file === 'assets/' + a.kind + '/' + a.id + '.json', 'Invalid assembly path')
       return assemble(snap, a)
+    }
+    if (a.cast !== undefined) {
+      check(id(a.id) && a.kind === 'characters' && file === 'assets/characters/' + a.id + '.json', 'Invalid character path')
+      return castAsset(a)
     }
     if (a.rig) {
       check(file === 'assets/characters/' + a.id + '.json', 'Invalid character path')

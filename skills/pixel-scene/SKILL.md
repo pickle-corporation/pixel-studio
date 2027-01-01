@@ -9,6 +9,8 @@ Build the requested scene directly. Run commands from the plugin root, two level
 - For one of the [14 gallery scenes](../../docs/studies.md), use its existing ID. With no brief, build the playable examples and open the grid.
 - For a scrolling forest with separate trees, use the [field workflow](../../docs/crossing.md).
 
+For an original protagonist, automatically follow the [character design workflow](../../docs/cast.md) from the same prompt. Draw distinctive features at the joints and give the character a fitting gait. Use the complete cast object as subject in every scene. Reuse an existing approved cast when supplied. Check its motion and silhouette against the scenery.
+
 New compositions choose lighting and drifting mist from the painting and weather. Keep this automatic unless the brief asks for a particular look. Inspect the Atmosphere control at rest and in motion. If the light misses a source, adjust the recipe and rebuild. For a multi-location world, keep the same character across locations and vary silhouettes, terrain and time of day. Follow vertical paths and turns in both directions. Check front, back and three-quarter views when an actor crosses a bridge. Keep unrequested items and pickups out of the shot.
 
 Build and verify the project. Export native projects when requested. Play the route and check the requested interactions in each available target. Fix misplaced effects and blocked paths. Share direct links to the scene and requested projects. Distinguish exported files from engine runs.

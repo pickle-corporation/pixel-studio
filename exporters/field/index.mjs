@@ -5,7 +5,8 @@ import { scenes } from '../../core/scenes.mjs'
 import { mistTexture } from '../../core/atmosphere.mjs'
 import { playback } from '../../core/playback.mjs'
 import { brushes } from '../../core/brushes.mjs'
-import { check, json } from '../../core/io.mjs'
+import { sceneActor } from '../../core/cast.mjs'
+import { check, json, hash } from '../../core/io.mjs'
 import { material } from '../scenes/materials.mjs'
 
 const template = (name) => readFileSync(new URL(name, import.meta.url))
@@ -46,12 +47,18 @@ function compile(asset, selection, save) {
   for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
   if (selection.some((s) => s.atmosphere)) texture('mist', mistTexture())
   for (const subject of new Set(selection.map((s) => s.subject))) {
+    if (subject === 'cast') continue
     if (subject === 'rowan') texture('rowan', Buffer.from(asset.variants[0].png, 'base64'))
     else texture(subject, template('../scenes/' + subject + '.png'))
   }
   const entries = selection.map((scene) => {
     const data = playback(scene)
     data.custom = scene.renderer === 'composition'
+    if (scene.design) {
+      data.form = scene.design.form
+      data.sprite = 'actor-' + hash(JSON.stringify(scene.design)).slice(0, 20)
+      if (!names.has(data.sprite)) texture(data.sprite, Buffer.from(sceneActor(scene.design).png, 'base64'))
+    }
     for (const layer of data.layers) {
       const key = layer.key
       layer.file = data.custom ? 'custom-' + scene.id + '-' + key : key

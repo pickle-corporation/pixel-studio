@@ -44,7 +44,7 @@ Set the value next to `subject` to override the palette analysis. The web review
 
 ## Fit the scene
 
-- Use `rowan` or `knight`. For motorcycle controls use the `velocity` example.
+- For an original protagonist set `subject` to a [character brief](cast.md) such as `{"prompt":"A copper robot on one wheel with a red scarf"}`. You can also use `rowan` or `knight`. For motorcycle controls use the `velocity` example.
 - Add an optional transparent RGBA `art.front` layer. Use simple PNG filenames and reserve `clearing.png` for the forest.
 - Measure from the top left on a 640 × 360 grid. Trace `bounds` left to right as `[x, top, bottom]`. Use `rocks` for solid obstacles as `[x, y, radiusX, radiusY]`. Keep the spawn and every segment of the looping route clear.
 - Optional perspective scales the character and stride by `(footY - horizon) / unit`. Keep the horizon above the path.

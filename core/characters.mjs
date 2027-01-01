@@ -86,7 +86,7 @@ function unpack(pack, id) {
   return pack.data
 }
 // Measure each continuous contact from its first projected position within the clip.
-function maxContactDrift(frames) {
+export function maxContactDrift(frames) {
   let maximum = 0,
     anchored = new Map()
   for (const f of frames) {

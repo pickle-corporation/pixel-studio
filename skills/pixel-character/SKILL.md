@@ -1,9 +1,13 @@
 ---
 name: pixel-character
-description: Create or animate pixel art characters, directional sprite sheets, walk cycles, equipment layers and attachment points.
+description: Generate original animated pixel art characters from natural language prompts, directional sprite sheets, walk cycles, equipment layers and attachment points.
 ---
 
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
+
+For an original character, use [Draw and animate a character from a prompt](../../docs/cast.md) directly. Build the directional animations automatically. Read the brief as art direction. Preserve the user's character, palette, important negative constraints and posture. Leave out unrequested props. Use the Coursier as a benchmark for silhouette, material contrast, expression and follow-through.
+
+Author a design with joint drawings and motion tracks for any feature the built-in profiles miss. Draw new silhouettes and specific gestures when the prompt calls for them. Do this yourself from the prompt. For anatomy beyond the available joints, author directional frames and a [custom rig](../../docs/characters.md) instead of forcing a familiar body. Inspect the result in motion at game size from all directions and correct weak poses before delivery. Reuse an approved design unchanged across locations.
 
 For Rowan leaving snow tracks, standing beside a giant robot or in focus against a distant castle, build the matching [scene study](../../docs/studies.md).
 

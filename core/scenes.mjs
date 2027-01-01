@@ -4,6 +4,7 @@ import { inspectPNG } from './png.mjs'
 import { directions } from './motion.mjs'
 import { canStand } from './ground.mjs'
 import { traceRoute } from './route.mjs'
+import { castDesign } from './cast.mjs'
 import { atmosphere } from './atmosphere.mjs'
 import { studies } from './studies.mjs'
 
@@ -36,6 +37,7 @@ export function scenes(asset) {
         title,
         renderer,
         subject,
+        ...(study.design && { design: study.design }),
         size,
         view: renderer === 'courtyard' ? fieldView : view,
         field,
@@ -153,7 +155,8 @@ export function loadCompositions(snap, entries) {
     keys(value, ['title', 'subject', 'art', 'field', 'components', 'atmosphere'], 'scene recipe')
     const { title, subject, art, field, components = [], atmosphere: setting = false } = value
     check(typeof title === 'string' && title.trim().length > 0, 'Invalid scene title')
-    check(['rowan', 'knight'].includes(subject), 'Invalid scene subject')
+    const design = record(subject) ? castDesign(subject) : null
+    check(design || ['rowan', 'knight'].includes(subject), 'Invalid scene subject')
     validateField(field)
     traceRoute(field, false)
     traceRoute(field, true)
@@ -198,7 +201,8 @@ export function loadCompositions(snap, entries) {
     return {
       id,
       title,
-      subject,
+      subject: design ? 'cast' : subject,
+      ...(design && { design }),
       artwork: images,
       ...(lighting && { atmosphere: lighting }),
       field,

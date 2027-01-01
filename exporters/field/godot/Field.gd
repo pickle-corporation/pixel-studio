@@ -1,8 +1,8 @@
 extends Node2D
 
 const PROJECTION := Vector2(1.0, 0.405)
-const CELLS := {"rowan": Vector2(80, 96), "knight": Vector2(208, 152), "bike": Vector2(336, 208)}
-const PIVOTS := {"rowan": Vector2(40, 80), "knight": Vector2(104, 120), "bike": Vector2(168, 190)}
+const CELLS := {"cast": Vector2(128, 128), "rowan": Vector2(80, 96), "knight": Vector2(208, 152), "bike": Vector2(336, 208)}
+const PIVOTS := {"cast": Vector2(64, 112), "rowan": Vector2(40, 80), "knight": Vector2(104, 120), "bike": Vector2(168, 190)}
 var scenes: Array = JSON.parse_string(FileAccess.get_file_as_string("res://scenes.json")).scenes
 var index := 0
 var scene: Dictionary
@@ -80,7 +80,7 @@ func select_scene(number: int):
             plants.append({"zone": fx, "bend": 0.0, "rate": 0.0})
     if scene.has("air"):
         read_texture("mist")
-    for key in ["glow", "oval", "ring", "vignette", "rays", "flame", scene.subject]:
+    for key in ["glow", "oval", "ring", "vignette", "rays", "flame", scene.get("sprite", scene.subject)]:
         read_texture(key)
     for layer in scene.layers:
         read_texture(layer.file)
@@ -140,6 +140,10 @@ func available(p: Vector2) -> bool:
     return true
 
 func footfall(side: float):
+    if scene.get("form") == "hover":
+        return
+    if scene.get("form") == "wheel":
+        side = 0.0
     var foot := actor + Vector2.from_angle(direction * PI / 4).orthogonal() * side * Vector2(6, 3) * depth()
     if fx("tracks"):
         tracks.append(foot)
@@ -175,9 +179,10 @@ func walk(axis: Vector2, running: bool, dt: float):
     else:
         actor += step * PROJECTION
         direction = posmod(roundi(step.angle()*4/PI), 8)
-        var last := floori(phase * 2)
+        var marks := 12 if scene.get("form") == "wheel" else 2
+        var last := floori(phase * marks)
         phase += step.length() / stride
-        if starting or floori(phase * 2) != last:
+        if starting or floori(phase * marks) != last:
             footfall(1.0 if last else -1.0)
     phase = fposmod(phase, 1.0)
 
@@ -490,7 +495,7 @@ func draw_actor(feet: Vector2):
     var frame := Rect2(Vector2(col,row)*cell,cell)
     var factor := depth()*(1-0.48*fx("scale") if scene.custom else 1.0)
     var tint := Color(Color.WHITE, fx("scale") if not scene.custom and effects.has("scale") else 1.0)
-    var image: Texture2D = textures[scene.subject]
+    var image: Texture2D = textures[scene.get("sprite", scene.subject)]
     var dest := Rect2((feet-pivot*factor).round(), (cell*factor).round())
     var liquid: bool = fx("water") > 0 and inside(actor, effects.water)
     if liquid or bike or (fx("reflection") and not effects.has("water")):

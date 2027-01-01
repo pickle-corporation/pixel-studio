@@ -202,7 +202,13 @@ function createComposition({ ctx, art, hero, field, components, subject, atmosph
   }
   function surface(t, player, fx, contacts) {
     for (const [key, [x, y]] of Object.entries(contacts)) {
-      if (lastFeet[key] || player.action === 'idle') continue
+      if (player.action === 'idle') continue
+      if (lastFeet[key]) {
+        if (key !== 'wheel' || hypot(x - lastFeet[key][0], y - lastFeet[key][1]) < 4) {
+          contacts[key] = lastFeet[key]
+          continue
+        }
+      }
       if (fx.water && inside(x, y, lake))
         ripples.push({ x, y, t, power: player.action === 'run' ? 1 : 0.6 })
       else if (fx.tracks) {
@@ -213,8 +219,11 @@ function createComposition({ ctx, art, hero, field, components, subject, atmosph
         prints.fillStyle = '#f0fbff99'
         prints.fillRect(-6, -3, 13, 7)
         prints.fillStyle = '#192342ab'
-        prints.fillRect(-6, -3, 4, 6)
-        prints.fillRect(0, -3, 6, 6)
+        if (key === 'wheel') prints.fillRect(-6, -2, 13, 4)
+        else {
+          prints.fillRect(-6, -3, 4, 6)
+          prints.fillRect(0, -3, 6, 6)
+        }
         prints.restore()
       }
     }

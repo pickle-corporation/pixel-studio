@@ -8,6 +8,7 @@ import { proof } from '../exporters/panorama/proof.mjs'
 import { panoramaFiles } from './panorama.mjs'
 import { mapFiles } from './maps.mjs'
 import { assemblyFiles } from './assemblies.mjs'
+import { castFiles, sceneActor } from './cast.mjs'
 import { characterFiles } from './characters.mjs'
 import { loadProject } from './project.mjs'
 import { scenes } from './scenes.mjs'
@@ -173,6 +174,7 @@ function render(root, gallery = false) {
       comparisons.push({ file: 'reviews/scenes/' + id + '.html', bytes: Buffer.from(body) })
     }
     const recipes = scenes(first)
+    const cast = new Map()
     for (const study of studies) {
       const { id, title, effects, custom } = study
       const primary = Object.keys(effects)[0]
@@ -182,7 +184,12 @@ function render(root, gallery = false) {
         effects: primary ? { [primary]: effects[primary] } : {},
         poster: custom ? null : preview(id),
       })
-      const actor = !study.subject || study.subject === 'rowan' ? first.variants[0] : undefined
+      let actor = !study.subject || study.subject === 'rowan' ? first.variants[0] : undefined
+      if (study.design) {
+        const key = JSON.stringify(study.design)
+        if (!cast.has(key)) cast.set(key, sceneActor(study.design))
+        actor = cast.get(key)
+      }
       const recipe = recipes.find((scene) => scene.id === id)
       const components = recipe.renderer === 'composition' ? playback(recipe).fx : undefined
       const artwork = { ...study.artwork }
@@ -272,7 +279,10 @@ function render(root, gallery = false) {
   for (const asset of project.assets) if (asset.panorama) sprites.push(...panoramaFiles(asset))
   for (const asset of project.assets) if (asset.volume) sprites.push(...volumeFiles(asset))
   for (const asset of project.assets) if (asset.effect) sprites.push(...effectFiles(asset))
-  for (const asset of project.assets) if (asset.rig) sprites.push(...characterFiles(asset))
+  for (const asset of project.assets) {
+    if (asset.cast) sprites.push(...castFiles(asset))
+    else if (asset.rig) sprites.push(...characterFiles(asset))
+  }
   for (const asset of project.assets) if (asset.assembly) sprites.push(...assemblyFiles(asset))
   for (const asset of project.assets)
     if (asset.map || asset.terrain) sprites.push(...mapFiles(asset))

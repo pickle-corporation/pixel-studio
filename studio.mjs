@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createCast } from './core/cast.mjs'
 import { demo, inspect, marketplace, projects } from './core/distribution.mjs'
 import { selectStudies } from './core/studies.mjs'
 import { createCompositions, createField } from './core/field.mjs'
@@ -26,6 +27,7 @@ const usage = [
   'node studio.mjs anchor DIR ID',
   'node studio.mjs mode DIR ID layers|volume|both',
   'node studio.mjs character DIR ID',
+  'node studio.mjs cast NEW_DIR ID PROMPT [DESIGN.json]',
   'node studio.mjs volume DIR ID',
   'node studio.mjs edit DIR ID DESTINATION',
   'node studio.mjs retouch DIR ID WORKSHOP',
@@ -68,6 +70,11 @@ try {
   } else if (command === 'mode' && root && args.length === 2) {
     setMode(root, ...args)
     console.log(args[0] + ' · ' + args[1])
+  } else if (command === 'cast' && root && [2, 3].includes(args.length)) {
+    createCast(root, ...args)
+    build(root)
+    verify(root)
+    console.log(root + '/reviews/index.html')
   } else if (command === 'character' && root && args.length === 1) {
     console.log(character(root, args[0]))
   } else if (command === 'style' && root && args.length === 1) {
