@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { fieldFiles } from './atlas.mjs'
 import { scenes } from '../../core/scenes.mjs'
+import { mistTexture } from '../../core/atmosphere.mjs'
 import { playback } from '../../core/playback.mjs'
 import { brushes } from '../../core/brushes.mjs'
 import { check, json } from '../../core/io.mjs'
@@ -43,6 +44,7 @@ function compile(asset, selection, save) {
     names.add(name)
   }
   for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
+  if (selection.some((s) => s.atmosphere)) texture('mist', mistTexture())
   for (const subject of new Set(selection.map((s) => s.subject))) {
     if (subject === 'rowan') texture('rowan', Buffer.from(asset.variants[0].png, 'base64'))
     else texture(subject, template('../scenes/' + subject + '.png'))

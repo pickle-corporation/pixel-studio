@@ -78,6 +78,8 @@ func select_scene(number: int):
         effects[fx.kind] = fx
         if fx.kind == "plants":
             plants.append({"zone": fx, "bend": 0.0, "rate": 0.0})
+    if scene.has("air"):
+        read_texture("mist")
     for key in ["glow", "oval", "ring", "vignette", "rays", "flame", scene.subject]:
         read_texture(key)
     for layer in scene.layers:
@@ -306,7 +308,36 @@ func draw_layer(layer: Dictionary, feet: Vector2):
     else:
         draw_texture_rect(textures[layer.file], rect, false, tint)
 
+func draw_atmosphere():
+    var shift := -8.0 + roundf(7.0*(320.0-actor.x)/320.0)
+    for l in scene.get("air", []):
+        var pos := Vector2(shift + l.x*1.025, l.y)
+        var size := Vector2(l.w,l.h)
+        var color := Color.hex((int(l.color) << 8) | 255)
+        var power := float(l.alpha)
+        match l.brush:
+            "mist":
+                var x: float = fposmod(t*l.speed+l.y*3.0,l.w)-l.w
+                while x < view.x:
+                    brush("mist",Vector2(x+l.w/2,l.y+sin(t*0.72+l.y)*4),size,color,power)
+                    x += l.w
+            "rays":
+                brush("rays",xy(l)+Vector2(7*sin(t),0),size,color,power)
+            "lamp":
+                power *= 0.92+0.05*sin(11*t+l.x)+0.03*cos(19*t)
+                brush("glow",pos,size*1.55,color,power)
+                brush("glow",pos,size*0.48,Color("ffb23a"),power)
+                brush("glow",pos,Vector2(17,19),Color("fff5b2"),power)
+            "crystal":
+                brush("glow",pos,size*1.4,color,power*(0.76+0.24*sin(t*2.4+l.x*0.018)))
+                var spark := power*pow(maxf(0,sin(l.x+t*2.1)),9)
+                brush("glow",pos,Vector2(31,4),Color.WHITE,spark)
+                brush("glow",pos,Vector2(4,26),Color.WHITE,spark)
+            "glow":
+                brush("glow",xy(l),size,color,power)
+
 func draw_air():
+    draw_atmosphere()
     var haze := fx("haze")
     if scene.custom and haze:
         var fog: Dictionary = effects.haze
@@ -495,6 +526,11 @@ func draw_actor(feet: Vector2):
         var distance := feet.distance_to(xy(effects.bloom)-camera)
         var heat := clampf(1.0-distance/143.0,0,1)*fx("bloom")
         tint *= Color(1.0+heat*0.5, 1.0+heat*0.1, 1.0-heat*0.25)
+    for l in scene.get("air", []):
+        if l.brush == "lamp" or l.brush == "crystal":
+            var center := Vector2(-8+roundf(7*(320-actor.x)/320)+1.025*l.x,l.y)
+            var gain := maxf(0,1.0-center.distance_to(actor-Vector2(0,32))/l.w)
+            tint *= Color.WHITE.lerp(Color(1.35,1.1,0.82) if l.brush == "lamp" else Color(1.23,0.92,1.33),gain)
     draw_texture_rect_region(image,dest,frame,tint)
     if fx("reflection") and not bike:
         var shine := pow(maxf(0,cos(t*3+actor.x*0.04)),8)*fx("reflection")
@@ -503,6 +539,7 @@ func draw_actor(feet: Vector2):
         brush("glow", highlight,Vector2(12,16), Color("fff7bd"), shine)
 
 func draw_weather():
+    var crystal: bool = scene.get("climate", "") == "crystal"
     for i in 56:
         var u := fposmod(137*i+t*(2+i%4),view.x)
         var v := view.y*(0.52+0.38*sin(i*8.6+t*0.22))
@@ -510,8 +547,8 @@ func draw_weather():
         var p := Vector2(u,v)
         var amount := fx("fireflies")*pulse
         if amount > 0:
-            brush("glow",p,Vector2(16,16),Color("b9e450"),amount*0.72)
-        dot(p,Color(1,0.93,0.6,pulse*(0.21+fx("rays")*0.48)+amount),1+i%2)
+            brush("glow",p,Vector2(16,16),Color("ee69fe" if crystal else "b9e450"),amount*0.72)
+        dot(p,Color(1,0.93,1.0 if crystal else 0.6,pulse*(0.21+fx("rays")*0.48)+amount),1+i%2)
     if fx("snow"):
         for i in 164:
             var x := fposmod(i*73+11*t+sin(i+t)*10,680)-20

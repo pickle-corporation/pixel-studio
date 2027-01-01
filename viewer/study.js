@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id)
-const { title, hint, actor, artwork, effects, levels, field, size, components, subject } =
+const { title, hint, actor, artwork, effects, levels, field, size, components, subject, atmosphere } =
   JSON.parse($('data').textContent)
 const canvas = document.querySelector('canvas'),
   ctx = canvas.getContext('2d')
@@ -50,7 +50,7 @@ let active,
   paused = false
 const pressed = (button, on) => button.setAttribute('aria-pressed', String(on))
 function controls() {
-  amount.value = Math.round(fx[active] * 100)
+  amount.value = Math.round((fx[active] ?? 0) * 100)
   document.querySelector('output').value = amount.value + '%'
   pressed($('before'), fx[active] === 0)
   pressed($('after'), fx[active] === 1)
@@ -64,6 +64,11 @@ function select() {
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === '#' + active) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
+  }
+  if (!active) {
+    $('compare').style.display = 'none'
+    document.querySelector('p').textContent = ''
+    return
   }
   const [label, description] = effects[active]
   amount.setAttribute('aria-label', label)
@@ -112,7 +117,7 @@ function reset() {
   time = 0
   Object.assign(fx, defaults)
   ctx.imageSmoothingEnabled = false
-  draw = createScene({ ctx, art, hero, actor, field, size, clips, components, subject })
+  draw = createScene({ ctx, art, hero, actor, field, size, clips, components, subject, atmosphere })
   controls()
 }
 $('reset').onclick = reset

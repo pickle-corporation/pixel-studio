@@ -73,7 +73,7 @@ async function main() {
       await page.evaluate(() => document.querySelector('#pause').click())
       const fixed = await snap()
       assert.ok((await snap()) === fixed, 'paused pose must remain stable')
-      for (const effect of id === 'trace' ? ['tracks'] : kinds) {
+      for (const effect of id === 'trace' ? ['tracks', 'atmosphere'] : [...kinds, 'atmosphere']) {
         await page.evaluate((effect) => {
           location.hash = effect
           window.onhashchange()
@@ -85,7 +85,7 @@ async function main() {
       }
     }
     assert.deepEqual(errors, [])
-    console.log('Both characters and 17 independent controls passed')
+    console.log('Both characters and 18 independent controls passed')
   } finally {
     await browser.close()
     fs.rmSync(tmp, { recursive: true, force: true })

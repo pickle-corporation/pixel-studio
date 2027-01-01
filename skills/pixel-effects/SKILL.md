@@ -5,6 +5,8 @@ description: Browse the effects catalog or create and export pixel art effects. 
 
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
+New playable compositions include automatic atmosphere. Use the [scene recipe](../../docs/scenes.md) for drifting mist, rays, painted light sources and character lighting. Check the Atmosphere slider before adding extra lights.
+
 For playable lighting, reflections or movement, follow the [scene guide](../../docs/studies.md). Use `mirror` to move the knight in reflective armor or `velocity` to steer a motorcycle with motion blur. Use `grove` for puddle splashes on foot contact. Use `forge` for bloom, `lantern` for a vignette or `snow` for a campfire. Check each effect while moving and paused.
 
 For tree transparency, depth, contact shadows, footstep dust or fireflies in a playable scene, run the [field workflow](../../docs/crossing.md) directly. Keep the reveal local to the character. Check dust at landings and shadows during flight.

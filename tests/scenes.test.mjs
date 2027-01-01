@@ -58,6 +58,9 @@ test('the skill example builds a playable web page and the same single scene in 
   const web = JSON.parse(html.match(/id="data">(.+?)<\/script>/s)[1])
   assert.partialDeepStrictEqual(web.components, frostwatch.components)
   assert.equal(web.subject, frostwatch.subject)
+  assert.equal(web.atmosphere.profile, 'frost')
+  assert.equal(web.levels.atmosphere, 1)
+  assert.ok(web.artwork.mist)
   for (const dir of ['Godot', 'Unity/Assets/PixelStudio/Resources/Crossing']) {
     const { scenes } = JSON.parse(fs.readFileSync(file('Games/' + dir + '/scenes.json')))
     assert.deepEqual(
@@ -68,6 +71,10 @@ test('the skill example builds a playable web page and the same single scene in 
     assert.equal(scene.subject, web.subject)
     assert.deepEqual([scene.spawn.x, scene.spawn.y], web.field.spawn)
     assert.deepEqual(scene.fx, web.components)
+    assert.deepEqual(scene.air, web.atmosphere.layers)
+    assert.equal(scene.climate, web.atmosphere.profile)
+    const fileName = dir === 'Godot' ? 'mist.png' : 'mist.bytes'
+    assert.equal(fs.readFileSync(file('Games/' + dir + '/' + fileName), 'base64'), web.artwork.mist)
   }
 })
 
@@ -139,4 +146,20 @@ test('rejects invalid scene ids, references, paths and effects before building a
     const field = { ...recipe.field, ...change }
     assert.throws(() => loadCompositions(snap, { thaw: { ...recipe, field } }), /scene/)
   }
+})
+
+test('existing and opted-out scenes keep the authored effects', () => {
+  for (const setting of [{}, { atmosphere: false }]) {
+    const [scene] = loadCompositions(snap, { legacy: { ...recipe, ...setting } })
+    assert.equal(scene.atmosphere, undefined)
+    assert.equal(scene.levels.atmosphere, undefined)
+  }
+  const [plain] = loadCompositions(snap, {
+    plain: { ...recipe, atmosphere: false, components: [] },
+  })
+  assert.deepEqual(plain.effects, {})
+  const [scene] = loadCompositions(snap, {
+    fresh: { ...recipe, atmosphere: 'auto', components: [] },
+  })
+  assert.equal(scene.levels.atmosphere, 1)
 })

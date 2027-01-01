@@ -115,5 +115,6 @@ export function playback(scene) {
     ...scaleAt(scene),
     layers: planes(scene),
     fx: components(scene),
+    ...(scene.atmosphere && { air: scene.atmosphere.layers, climate: scene.atmosphere.profile }),
   }
 }

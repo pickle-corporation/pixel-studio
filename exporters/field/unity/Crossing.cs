@@ -25,8 +25,15 @@ namespace PixelStudio {
             }
         }
         [Serializable]
+        public class AirLayer {
+            public string brush;
+            public float x, y, w, h, alpha, speed;
+            public int color;
+        }
+        [Serializable]
         public class Field {
-            public string id, title, subject;
+            public AirLayer[] air;
+            public string id, title, subject, climate;
             public int width, height, vw, vh, facing;
             public float pace, @base, origin, slope, ax, ay, bx, by, edge, scroll;
             public bool perspective, custom, courtyard;
@@ -296,7 +303,38 @@ namespace PixelStudio {
                 Glow(u, y + l.h * .34f, 60, 8, 0xffddb4, .58f * Fx("reflection"));
             }
         }
+        void DrawAir() {
+            if (field.air == null) return;
+            float shift = -8 + Round(7 * (320 - position.x) / 320);
+            foreach (var l in field.air) {
+                float x = shift + l.x * 1.025f, y = l.y, a = l.alpha;
+                switch (l.brush) {
+                    case "mist":
+                        float start = Repeat(time * l.speed + y * 3, l.w) - l.w;
+                        for (float left = start; left < field.vw; left += l.w)
+                            Paint(Image("mist"), left, y - l.h / 2 + Sin(time * .72f + y) * 4, l.w, l.h, Tint(l.color, a));
+                        break;
+                    case "rays":
+                        Paint(Image("rays"), l.x - l.w / 2 + Sin(time) * 7, y - l.h / 2, l.w, l.h, Tint(l.color, a));
+                        break;
+                    case "lamp":
+                        a *= .92f + .05f * Sin(11 * time + l.x) + .03f * Cos(19 * time);
+                        Glow(x, y, l.w * 1.55f, l.h * 1.55f, l.color, a);
+                        Glow(x, y, l.w * .48f, l.h * .48f, 0xffb23a, a);
+                        Glow(x, y, 17, 19, 0xfff5b2, a);
+                        break;
+                    case "crystal":
+                        Glow(x, y, l.w * 1.4f, l.h * 1.4f, l.color, a * (.76f + .24f * Sin(time * 2.4f + l.x * .018f)));
+                        float spark = a * Pow(Max(0, Sin(l.x + time * 2.1f)), 9);
+                        Glow(x, y, 31, 4, 0xffffff, spark);
+                        Glow(x, y, 4, 26, 0xffffff, spark);
+                        break;
+                    case "glow": Glow(l.x, y, l.w, l.h, l.color, a); break;
+                }
+            }
+        }
         void Atmosphere(Vector2 cam) {
+            DrawAir();
             foreach (var f in field.fx) {
                 float x = f.x - cam.x, y = f.y - cam.y, a = f.strength;
                 switch (f.kind) {
@@ -389,7 +427,14 @@ namespace PixelStudio {
             Glow(p.x, p.y, s * 62, s * 11, 0x081119, a);
             bool behind = direction >= 5;
             if (behind) Lamp(p, s);
-            Paint(sprite, x, y, s * w, s * h, Tint(0xffffff, a));
+            Color lit = Tint(0xffffff, a);
+            if (field.air != null) foreach (var l in field.air) {
+                if (l.brush != "lamp" && l.brush != "crystal") continue;
+                var center = new Vector2(-8 + Round(7 * (320 - position.x) / 320) + l.x * 1.025f, l.y);
+                float gain = Clamp01(1 - Vector2.Distance(center, position - new Vector2(0, 32)) / l.w);
+                lit *= Color.Lerp(Color.white, l.brush == "lamp" ? new Color(1.35f, 1.1f, .82f) : new Color(1.23f, .92f, 1.33f), gain);
+            }
+            Paint(sprite, x, y, s * w, s * h, lit);
             if (!behind) Lamp(p, s);
             if (knight && Fx("reflection") > 0) {
                 float glint = Pow(Max(0, Cos(time * 2 + position.x * .03f)), 8) * Fx("reflection");
@@ -407,6 +452,7 @@ namespace PixelStudio {
             Glow(x, y, 39, 39, 0xffed9b, .88f);
         }
         void Particles() {
+            bool crystal = field.climate == "crystal";
             float snow = Fx("snow"), flies = Fx("fireflies"), rays = Fx("rays");
             int count = snow > 0 ? 145 : 55;
             for (int i = 0; i < count; i++) {
@@ -415,9 +461,9 @@ namespace PixelStudio {
                 float y = Repeat(i * 83 + time * (snow > 0 ? 17 + 12 * d : 3), field.vh);
                 if (snow > 0) Box(x, y, d, d, 0xf0faff, snow * (.37f + i % 7 * .09f));
                 float a = Pow(Max(0, Sin(i * 3 + time)), 2);
-                if (flies > 0 && i < 41) Glow(x, y, 14, 14, 0xbeff72, flies * a * .71f);
+                if (flies > 0 && i < 41) Glow(x, y, 14, 14, crystal ? 0xee69fe : 0xbeff72, flies * a * .71f);
                 if (snow == 0 || flies > 0)
-                    Box(x, y, d * .7f, 1.3f, 0xffef99, a * (.46f + .45f * Max(flies, rays)));
+                    Box(x, y, d * .7f, 1.3f, crystal ? 0xffeaff : 0xffef99, a * (.46f + .45f * Max(flies, rays)));
             }
             if (Fx("vignette") > 0) {
                 Paint(Image("vignette"), 0, 0, field.vw, field.vh, Tint(0x03051a, Fx("vignette")));

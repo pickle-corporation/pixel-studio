@@ -4,6 +4,7 @@ import { inspectPNG } from './png.mjs'
 import { directions } from './motion.mjs'
 import { canStand } from './ground.mjs'
 import { traceRoute } from './route.mjs'
+import { atmosphere } from './atmosphere.mjs'
 import { studies } from './studies.mjs'
 
 const view = [640, 360]
@@ -39,6 +40,7 @@ export function scenes(asset) {
         view: renderer === 'courtyard' ? fieldView : view,
         field,
         artwork,
+        ...(study.atmosphere && { atmosphere: study.atmosphere }),
         effects,
         components:
           study.components ??
@@ -148,14 +150,17 @@ export function loadCompositions(snap, entries) {
         !['night', 'crossing', 'all', 'index', 'constructor'].includes(id),
       'Invalid scene id ' + id,
     )
-    keys(value, ['title', 'subject', 'art', 'field', 'components'], 'scene recipe')
-    const { title, subject, art, field, components } = value
+    keys(value, ['title', 'subject', 'art', 'field', 'components', 'atmosphere'], 'scene recipe')
+    const { title, subject, art, field, components = [], atmosphere: setting = false } = value
     check(typeof title === 'string' && title.trim().length > 0, 'Invalid scene title')
     check(['rowan', 'knight'].includes(subject), 'Invalid scene subject')
     validateField(field)
     traceRoute(field, false)
     traceRoute(field, true)
-    check(Array.isArray(components) && components.length > 0, 'Expected scene components')
+    check(
+      Array.isArray(components) && (components.length > 0 || Object.hasOwn(value, 'atmosphere')),
+      'Expected scene components',
+    )
     const effects = {}
     const levels = {}
     for (const component of components) {
@@ -176,6 +181,15 @@ export function loadCompositions(snap, entries) {
       levels[kind] = strength
     }
     const images = artwork(snap, art)
+    let lighting
+    if (setting !== false) {
+      lighting = atmosphere(setting, Buffer.from(images.land, 'base64'), components)
+      effects.atmosphere = [
+        'Atmosphere',
+        'Compare moving mist, shafts and local light on the character.',
+      ]
+      levels.atmosphere = 1
+    }
     if (effects.fire)
       images.hearth = readFileSync(
         new URL('../viewer/studies/snow-hearth.png', import.meta.url),
@@ -186,6 +200,7 @@ export function loadCompositions(snap, entries) {
       title,
       subject,
       artwork: images,
+      ...(lighting && { atmosphere: lighting }),
       field,
       effects,
       levels,

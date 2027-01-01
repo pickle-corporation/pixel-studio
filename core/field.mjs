@@ -145,6 +145,11 @@ export function makeField(snap, a) {
 export function createCompositions(root, recipe) {
   const snap = snapshot(path.dirname(recipe))
   const compositions = snap.parse(path.basename(recipe))
+  // Persist the default only for new projects. Rebuilds of old projects stay unchanged.
+  for (const scene of Object.values(compositions ?? {})) {
+    if (scene && typeof scene === 'object' && !Array.isArray(scene) && scene.atmosphere === undefined)
+      scene.atmosphere = 'auto'
+  }
   loadCompositions(snap, compositions)
   const images = new Set(Object.values(compositions).flatMap(({ art }) => Object.values(art)))
   check(!images.has('sources/images/clearing.png'), 'Use a distinct name for your landscape')

@@ -1,4 +1,4 @@
-function createComposition({ ctx, art, hero, field, components, subject }) {
+function createComposition({ ctx, art, hero, field, components, subject, atmosphere }) {
   const { round, sin, cos, PI, hypot, max, min, atan2 } = Math
   const zones = Object.fromEntries(components.map((c) => [c.kind, c]))
   const { water: lake, fire, sunset: sun, plants: brush } = zones
@@ -16,6 +16,7 @@ function createComposition({ ctx, art, hero, field, components, subject }) {
   }
   const ground = buffer(640, 360)
   ground.drawImage(art.land, 0, 0, 640, 360)
+  const lighting = atmosphere && createAtmosphere(ctx, art.mist, atmosphere, buffer, glow, ground)
   const sky = buffer(640, 360)
   const far = buffer(640, 360)
   far.filter = 'blur(3px)'
@@ -284,6 +285,7 @@ function createComposition({ ctx, art, hero, field, components, subject }) {
       y = round(player.y),
       pan = (320 - x) / 320
     landscape(t, pan, fx)
+    if (lighting && fx.atmosphere) lighting.behind(t, pan, fx.atmosphere)
     const scale = travelScale(field, y) * (1 - 0.48 * (fx.scale ?? 0))
     actor.clearRect(0, 0, 384, 301)
     const contacts = {}
@@ -299,6 +301,7 @@ function createComposition({ ctx, art, hero, field, components, subject }) {
         contacts[foot] = [x + (u - p.pivot[0]) * scale, y + (v - p.pivot[1]) * scale]
       }
     }
+    if (lighting && fx.atmosphere) lighting.actor(actor, x, y, pan, fx.atmosphere)
     surface(t, player, fx, contacts)
     if (fire && y >= fire.y) hearth(t, fx)
     if (brush && y >= brush.y) foliage(t, dt, player, fx.plants)
@@ -349,8 +352,9 @@ function createComposition({ ctx, art, hero, field, components, subject }) {
         const u = round(((i * 137) % 640) + sin(i + t * 0.7) * 13),
           v = round(202 + sin(i * 31.3 + t * 0.39) * 108)
         const strength = fx.fireflies * max(0, sin(i * 3 + t)) ** 2
-        glow(u, v, 10, 9, '#a4fc57', strength * 0.56)
-        glow(u, v, 2, 2, '#ffff94', strength)
+        const purple = fx.atmosphere && atmosphere?.profile === 'crystal'
+        glow(u, v, 10, 9, purple ? '#ee69fe' : '#a4fc57', strength * 0.56)
+        glow(u, v, 2, 2, purple ? '#ffeaff' : '#ffff94', strength)
       }
     if (fx.vignette) {
       ctx.globalAlpha = fx.vignette

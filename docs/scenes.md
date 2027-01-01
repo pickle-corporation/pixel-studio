@@ -28,6 +28,20 @@ Place a 16:9 landscape next to the recipe under `sources/images/pass.png`. Use a
 }
 ```
 
+## Automatic atmosphere
+
+New projects created with `compose` default to `"atmosphere": "auto"` on each scene. The builder samples the landscape colors and reads weather and lighting components. It selects a profile and locates bright clusters for lamps and crystal light. Mist passes behind the character. Nearby lights tint the moving sprite. Web, Godot and Unity use the same positions and wind speeds. Their blending and beam shapes differ.
+
+| Value | Look |
+| --- | --- |
+| `"sunlit"` | Golden shafts, pale mist and highlights |
+| `"frost"` | Two depths of cold mist and warm points of light |
+| `"crystal"` | Low violet fog, pulsing crystals and lilac fireflies |
+| `"ambient"` | Soft drifting haze, with local lights in dark paintings |
+| `false` | Use only the listed components |
+
+Set the value next to `subject` to override the palette analysis. The web review includes an **Atmosphere** control for comparison. An explicit zero for `haze`, `rays` or `bloom` suppresses the matching automatic pass. The mist follows the height of your haze zone. Existing projects keep their original appearance until you add `"atmosphere": "auto"` to a composition in `scenes/crossing.json` and rebuild. Gallery studies keep their original lighting.
+
 ## Fit the scene
 
 - Use `rowan` or `knight`. For motorcycle controls use the `velocity` example.

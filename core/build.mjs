@@ -12,6 +12,7 @@ import { characterFiles } from './characters.mjs'
 import { loadProject } from './project.mjs'
 import { scenes } from './scenes.mjs'
 import { material } from '../exporters/scenes/materials.mjs'
+import { mistTexture } from './atmosphere.mjs'
 import { playback } from './playback.mjs'
 import { decodeRGBA, encodeRGBA } from './png.mjs'
 
@@ -91,6 +92,7 @@ export function page(name, data, home) {
       : ''
   const renderer = data.renderer ?? data.id
   const js =
+    (name === 'study' && data.atmosphere ? template('studies/atmosphere.js') + '\n' : '') +
     (name === 'study' && data.subject === 'knight' ? template('studies/knight.js') + '\n' : '') +
     (name === 'study' && ['titan', 'relic', 'sanctum'].includes(renderer)
       ? template('studies/occlusion.js') + '\n'
@@ -177,13 +179,14 @@ function render(root, gallery = false) {
       cards.push({
         id,
         title,
-        effects: { [primary]: effects[primary] },
+        effects: primary ? { [primary]: effects[primary] } : {},
         poster: custom ? null : preview(id),
       })
       const actor = !study.subject || study.subject === 'rowan' ? first.variants[0] : undefined
       const recipe = recipes.find((scene) => scene.id === id)
       const components = recipe.renderer === 'composition' ? playback(recipe).fx : undefined
       const artwork = { ...study.artwork }
+      if (study.atmosphere) artwork.mist = mistTexture().toString('base64')
       if (components && effects.wear) {
         const surface = { ...recipe, effects: { wear: 1 } }
         artwork.weathered = material(
