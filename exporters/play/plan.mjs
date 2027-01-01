@@ -1,3 +1,4 @@
+import { attackPlan } from '../../core/attack-art.mjs'
 import { gameplay } from '../../core/gameplay.mjs'
 import { sideView, platformPlan } from '../platform/plan.mjs'
 import { artRequests } from '../../core/art-requests.mjs'
@@ -61,6 +62,7 @@ export function playPlan(prompt) {
     land: null,
     jobs,
     gameplay: motion,
+    attackFX: attackPlan(prompt,motion.combat),
     parallax,
     snow,
     mist,

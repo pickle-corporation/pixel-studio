@@ -47,6 +47,12 @@ If you change the proposed roster, run `node studio.mjs play-plan "$prompt" --en
 
 With groups, total count comes from the sum of group sizes (12 opponents maximum). Put enemy settings on each group. Phase settings override that group's attack, behavior, damage, speed, sight, reach, windup, recovery or burst. Ranged attacks fire 1–5 shots in a fan. Bosses default to 9 HP and two phases, ordinary groups to 3 HP and one phase. Each group can have 1–6 phases. Start at 100%. Each following percentage must round down to a distinct lower positive HP value. Each transition stops the hit at that threshold, clears the owner's projectiles and grants 24 ticks of protection. Check the warning, health divisions, shifts and final kill at game scale.
 
+## Automatic attack effects
+
+Every combat plan includes `attackFX`. The plugin chooses [catalogue](effects.md) clips from the weapon, enemy descriptions, behavior and individual boss phases. Check the planned weapon and attack modes against the prompt. Give each group its own description and preserve any named elemental attacks. The exporter recalculates the choices after the host resolves gameplay. No extra image requests or manual preset selection are needed.
+
+The two engines share a pixel atlas with 16 orientations. Each attack has five frames, including a short launch frame for projectiles. The view synchronizes charging, impacts and phase changes to the combat clock. Colored warnings mark the actual firing directions. Unsupported visual themes use a compatible preset. Verify any requested choreography at game scale.
+
 ## Play
 
 Hold F to attack the closest visible opponent in reach. With no target a ranged attack follows facing. X evades during an active dash if the movement plan includes one. Red marks show incoming attacks. Move out of the locked direction during the warning. Hits grant 45 ticks of protection. R restarts and restores enemies. Losing all health restarts the encounter after 48 ticks.

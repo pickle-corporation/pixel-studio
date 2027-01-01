@@ -4,6 +4,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { attackPlan, attackSheet } from '../core/attack-art.mjs'
+import { decodeImage } from '../core/png.mjs'
 import { gameplay } from '../core/gameplay.mjs'
 import { playPlan, fieldEnemies } from '../exporters/play/plan.mjs'
 
@@ -290,4 +292,82 @@ test('Phase instructions stay with one boss and never inflate the roster', () =>
     ],
   )
   assert.equal(roster('Fight 2 archers and a boss in two phases, one melee and one ranged.').count, 3)
+})
+
+test('Combat resolves catalogue clips per actor and phase with no extra art requests', () => {
+  const text =
+    'A scout shoots a laser. Fight two archers and a boss with 3 phases. Phase 1: melee claws. Phase 2: ranged ice. Phase 3: 3 fire projectiles.'
+  for (const prompt of [text, 'Short platformer. ' + text]) {
+    const { attackFX: fx, jobs } = playPlan(prompt)
+    assert.deepEqual(
+      fx.actions.map((a) => a.preset),
+      ['projectiles/laser-bolt', 'projectiles/arrow', 'melee/claw-swipe', 'ice/ice-lance', 'fire/fireball'],
+    )
+    assert.deepEqual(
+      fx.foes.map((f) => f.phases),
+      [[18], [23, 28, 33]],
+    )
+    assert.ok(!jobs.some((j) => j.id === 'attacks'))
+  }
+  assert.equal(playPlan('Un village sans combat.').attackFX, undefined)
+  const french = playPlan('Une archère tire des flèches. Affronte une sentinelle et un boss en trois phases.')
+  assert.equal(french.attackFX.actions[0].preset, 'projectiles/arrow')
+  assert.equal(french.attackFX.actions[1].preset, 'projectiles/laser-bolt')
+  assert.equal(
+    playPlan('Un duelliste à la rapière. Affronte un boss à deux phases.').attackFX.actions[0].preset,
+    'melee/thrust',
+  )
+})
+
+test('All directional combat clips fit inside their cells and identical actions share rows', () => {
+  const names = [
+    'sword',
+    'claw',
+    'double slash',
+    'spear',
+    'laser',
+    'water',
+    'arcane',
+    'ice',
+    'fire',
+    'arrow',
+    'laser',
+  ]
+  const groups = names.map((name, i) => ({ name, phases: [{ attack: i < 4 ? 'melee' : 'ranged' }] }))
+  const plan = attackPlan('A hero.', { weapon: 'ranged', groups })
+  assert.equal(plan.actions.length, names.length)
+  assert.deepEqual(plan.foes.at(-1), plan.foes[4])
+  const { pixels, width, height } = decodeImage(attackSheet(plan), 'attacks')
+  const coverage = new Uint16Array((width * height) / 4096)
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      if (!pixels[4 * (y * width + x) + 3]) continue
+      assert.ok(x % 64 > 0 && x % 64 < 63 && y % 64 > 0 && y % 64 < 63, 'FX clipped at ' + x + ',' + y)
+      coverage[(y >> 6) * 16 + (x >> 6)]++
+    }
+  assert.ok(coverage.every((count) => count > 0))
+})
+
+test('Explicit projectile and phase instructions take priority over scenery', () => {
+  const player = (s) => playPlan(s).attackFX.actions[0].preset
+  assert.equal(player('Une magicienne tire du feu sans glace. Combat.'), 'fire/fireball')
+  assert.equal(player('Shoot a laser without arrows. Fight two guards.'), 'projectiles/laser-bolt')
+  assert.equal(
+    player('Un temple de glace. Une sorcière tire des boules de feu. Affronte 2 archers.'),
+    'fire/fireball',
+  )
+  assert.equal(
+    player('A water temple. A scout shoots a laser. Fight two sentries.'),
+    'projectiles/laser-bolt',
+  )
+  for (const s of [
+    'Fight a boss with two phases: 1 ranged ice, 2 ranged fire.',
+    'Fight a boss with two phases. Phase 1: ranged ice. Phase 2: ranged fire.',
+  ]) {
+    const fx = playPlan(s).attackFX
+    assert.deepEqual(
+      fx.actions.slice(1).map((a) => a.preset),
+      ['ice/ice-lance', 'fire/fireball'],
+    )
+  }
 })

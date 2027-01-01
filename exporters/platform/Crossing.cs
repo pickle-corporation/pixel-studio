@@ -22,6 +22,7 @@ public sealed class Crossing : MonoBehaviour {
         public int checkpoint, span, goal, backWidth;
         public int[] tokens;
         public Combat.Config combat;
+        public AttackFX attackFX;
         public Vector2[] enemies;
         public bool hot, snow, parallax;
     }
@@ -95,7 +96,7 @@ public sealed class Crossing : MonoBehaviour {
     void Restart(bool full) {
         motion=new Motion();
         puff=0;
-        if(full) { BeginBattle(world.combat,world.enemies); taken.Clear(); checkpoint=tick=falls=0; t=0; }
+        if(full) { BeginBattle(world.combat,world.enemies,world.attackFX); taken.Clear(); checkpoint=tick=falls=0; t=0; }
         ground=checkpoint;
         x=checkpoint==0?91:platforms[checkpoint].x+72;
         y=platforms[checkpoint].y;

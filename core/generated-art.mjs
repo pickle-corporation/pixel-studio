@@ -1,3 +1,4 @@
+import { attackSheet } from './attack-art.mjs'
 import { enemyId } from './art-requests.mjs'
 import { check } from './io.mjs'
 import { decodeImage, encodeRGBA } from './png.mjs'
@@ -148,7 +149,7 @@ export function projectedLand(bytes) {
   blit({ src, x: floor((w - width) / 2), y: floor((h - height) / 2), width, height }, out, 0, 0, 960, 540)
   return encodeRGBA(out)
 }
-export function exportEnemies(combat, generated, paths, read, texture) {
+export function exportEnemies(attackFX, combat, generated, paths, read, texture) {
   if (!combat) return
   const files = Array.isArray(paths) ? paths : [paths]
   const count = combat.groups?.length ?? 1
@@ -158,6 +159,7 @@ export function exportEnemies(combat, generated, paths, read, texture) {
     check(generated ? generated[id] : files[i], 'Combat requires an enemy sprite sheet for ' + id)
     texture(id, enemySheet(generated ? generated[id] : read(files[i]), combat.groups?.[i].boss ? 2 : 1))
   }
+  texture('attacks', attackSheet(attackFX))
 }
 export function enemySheet(bytes, scale = 1) {
   return actorFrames(

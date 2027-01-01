@@ -52,6 +52,7 @@ namespace PixelStudio {
         [Serializable]
         public class Field {
             public Combat.Config combat;
+            public AttackFX attackFX;
             public Vector2[] enemies;
             public AirLayer[] air;
             public float[] lux, windLux;
@@ -170,7 +171,7 @@ namespace PixelStudio {
             remainder = 0;
             actionPending = firePending = false;
             field = book.scenes[index = slot % book.scenes.Length];
-            BeginBattle(field.combat,field.enemies);
+            BeginBattle(field.combat,field.enemies,field.attackFX);
             effects.Clear();
             marks.Clear();
             foreach (var f in field.fx) {

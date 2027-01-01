@@ -140,7 +140,8 @@ export function exportPlatform(dest, prompt, file, input, files) {
     save('', 'gameplay.json', json(plan.gameplay))
     tex('panorama', panorama)
     tex('hero', actor)
-    exportEnemies(world.combat, files, input.enemy, read, tex)
+    world.attackFX = plan.attackFX
+    exportEnemies(plan.attackFX, world.combat, files, input.enemy, read, tex)
     const depth = files?.depth ?? (input.depth ? read(input.depth) : null)
     stageDepth(world, plan, source, depth, !!propArt, tex)
     props(tex, world, plan.seed, propArt)

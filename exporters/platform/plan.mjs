@@ -1,3 +1,4 @@
+import { attackPlan } from '../../core/attack-art.mjs'
 import { gameplay } from '../../core/gameplay.mjs'
 import { check, hash } from '../../core/io.mjs'
 import { artRequests, depthOptions } from '../../core/art-requests.mjs'
@@ -19,6 +20,7 @@ export function platformPlan(prompt, rules) {
     prompt,
     layout: 'platformer',
     gameplay: motion,
+    attackFX: attackPlan(prompt,motion.combat),
     land: null,
     actor: null,
     jobs: artRequests(prompt, 'platformer', motion.combat),

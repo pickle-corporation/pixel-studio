@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { verifyPassage } from '../../core/passage/index.mjs'
 import { templates } from '../field/index.mjs'
+import { attackPlan } from '../../core/attack-art.mjs'
 import { exportEnemies } from '../../core/generated-art.mjs'
 import { resolvePlay, fieldEnemies } from './plan.mjs'
 import { actions, wardrobe, sheet } from './actor.mjs'
@@ -189,6 +190,7 @@ export function play(dest, prompt, file, saved, generated) {
   if (!saved && sideView(prompt)) return exportPlatform(dest, prompt, file, input, generated)
   const { gameplay: custom, enemy, ...world } = input
   const motion = gameplay(prompt, false, custom)
+  const attackFX = attackPlan(prompt, motion.combat)
   const entries = world.scenes ?? [world]
   check(Array.isArray(entries) && entries.length, 'No scenes')
   const specs = entries.map(({ prompt: story = prompt, ...options }) =>
@@ -219,14 +221,15 @@ export function play(dest, prompt, file, saved, generated) {
   try {
     templates(save, motion)
     save('', 'gameplay.json', json(motion))
-    if (generated) save('', 'plan.json', json({ ...generated.plan, gameplay: motion }))
+    if (generated) save('', 'plan.json', json({ ...generated.plan, gameplay: motion, attackFX }))
     for (const [name, bytes] of Object.entries(brushes())) texture(name, bytes)
     texture('mist', mistTexture())
     const cache = new Set()
-    exportEnemies(motion.combat, generated?.enemies, enemy, read, texture)
+    exportEnemies(attackFX, motion.combat, generated?.enemies, enemy, read, texture)
     const scenes = specs.map((s) => ({
       ...makeScene(s, read, texture, cache, specs, generated),
       ...fieldEnemies(motion.combat, s),
+      attackFX,
     }))
     const manifest = json({ version: 2, scenes })
     save('Godot', 'scenes.json', manifest)

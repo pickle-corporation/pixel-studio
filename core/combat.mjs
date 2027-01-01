@@ -186,7 +186,7 @@ function phaseSettings(description) {
   else if (/patrol|patrouill/.test(description)) phase.behavior = 'patrol'
   return phase
 }
-function inferGroups(prompt) {
+export function encounterDescriptions(prompt) {
   const names = []
   const instructions = []
   for (let sentence of prompt.split(/[.!?;]/)) {
@@ -209,6 +209,11 @@ function inferGroups(prompt) {
       names[names.length - 1] += '.' + sentence
     } else names.push(...encounterList(sentence))
   }
+  return { names, instructions }
+}
+
+function inferGroups(prompt) {
+  const { names, instructions } = encounterDescriptions(prompt)
   if (names.length < 2 && !names.some((s) => /\bboss\b/i.test(s))) return
   const singleBoss = names.filter((s) => /\bboss\b/i.test(s)).length === 1
   return names.map((name) => {

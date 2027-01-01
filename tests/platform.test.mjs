@@ -88,6 +88,8 @@ test('One input generates shared clips for cast, Godot and Unity and respects ex
   for (const name of readdirSync(join(out, 'Godot')).filter((x) => x.endsWith('.png'))) {
     assert.ok(read(out, 'Godot/' + name).equals(read(out, res + name.replace('.png', '.bytes'))))
   }
+  assert.ok(!existsSync(join(out, 'Godot/attacks.png')))
+  assert.ok(!existsSync(join(out, res + 'attacks.bytes')))
   const sheet = read(out, 'Godot/hero.png')
   assert.ok(sheet.equals(read(actor, 'reviews/characters/flint/sheet.png')))
   const { width, height, pixels } = decodeImage(sheet, 'hero')
@@ -249,6 +251,12 @@ test('Host can supply enemy art and combat intent even for an unfamiliar metapho
     env: { ...process.env, PIXEL_STUDIO_IMAGEGEN: '' },
   })
   const scene = world(out)
+  const effects = read(out, 'Godot/attacks.png')
+  assert.deepEqual(effects, read(out, 'Unity/Assets/PixelStudio/Resources/Crossing/attacks.bytes'))
+  const { width, height } = decodeImage(effects, 'attacks')
+  assert.deepEqual([width, height], [1024, (13 + scene.attackFX.actions.length * 5) * 64])
+  assert.deepEqual(scene.attackFX, JSON.parse(read(out, 'plan.json')).attackFX)
+
   assert.equal(scene.enemies.length, 2)
   assert.equal(scene.combat.weapon, 'ranged')
   assert.deepEqual(scene.combat, JSON.parse(read(out, 'gameplay.json')).combat)

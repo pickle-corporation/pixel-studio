@@ -12,7 +12,7 @@ const adapter = '../adapters/pixelfx/pixelfx.cjs'
 const catalogPath = '../adapters/pixelfx/catalog.cjs'
 const referencePath = '../adapters/pixelfx/reference.json'
 let library
-function catalog() {
+export function catalog() {
   return (library ??= catalogRuntime(require(catalogPath), require(referencePath)))
 }
 const labels = { studio: 'Pixel Studio', pixelfx: 'Catalog' }

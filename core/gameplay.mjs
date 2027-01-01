@@ -43,13 +43,14 @@ function infer(text, side) {
   return collect ? { rules, collect } : { rules }
 }
 
+export function positivePrompt(prompt) {
+  return prompt.replace(/\b(?:sans|without|no|pas de)\b[^,.;]*?(?=\b(?:avec|mais|with|but)\b|[,.;]|$)/gi, '')
+}
+
 export function gameplay(prompt, side, custom) {
   const controller = side ? 'platformer' : 'eight-way'
   const normalized = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  const positive = prompt.replace(
-    /\b(?:sans|without|no|pas de)\b[^,.;]*?(?=\b(?:avec|mais|with|but)\b|[,.;]|$)/gi,
-    '',
-  )
+  const positive = positivePrompt(prompt)
   const text = positive.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   const plan = custom === undefined ? { controller, ...infer(text, side) } : custom
   check(
