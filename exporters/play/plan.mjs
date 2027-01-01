@@ -52,20 +52,52 @@ function recipePlan(prompt) {
 export function playPlan(prompt) {
   if (sideView(prompt)) return platformPlan(prompt)
   const { layout, parallax, snow, mist, beams } = recipePlan(prompt)
-  const jobs = artRequests(prompt, layout)
+  const motion = gameplay(prompt, false)
+  const jobs = artRequests(prompt, layout, motion.combat)
   return {
     prompt,
     layout,
     actor: null,
     land: null,
     jobs,
-    gameplay: gameplay(prompt, false),
+    gameplay: motion,
     parallax,
     snow,
     mist,
     beams,
     art: { land: jobs[0].request.prompt, views: jobs[1].request.prompt },
   }
+}
+export function fieldEnemies(combat, field) {
+  if (!combat) return {}
+  const {
+    spawn: [x, y],
+    walls,
+  } = field
+  const enemies = []
+  // Only place foes along paths the actor can actually traverse.
+  for (let r = 112; r < 900 && enemies.length < combat.count; r += 84) {
+    for (let i = 0; i < 32 && enemies.length < combat.count; i++) {
+      const angle = (((i * 13) % 32) * Math.PI) / 16
+      const dx = Math.cos(angle),
+        dy = Math.sin(angle)
+      const u = Math.round(x + r * dx),
+        v = Math.round(y + r * dy)
+      if (enemies.some((p) => Math.hypot(u - p.x, v - p.y) < 76)) continue
+      let clear = true
+      for (let d = r; d > 0; d -= 2) {
+        const px = x + (d * (u - x)) / r,
+          py = y + (d * (v - y)) / r
+        if (!canStand(field, px, py) || walls.some((w) => blocked(w, [px, py]))) {
+          clear = false
+          break
+        }
+      }
+      if (clear) enemies.push({ x: u, y: v })
+    }
+  }
+  check(enemies.length === combat.count, 'Not enough reachable space for enemies')
+  return { combat, enemies }
 }
 // Polygon exclusions allow walls, voids, islands and concave floor plans.
 function blocked(wall, [x, y]) {

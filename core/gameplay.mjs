@@ -1,3 +1,4 @@
+import { combatPlan, wantsCombat } from './combat.mjs'
 import { check } from './io.mjs'
 
 const effects = { lift: [80, 460], boost: [200, 640], limit: [32, 440], scale: [1, 2] }
@@ -44,16 +45,16 @@ function infer(text, side) {
 
 export function gameplay(prompt, side, custom) {
   const controller = side ? 'platformer' : 'eight-way'
-  const text = prompt
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/\b(?:sans|without|no|pas de)\b[^,.;]*?(?=\b(?:avec|mais|with|but)\b|[,.;]|$)/g, '')
+  const normalized = prompt.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  const text = normalized.replace(
+    /\b(?:sans|without|no|pas de)\b[^,.;]*?(?=\b(?:avec|mais|with|but)\b|[,.;]|$)/g,
+    '',
+  )
   const plan = custom === undefined ? { controller, ...infer(text, side) } : custom
   check(
     record(plan) &&
       plan.controller === controller &&
-      Object.keys(plan).every((k) => ['controller', 'rules', 'collect'].includes(k)) &&
+      Object.keys(plan).every((k) => ['controller', 'rules', 'collect', 'combat'].includes(k)) &&
       Array.isArray(plan.rules) &&
       plan.rules.length <= 8,
     'Invalid gameplay plan',
@@ -101,5 +102,7 @@ export function gameplay(prompt, side, custom) {
       'Instant lift cannot have duration',
     )
   }
+  if (plan.combat !== undefined || (custom === undefined && wantsCombat(text, normalized)))
+    return { ...plan, combat: combatPlan(text, side, plan.combat) }
   return plan
 }

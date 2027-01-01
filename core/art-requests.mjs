@@ -22,7 +22,10 @@ export function depthOptions(prompt) {
     rays: !/\b(?:sans rayons|(?:no|without) (?:light )?(?:rays|beams))/.test(s),
   }
 }
-export function artRequests(prompt, mode) {
+export function enemyJob(prompt) {
+  return artRequests(prompt, 'character', true).find((job) => job.id === 'enemy')
+}
+export function artRequests(prompt, mode, combat = false) {
   check(typeof prompt === 'string' && prompt.trim() && prompt.length <= 4000, 'Expected a prompt')
   const jobs = []
   function add(id, brief, alpha = true) {
@@ -89,6 +92,11 @@ export function artRequests(prompt, mode) {
     add(
       'near',
       'Square 2 by 2 sheet. Four distinctive small foreground objects or fragments that naturally frame the lower edge of this location. Material details from this world, no characters or background.',
+    )
+  if (combat)
+    add(
+      'enemy',
+      'Wide 2:1 sprite sheet of the ENEMY only. Infer the adversary from the brief. Exactly FOUR columns by TWO rows. Eight drawings of the same creature at identical scale and angle, facing RIGHT. One isolated full body in each cell. First row is an animated four pose patrol cycle, strong silhouette changes. Second row is anticipation, bright charged pose, attack extended forward, recoiling after being hit. Design a memorable, finely crafted opponent that contrasts with the hero. No protagonist. No separate projectiles or weapons floating outside the sprite.',
     )
   return jobs
 }

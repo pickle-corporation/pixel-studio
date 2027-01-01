@@ -78,6 +78,7 @@ func select_scene(number: int):
     plants.clear()
     effects.clear()
     textures.clear()
+    begin_battle(scene)
     for fx in scene.fx:
         effects[fx.kind] = fx
         if fx.kind == "plants":
@@ -219,7 +220,11 @@ func ride(axis: Vector2, boost: bool, dt: float):
         pose = 1 if axis.x < 0 else (2 if boost or axis.x > 0 else 0)
     phase = fposmod(phase + dt * 2 * clampf(speed/780, 0.15, 1.5), 1.0)
 
-func advance(axis: Vector2, running: bool, dt: float, action: bool):
+func advance(axis: Vector2, running: bool, dt: float, action: bool, fire:=false):
+    if battle and battle.hp==0:
+        defeat_ticks+=1
+        if defeat_ticks>=48: select_scene(index)
+        return
     t += dt
     if scene.subject == "bike":
         ride(axis, running, dt)
@@ -228,6 +233,9 @@ func advance(axis: Vector2, running: bool, dt: float, action: bool):
         var n := ceili(dt*maxf(125*maxf(1, depth()), motion.boost*0.5))
         for i in n:
             walk(axis.normalized(), running, dt/n)
+        if battle:
+            battle.step(actor,Vector2.from_angle(direction*PI/4),fire,motion.boost>0,available)
+            if battle.swing>0: direction=posmod(roundi(battle.aim.angle()*4/PI),8)
         while wakes and t - wakes.front().start > 1.14:
             wakes.pop_front()
         for plant in plants:
@@ -247,9 +255,9 @@ func _input(event):
     if not capture.is_empty():
         return
     if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode == KEY_TAB:
+        if event.keycode == KEY_TAB and unlocked():
             select_scene(index + (-1 if event.shift_pressed else 1))
-        elif event.keycode == KEY_E:
+        elif event.keycode == KEY_E and unlocked():
             for door in scene.get("doors", []):
                 if actor.distance_to(xy(door)) <= door.radius:
                     select_scene(door.target)
@@ -274,7 +282,7 @@ func _physics_process(dt: float):
         pressed(KEY_DOWN, KEY_S) - pressed(KEY_UP, KEY_W))
     if axis == Vector2.ZERO and steering.length() > 0.12:
         axis = steering.limit_length()
-    advance(axis, Input.is_key_pressed(KEY_SHIFT) or steering.length() > 1, dt, Input.is_key_pressed(KEY_X))
+    advance(axis, Input.is_key_pressed(KEY_SHIFT) or steering.length() > 1, dt, Input.is_key_pressed(KEY_X), Input.is_key_pressed(KEY_F))
 
 func brush(key: String, p: Vector2, size: Vector2, color: Color, amount: float):
     if amount > 0:
@@ -623,8 +631,10 @@ func draw_rig(feet: Vector2):
     var k := .88+sun*.32
     var glow := Color(k+warmth*.32,k+warmth*.11,.96+sun*.16-warmth*.13)
     var src := Rect2(floori(phase*24)*160,direction*160,160,160)
-    draw_texture_rect_region(textures[scene.sprite+str(gait)],Rect2(feet-Vector2(60,112),Vector2(160,160)),src,glow)
+    draw_texture_rect_region(textures[scene.sprite+str(gait)],Rect2(feet-Vector2(60,112),Vector2(160,160)),src,glow*flash_color())
+    draw_battle(camera.round(),actor,t,1.4)
     draw_weather()
+    battle_hud(640)
 
 func _draw():
     var feet := screen(actor).round()
@@ -664,6 +674,16 @@ func record():
         if i != 0:
             select_scene(i)
         var prefix := capture.path_join(scene.id)
+        if battle:
+            var trace:=FileAccess.open(prefix+"-combat.csv",FileAccess.WRITE)
+            for j in 240:
+                advance(Vector2.RIGHT if j>=85 and j<132 else Vector2.ZERO,true,1.0/60,false,j>=100)
+                trace.store_line(combat_row())
+                if j==50 or j==112:
+                    await RenderingServer.frame_post_draw
+                    get_viewport().get_texture().get_image().save_png(prefix+"-"+str(j)+".png")
+            trace.close()
+            select_scene(i)
         var start := actor
         for suffix in ["idle","move"]:
             if suffix == "move":

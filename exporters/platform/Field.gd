@@ -31,6 +31,7 @@ var puff := 0
 var capture := OS.get_environment("PIXEL_CAPTURE")
 
 func _ready():
+    begin_battle(world)
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     var assets:=["hero","glow","mist","panorama","soleil","vignette"]
     if world.hot: assets.append_array(["flame","halo","lave"])
@@ -58,6 +59,7 @@ func read_texture(key: String):
 func reset(full: bool):
     motion=Motion.new()
     if full:
+        begin_battle(world)
         taken.clear()
         checkpoint=0
         tick=0
@@ -82,7 +84,12 @@ func pos(i: int, time: float) -> Vector2:
     var wave := sin(time*p.hz)
     return Vector2(p.x+p.dx*wave,p.y+p.dy*wave)
 
-func advance(axis: float, pressed: bool, held: bool, action: bool):
+func advance(axis: float, pressed: bool, held: bool, action: bool, fire:=false):
+    if battle and battle.hp==0:
+        defeat_ticks+=1
+        if defeat_ticks>=48: reset(true)
+        queue_redraw()
+        return
     var last:=t
     tick+=1
     t=tick*STEP
@@ -132,14 +139,17 @@ func advance(axis: float, pressed: bool, held: bool, action: bool):
     if ground>=0 and ground in tokens:
         var w:float=platforms[ground].w
         if absf(x-pos(ground,t).x-w/2)<=w*.4: taken[ground]=true
-    if ground==platforms.size()-1 and x>=world.goal-32 and taken.size()==world.tokens.size(): done=true
+    if battle and not done:
+        battle.step(Vector2(x,y),Vector2(facing,0),fire,motion.boost>0,func(_p): return true)
+        if battle.swing>0 and absf(battle.aim.x)>.1: facing=1 if battle.aim.x>0 else -1
+    if unlocked() and ground==platforms.size()-1 and x>=world.goal-32 and taken.size()==world.tokens.size(): done=true
     camera=lerpf(camera,clampf(x-197,0,world.span),.115)
     queue_redraw()
 
 func _physics_process(_dt):
     if Input.is_key_pressed(KEY_R): reset(true)
     var axis:=int(Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_A))
-    advance(axis,Input.is_action_just_pressed("ui_accept"),Input.is_action_pressed("ui_accept"),Input.is_key_pressed(KEY_X))
+    advance(axis,Input.is_action_just_pressed("ui_accept"),Input.is_action_pressed("ui_accept"),Input.is_key_pressed(KEY_X),Input.is_key_pressed(KEY_F))
 
 func tile(key:String,u:float,v:float,w:float,h:float,col:=Color.WHITE):
     draw_texture_rect(textures[key],Rect2(roundf(u),roundf(v),w,h),false,col)
@@ -247,7 +257,7 @@ func _draw():
         row=1
         col=floori(stride*16)
     draw_set_transform(Vector2(u,v),0,Vector2(facing,1))
-    draw_texture_rect_region(textures.hero,Rect2(-50,-46,80,56),Rect2(col*80,row*56,80,56))
+    draw_texture_rect_region(textures.hero,Rect2(-50,-46,80,56),Rect2(col*80,row*56,80,56),Color.WHITE if done else flash_color())
     draw_set_transform(Vector2.ZERO)
     if landing>0:
         var age:=6-landing
@@ -256,6 +266,7 @@ func _draw():
         var b:=fposmod(53*j+(-1 if world.hot else 1)*t*(9+j%12*3),300)
         var a:=fposmod(37*j+8*sin(j+t)-cam*(.4+j%5*.25),520)
         draw_rect(Rect2(a,b,1+j%2,1+j%3),Color(1,.79,.34,(.37+.28*sin(j+t*4))*(.4+b/350)) if world.hot else Color(.91,.97,1,.81))
+    if not done: draw_battle(Vector2(cam,0),Vector2(x,y),t,1)
     draw_layers(world.front,cam,true)
     for i in ceili(world.span/320.0)+1:
         if world.gears.size(): cog(288+i*476-1.42*cam,361-(i%3)*13,200,-.23*t,Color(.27,.21,.34,1))
@@ -264,6 +275,7 @@ func _draw():
         var fade:=smoothstep(12,66,absf(hook-tan(theta)*(v-4)-u))
         if world.chains.size(): chain(hook,91+i%2*52,23,theta,Color(.34,.27,.39,.09+.91*fade))
     tile("vignette",0,0,512,288,Color(.095,.05,.18,.64))
+    battle_hud(512)
     for i in world.tokens.size():
         draw_rect(Rect2(491-i*10,11,9,9),Color("191632",.83))
         draw_rect(Rect2(493-i*10,13,5,5),Color("ffdb83") if i<taken.size() else Color("534665"))
@@ -283,17 +295,33 @@ func record():
         probe.close()
         reset(true)
     var records:=FileAccess.open(capture+"/positions.csv",FileAccess.WRITE)
+    var trace:=FileAccess.open(capture+"/combat.csv",FileAccess.WRITE) if battle else null
+    var pause:=0
     var start:=80 if abilities else 40
-    for i in maxi(720,ceili(world.goal/3.2)+70+start):
+    var finish_ticks:=0
+    for i in maxi(720,ceili(world.goal/3.2)+70+start+(150+battle.foes.size()*120 if battle else 0)):
+        if battle and done:
+            finish_ticks+=1
+            if finish_ticks>42 and i>=720: break
         var jump:=false
         if ground>=0 and ground<platforms.size()-1:
             jump=roundf(pos(ground,t).x+platforms[ground].w-x)<13
         if abilities and (i==0 or i==17): jump=true
-        advance(1 if i>=start and x<world.goal-6 else 0,jump,jump or vy<0,abilities and i==40)
+        if battle and ground==1 and pause<145: pause+=1
+        var waiting:=pause>0 and pause<145
+        var fire:=false
+        if battle and pause>=76:
+            for foe in battle.foes:
+                if foe.hp<=0: continue
+                if foe.pos.distance_to(Vector2(x,y))<=battle.cfg.range: fire=true
+                if ground>0 and absf(foe.home.x-x)<23: waiting=true
+        advance(1 if not waiting and i>=start and x<world.goal-6 else 0,jump and not waiting,jump or vy<0,abilities and i==40,fire)
+        if trace: trace.store_line(combat_row())
         records.store_line("%s,%s,%s,%s,%s"%[tick,x,y,ground,falls])
         if i%2==0 and OS.get_environment("PIXEL_LOG")!="1":
             await RenderingServer.frame_post_draw
             get_viewport().get_texture().get_image().save_png(capture+"/%04d.png"%(i/2))
     records.close()
+    if trace: trace.close()
     print("END ",x," ",y," ",falls," ",done)
     get_tree().quit(0 if done and falls==0 else 1)

@@ -9,7 +9,7 @@ namespace PixelStudio {
         // MOTION
         Motion motion;
         float remainder;
-        bool actionPending;
+        bool actionPending, firePending;
         [Serializable] public class Wall {
             public Vector2[] points;
             public bool Blocks(Vector2 p) {
@@ -51,6 +51,8 @@ namespace PixelStudio {
         }
         [Serializable]
         public class Field {
+            public Combat.Config combat;
+            public Vector2[] enemies;
             public AirLayer[] air;
             public float[] lux, windLux;
             public float mist;
@@ -166,8 +168,9 @@ namespace PixelStudio {
         void Select(int slot) {
             motion = new Motion();
             remainder = 0;
-            actionPending = false;
+            actionPending = firePending = false;
             field = book.scenes[index = slot % book.scenes.Length];
+            BeginBattle(field.combat,field.enemies);
             effects.Clear();
             marks.Clear();
             foreach (var f in field.fx) {
@@ -193,8 +196,8 @@ namespace PixelStudio {
         static int Held(KeyCode arrow, KeyCode key, KeyCode alternate = KeyCode.None) =>
             Input.GetKey(arrow) || Input.GetKey(key) || Input.GetKey(alternate) ? 1 : 0;
         void Update() {
-            if (Input.GetKeyDown(KeyCode.Tab)) Select(index + 1);
-            if (Input.GetKeyDown(KeyCode.E) && field.doors != null)
+            if (Unlocked && Input.GetKeyDown(KeyCode.Tab)) Select(index + 1);
+            if (Unlocked && Input.GetKeyDown(KeyCode.E) && field.doors != null)
                 foreach (var door in field.doors)
                     if (Vector2.Distance(position, new Vector2(door.x,door.y)) <= door.radius) {
                         Select(door.target);
@@ -203,23 +206,28 @@ namespace PixelStudio {
             if (Input.GetKeyDown(KeyCode.R)) Select(index);
             int x = Held(KeyCode.RightArrow, KeyCode.D) - Held(KeyCode.LeftArrow, KeyCode.A, KeyCode.Q);
             int y = Held(KeyCode.DownArrow, KeyCode.S) - Held(KeyCode.UpArrow, KeyCode.W, KeyCode.Z);
-            Advance(new Vector2(x, y), Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift), Min(Time.deltaTime, .05f), Input.GetKey(KeyCode.X) || Input.GetKeyDown(KeyCode.X));
+            Advance(new Vector2(x, y), Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift), Min(Time.deltaTime, .05f), Input.GetKey(KeyCode.X) || Input.GetKeyDown(KeyCode.X), Input.GetKey(KeyCode.F) || Input.GetKeyDown(KeyCode.F));
             Draw();
         }
         Vector2 CameraTarget() => new Vector2(
             Clamp(position.x + velocity.x * .32f - field.vw / 2, 0, field.width - field.vw),
             Clamp(position.y + velocity.y * .08f - 38 - field.vh / 2, 0, field.height - field.vh));
-        public void Advance(Vector2 input, bool run, float dt, bool action = false) {
+        public void Advance(Vector2 input, bool run, float dt, bool action = false, bool fire = false) {
             const float step = 1f / 60;
             actionPending |= action;
+            firePending |= fire;
             remainder += dt;
             while (remainder >= step) {
-                Tick(input, run, step, actionPending || action);
-                actionPending = false;
                 remainder -= step;
+                Tick(input, run, step, actionPending || action, firePending || fire);
+                actionPending = firePending = false;
             }
         }
-        void Tick(Vector2 input, bool run, float dt, bool action) {
+        void Tick(Vector2 input, bool run, float dt, bool action, bool fire) {
+            if (battle!=null && battle.hp==0) {
+                if (++defeatTicks>=48) Select(index);
+                return;
+            }
             time += dt;
             if (Riding) {
                 float target = input.x < 0 ? 0 : run ? 1230 : input.x > 0 ? 1060 : 780;
@@ -276,6 +284,10 @@ namespace PixelStudio {
                     marks.Add(new Mark { p = foot, size = Scale * (next == 2 ? 1 : .75f), water = wet });
                 }
             }
+            if (battle!=null) {
+                battle.step(position,new Vector2(Cos(direction*PI/4),Sin(direction*PI/4)),fire,motion.boost>0,field.Clear);
+                if (battle.swing>0) direction=(8+RoundToInt(Atan2(battle.aim.y,battle.aim.x)*4/PI))%8;
+            }
             gait = velocity.sqrMagnitude > 0 ? next : 0;
             phase = (phase + advance) % 1;
             cameraPos = Vector2.Lerp(cameraPos, CameraTarget(), 1 - Exp(-6 * dt));
@@ -327,6 +339,7 @@ namespace PixelStudio {
                 foreach (var f in field.fx) if (f.kind == "fire" && f.y > position.y) Fire(f, cam);
                 Particles();
             }
+            BattleHud(field.vw);
             for (int i = cursor; i < pool.Count; i++) pool[i].enabled = false;
         }
         float Exposure(float[] data) {
@@ -356,7 +369,8 @@ namespace PixelStudio {
             }
             float k = .88f+sun*.32f;
             var glow = new Color(k+warmth*.32f,k+warmth*.11f,.96f+sun*.16f-warmth*.13f);
-            Paint(Image(field.sprite+gait,FloorToInt(phase*24),direction,160,160),feet.x-60,feet.y-112,160,160,glow);
+            Paint(Image(field.sprite+gait,FloorToInt(phase*24),direction,160,160),feet.x-60,feet.y-112,160,160,glow*FlashColor);
+            DrawBattle(cam,position,time,1.4f);
             Particles();
             foreach (var l in field.layers) {
                 if(l.depth <= position.y) continue;
@@ -640,6 +654,15 @@ namespace PixelStudio {
         bool abilities=Environment.GetEnvironmentVariable("PIXEL_ABILITIES")=="1";
         for(int i=0;i<game.book.scenes.Length;i++) {
             game.Select(i);
+            if(game.battle!=null) {
+                using var trace=new StreamWriter(Path.Combine(folder,game.field.id+"-combat.csv"));
+                for(int j=0;j<240;j++) {
+                    game.Advance(j>=85&&j<132?Vector2.right:Vector2.zero,true,1f/60,false,j>=100);
+                    trace.WriteLine(game.CombatRow());
+                    if(j==50||j==112) Shot("-"+j);
+                }
+                game.Select(i);
+            }
             Shot("-idle");
             var start=game.position;
             for(int j=0;j<18;j++) game.Advance(game.Riding?Vector2.up:Vector2.right,true,1f/30,abilities&&j<5);

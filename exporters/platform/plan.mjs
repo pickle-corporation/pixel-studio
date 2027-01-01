@@ -21,7 +21,7 @@ export function platformPlan(prompt, rules) {
     gameplay: motion,
     land: null,
     actor: null,
-    jobs: artRequests(prompt, 'platformer'),
+    jobs: artRequests(prompt, 'platformer', motion.combat),
     seed: parseInt(hash(prompt).slice(0, 7), 16) || 1,
     snow: snowy,
     hot: /volcan|lava|lave\b|magma/.test(positive),
@@ -32,7 +32,9 @@ export function platformPlan(prompt, rules) {
       /plate[ -]?formes? (?:mobile|mouvant|oscill)|moving platforms?|mobile platforms?|ascenseurs?|lifts?/.test(
         positive,
       ),
-    count: [7, 11, 15].find((n) => n >= length && n - 2 >= (motion.collect ?? 0)),
+    count: [7, 11, 15].find(
+      (n) => n >= length && n - 2 >= Math.max(motion.collect ?? 0, motion.combat?.count ?? 0),
+    ),
     ...depthOptions(prompt),
   }
 }

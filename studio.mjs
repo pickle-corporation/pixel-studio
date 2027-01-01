@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { enemyJob } from './core/art-requests.mjs'
 import { playPlan } from './exporters/play/plan.mjs'
 import { play, playPassage } from './exporters/play/index.mjs'
 import { passagePlan } from './core/passage/plan.mjs'
@@ -22,7 +23,7 @@ import { buildLibrary } from './core/library.mjs'
 const [command, root, ...args] = process.argv.slice(2)
 const count = (n) => n + (n === 1 ? ' asset' : ' assets')
 const usage = [
-  'node studio.mjs play-plan PROMPT',
+  'node studio.mjs play-plan PROMPT [--enemy]',
   'node studio.mjs play NEW_DIR PROMPT [WORLD.json]',
   'node studio.mjs passage-plan PROMPT',
   'node studio.mjs passage NEW_DIR PROMPT [DIRECTION.json] [--preview]',
@@ -53,7 +54,9 @@ const usage = [
 ].join('\n')
 
 try {
-  if (command === 'play-plan' && root && !args.length) {
+  if (command === 'play-plan' && root && args.length === 1 && args[0] === '--enemy') {
+    console.log(JSON.stringify(enemyJob(root),null,2))
+  } else if (command === 'play-plan' && root && !args.length) {
     console.log(JSON.stringify(playPlan(root),null,2))
   } else if(command==='play' && root && args.length>=1 && args.length<=2){
     console.log(args[1]?play(root,args[0],args[1]):await generate(root,args[0]))

@@ -3,7 +3,7 @@ import path from 'node:path'
 import { createInterface } from 'node:readline'
 import { execFileSync } from 'node:child_process'
 import { check, json, hash } from '../core/io.mjs'
-import { artRequests } from '../core/art-requests.mjs'
+import { artRequests, enemyJob } from '../core/art-requests.mjs'
 import { compassSheets, projectedLand, foreground } from '../core/generated-art.mjs'
 import { sideView } from './platform/plan.mjs'
 import { sideCast } from './platform/index.mjs'
@@ -26,7 +26,7 @@ export async function collect(jobs, render) {
   return sources
 }
 
-export async function hostImages(jobs, gameplay) {
+export async function hostImages(jobs, gameplay, prompt) {
   const program = process.env.PIXEL_STUDIO_IMAGEGEN
   if (program) {
     check(path.isAbsolute(program), 'Use an absolute image provider executable path')
@@ -47,6 +47,10 @@ export async function hostImages(jobs, gameplay) {
       if (gameplay && paths && Object.hasOwn(paths, 'gameplay')) {
         rules = paths.gameplay
         delete paths.gameplay
+      }
+      if (rules && gameplay) {
+        jobs = jobs.filter((j) => j.id !== 'enemy')
+        if (rules.combat) jobs.push(enemyJob(prompt))
       }
       check(paths && Object.keys(paths).length === jobs.length, 'Incomplete image response')
       const files = await collect(jobs, ({ key, id }) => {
@@ -73,9 +77,10 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
   if (id !== undefined) check(/^[a-z][a-z0-9_-]{0,62}$/.test(id), 'Invalid character ID')
   const side = sideView(prompt)
   const plan = id ? { prompt, jobs: artRequests(prompt, side ? 'profile' : 'character') } : playPlan(prompt)
-  const files = await images(plan.jobs, plan.gameplay)
+  const files = await images(plan.jobs, plan.gameplay, prompt)
   if (side)
     return id ? sideCast(dest, id, prompt, null, files) : play(dest, prompt, undefined, undefined, files)
+  if (!id && files.gameplay) plan.jobs = artRequests(prompt, plan.layout, files.gameplay.combat)
   const sheets = compassSheets(files)
   if (id) {
     fs.mkdirSync(dest)
@@ -128,6 +133,6 @@ export async function generate(dest, prompt, { id, images = hostImages } = {}) {
     prompt,
     undefined,
     { landscape: 'landscape', field, near, leaves: false, gameplay: files.gameplay },
-    { sheets, landscape, plan, props },
+    { sheets, landscape, plan, props, enemy: files.enemy },
   )
 }

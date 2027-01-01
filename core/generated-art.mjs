@@ -147,6 +147,9 @@ export function projectedLand(bytes) {
   blit({ src, x: floor((w - width) / 2), y: floor((h - height) / 2), width, height }, out, 0, 0, 960, 540)
   return encodeRGBA(out)
 }
+export function enemySheet(bytes) {
+  return actorFrames(cells(bytes, 'enemy', 4, 2), 4, 2, 64, 56, 32, 50, 42, (i, j) => [4 * j + i, 0])
+}
 export function profileSheet(bytes) {
   const frames = cells(bytes, 'poses', 4, 4)
   return actorFrames(frames, 16, 6, 80, 56, 50, 46, 40, (i, j) => {

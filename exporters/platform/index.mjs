@@ -6,7 +6,7 @@ import { characterStudies, resolveStudies } from '../../core/character-studies.m
 import { templates } from '../field/index.mjs'
 import { stageDepth } from './depth.mjs'
 import { platformPlan, course } from './plan.mjs'
-import { profileSheet } from '../../core/generated-art.mjs'
+import { profileSheet, enemySheet } from '../../core/generated-art.mjs'
 import { castSheet, props } from './art.mjs'
 
 const bundled = (name) => fs.readFileSync(new URL(name, import.meta.url))
@@ -50,6 +50,14 @@ export function sideCast(root, id, prompt, file, files) {
   })
 }
 
+function platformEnemies(combat, platforms) {
+  if (!combat) return {}
+  const enemies = Array.from({ length: combat.count }, (_, i) => {
+    const deck = platforms[1 + Math.floor((i * (platforms.length - 2)) / combat.count)]
+    return { x: deck.x + deck.w / 2, y: deck.y - 7 }
+  })
+  return { combat, enemies }
+}
 function scene(plan, backWidth) {
   const level = course(plan)
   const { hot, snow, mobile } = plan
@@ -83,6 +91,7 @@ function scene(plan, backWidth) {
   return {
     ...level,
     tokens,
+    ...platformEnemies(plan.gameplay.combat, level.platforms),
     backWidth,
     back: [],
     front: [],
@@ -99,7 +108,7 @@ function scene(plan, backWidth) {
 export function exportPlatform(dest, prompt, file, input, files) {
   check(
     Object.keys(input).every((k) =>
-      ['landscape', 'sheet', 'design', 'poses', 'props', 'depth', 'gameplay'].includes(k),
+      ['landscape', 'sheet', 'design', 'poses', 'props', 'depth', 'gameplay', 'enemy'].includes(k),
     ),
     'Unsupported platform option',
   )
@@ -131,6 +140,10 @@ export function exportPlatform(dest, prompt, file, input, files) {
     save('', 'gameplay.json', json(plan.gameplay))
     tex('panorama', panorama)
     tex('hero', actor)
+    if (world.combat) {
+      check(files?.enemy || input.enemy, 'Combat requires an enemy sprite sheet')
+      tex('enemy', enemySheet(files ? files.enemy : read(input.enemy)))
+    }
     const depth = files?.depth ?? (input.depth ? read(input.depth) : null)
     stageDepth(world, plan, source, depth, !!propArt, tex)
     props(tex, world, plan.seed, propArt)

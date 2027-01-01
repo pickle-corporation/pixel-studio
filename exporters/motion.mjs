@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { check } from '../core/io.mjs'
 
 const baseline = { lift: 0, limit: 468, scale: 1, boost: 0, meter: -1 }
@@ -88,5 +89,14 @@ export function controller(file, bytes, plan) {
   const code = String(bytes)
   check(code.includes(marker), 'Missing controller insertion point')
   const indent = code.slice(code.lastIndexOf('\n', code.indexOf(marker)) + 1, code.indexOf(marker))
-  return code.replace(marker, source(plan.rules, gd).replaceAll('\n', '\n' + indent))
+  const units = ['Combat', 'CombatView'].map((name) =>
+    readFileSync(new URL(name + (gd ? '.gd' : '.cs'), import.meta.url), 'utf8').trimEnd(),
+  )
+  const native = [source(plan.rules, gd), ...units].join('\n\n')
+  return code.replace(marker, () =>
+    native
+      .split('\n')
+      .map((line, i) => (i && line ? indent + line : line))
+      .join('\n'),
+  )
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { decodeImage } from '../core/png.mjs'
 
 const [bundle, destination] = process.argv.slice(2)
@@ -37,12 +37,35 @@ const report = {},
 for (const [engine, [program, ...args]] of Object.entries(tools)) {
   const dir = join(output, engine)
   mkdirSync(dir)
-  const log = execFileSync(program, args, {
+  const run = spawnSync(program, args, {
     env: { ...process.env, PIXEL_CAPTURE: dir },
     encoding: 'utf8',
     timeout: 240000,
   })
+  const log = (run.stdout ?? '') + (run.stderr ?? '')
   if (engine === 'godot') writeFileSync(join(output, 'godot.log'), log)
+  if (run.error) throw run.error
+  assert.equal(run.status, 0, log.slice(-750))
+  if (engine === 'godot') assert.doesNotMatch(log, /SCRIPT ERROR:|^ERROR:/m)
+  for (const entry of platform ? [platform] : scenes) {
+    if (!entry.combat) continue
+    const name = platform ? 'combat.csv' : entry.id + '-combat.csv'
+    const read = (target) =>
+      readFileSync(join(output, target, name), 'utf8')
+        .trim()
+        .split(/\r?\n/)
+    const trace = read(engine)
+    const n = entry.combat.count
+    assert.ok(trace.length >= (platform ? 720 : 240))
+    assert.ok(trace.every((row) => row.split(',').length === 3 + 2 * n))
+    if (platform && entry.combat.required) assert.equal(Number(trace.at(-1).split(',')[1]), n)
+    if (engine === 'unity') {
+      const other = read('godot')
+      assert.equal(trace.length, other.length)
+      trace.forEach((row, i) => assert.equal(row, other[i], name + ' state at tick ' + (i + 1)))
+      console.log(trace.length, 'matching combat ticks', name)
+    }
+  }
   if (platform) {
     const rows = readFileSync(join(dir, 'positions.csv'), 'utf8')
       .trim()

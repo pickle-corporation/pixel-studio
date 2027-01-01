@@ -21,6 +21,8 @@ public sealed class Crossing : MonoBehaviour {
         public Layer[] back, front;
         public int checkpoint, span, goal, backWidth;
         public int[] tokens;
+        public Combat.Config combat;
+        public Vector2[] enemies;
         public bool hot, snow, parallax;
     }
     World world;
@@ -93,7 +95,7 @@ public sealed class Crossing : MonoBehaviour {
     void Restart(bool full) {
         motion=new Motion();
         puff=0;
-        if(full) { taken.Clear(); checkpoint=tick=falls=0; t=0; }
+        if(full) { BeginBattle(world.combat,world.enemies); taken.Clear(); checkpoint=tick=falls=0; t=0; }
         ground=checkpoint;
         x=checkpoint==0?91:platforms[checkpoint].x+72;
         y=platforms[checkpoint].y;
@@ -114,10 +116,14 @@ public sealed class Crossing : MonoBehaviour {
     void FixedUpdate() {
         int right=Input.GetKey(KeyCode.RightArrow)||Input.GetKey(KeyCode.D)?1:0;
         int left=Input.GetKey(KeyCode.LeftArrow)||Input.GetKey(KeyCode.Q)||Input.GetKey(KeyCode.A)?1:0;
-        Advance(right-left,pressed,Input.GetKey(KeyCode.Space),actionPressed||Input.GetKey(KeyCode.X));
+        Advance(right-left,pressed,Input.GetKey(KeyCode.Space),actionPressed||Input.GetKey(KeyCode.X),Input.GetKey(KeyCode.F));
         actionPressed=pressed=false;
     }
-    void Advance(int axis,bool jump,bool held,bool action) {
+    void Advance(int axis,bool jump,bool held,bool action,bool fire=false) {
+        if(battle!=null && battle.hp==0) {
+            if(++defeatTicks>=48) Restart(true);
+            return;
+        }
         float last=t;
         t=++tick*Step;
         landing=Max(0,landing-1);
@@ -164,7 +170,11 @@ public sealed class Crossing : MonoBehaviour {
             var p=platforms[ground];
             if(Abs(x-p.At(t).x-p.w/2)<=p.w*.4f) taken.Add(ground);
         }
-        if(ground==platforms.Length-1 && x>=world.goal-32 && taken.Count==world.tokens.Length) done=true;
+        if(battle!=null && !done) {
+            battle.step(new Vector2(x,y),new Vector2(facing,0),fire,motion.boost>0,_=>true);
+            if(battle.swing>0 && Abs(battle.aim.x)>.1f) facing=battle.aim.x>0?1:-1;
+        }
+        if(Unlocked && ground==platforms.Length-1 && x>=world.goal-32 && taken.Count==world.tokens.Length) done=true;
         cam=Lerp(cam,Clamp(x-197,0,world.span),.115f);
     }
     void Glow(float u,float v,float w,float h,float a) =>
@@ -263,7 +273,7 @@ public sealed class Crossing : MonoBehaviour {
         if(ground<0) { row=vy< -120?2:vy>120?4:3; col=tick/2%16; }
         else if(landing>=3) { row=5; col=(6-landing)*4; }
         else if(Abs(vx)>5) { row=1; col=FloorToInt(stride*16); }
-        Paint(Image("hero",col,row,80,56),sx-(facing==1?50:30),sy-46,80,56,Color.white).flipX=facing<0;
+        Paint(Image("hero",col,row,80,56),sx-(facing==1?50:30),sy-46,80,56,done?Color.white:FlashColor).flipX=facing<0;
         if(landing>0) {
             float age=6-landing;
             for(int j=0;j<9;j++) Paint(Image(""),sx+Sin(j*2.2f)*(9+age*4),sy-age*(j%3+1)*.86f,2,1,Tint(0xffcf42,.88f));
@@ -273,6 +283,7 @@ public sealed class Crossing : MonoBehaviour {
             float a=Repeat(37*j+8*Sin(j+t)-c*(.4f+j%5*.25f),520);
             Paint(Image(""),a,b,1+j%2,1+j%3,world.hot?Tint(0xffc957,(.37f+.28f*Sin(j+t*4))*(.4f+b/350)):Tint(0xe8f7ff,.81f));
         }
+        if(!done) DrawBattle(new Vector2(c,0),new Vector2(x,y),t,1);
         DrawLayers(world.front,c,true);
         for(int i=0;i<CeilToInt(world.span/320f)+1;i++) {
             if(world.gears.Length>0) Cog(288+i*476-1.42f*c,361-(i%3)*13,200,-.23f*t,Tint(0x453657));
@@ -281,6 +292,7 @@ public sealed class Crossing : MonoBehaviour {
             if(world.chains.Length>0) Chain(hook,91+i%2*52,23,theta,Tint(0x574563,.09f+.91f*fade));
         }
         Paint(Image("vignette"),0,0,512,288,Tint(0x180d2e,.64f));
+        BattleHud(512);
         for(int i=0;i<world.tokens.Length;i++) {
             Paint(Image(""),491-i*10,11,9,9,Tint(0x191632,.83f));
             Paint(Image(""),493-i*10,13,5,5,Tint(i<taken.Count?0xffdb83:0x534665));
@@ -314,15 +326,28 @@ public sealed class Crossing : MonoBehaviour {
             game.Restart(true);
         }
         using var log=new StreamWriter(Path.Combine(folder,"positions.csv"));
+        using var trace=game.battle==null?null:new StreamWriter(Path.Combine(folder,"combat.csv"));
+        int pause=0,finishTicks=0;
         int start=abilities?80:40;
-        for(int i=0;i<Max(720,CeilToInt(game.world.goal/3.2f)+70+start);i++) {
+        for(int i=0;i<Max(720,CeilToInt(game.world.goal/3.2f)+70+start+(game.battle!=null?150+game.battle.foes.Count*120:0));i++) {
+            if(game.battle!=null && game.done && ++finishTicks>42 && i>=720) break;
             bool jump=false;
             if(game.ground>=0 && game.ground<game.platforms.Length-1) {
                 var p=game.platforms[game.ground];
                 jump=Round(p.At(game.t).x+p.w-game.x)<13;
             }
             if(abilities&&(i==0||i==17)) jump=true;
-            game.Advance(i>=start&&game.x<game.world.goal-6?1:0,jump,jump||game.vy<0,abilities&&i==40);
+            if(game.battle!=null&&game.ground==1&&pause<145) pause++;
+            bool waiting=pause>0&&pause<145;
+            bool fire=false;
+            if(game.battle!=null && pause>=76)
+                foreach(var foe in game.battle.foes) {
+                    if(foe.hp<=0) continue;
+                    if(Vector2.Distance(foe.pos,new Vector2(game.x,game.y))<=game.battle.cfg.range) fire=true;
+                    if(game.ground>0 && Abs(foe.home.x-game.x)<23) waiting=true;
+                }
+            game.Advance(!waiting&&i>=start&&game.x<game.world.goal-6?1:0,jump&&!waiting,jump||game.vy<0,abilities&&i==40,fire);
+            trace?.WriteLine(game.CombatRow());
             log.WriteLine(FormattableString.Invariant($"{game.tick},{game.x},{game.y},{game.ground},{game.falls}"));
             if(i%2!=0||Environment.GetEnvironmentVariable("PIXEL_LOG")=="1") continue;
             game.Draw();

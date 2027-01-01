@@ -227,6 +227,36 @@ test('Unlisted projected actors supply full eight-way sheets without a body pres
     assert.deepEqual([width, height], [3840, 1280])
   }
 })
+test('Host can supply enemy art and combat intent even for an unfamiliar metaphor', (t) => {
+  const dir = scratch(t),
+    out = join(dir, 'encounter')
+  const story = 'A curious wind steals the last lantern. Side-view platformer.'
+  const plan = playPlan(story)
+  const extra = JSON.parse(execFileSync(process.execPath, [studio, 'play-plan', story, '--enemy']))
+  const paths = {
+    gameplay: {
+      ...plan.gameplay,
+      combat: { count: 2, behavior: 'sentry', weapon: 'ranged', required: true },
+    },
+  }
+  for (const job of [...plan.jobs, extra]) {
+    const file = join(dir, job.id + '.png')
+    paths[job.key] = file
+    writeFileSync(file, fixture(job))
+  }
+  execFileSync(process.execPath, [studio, 'play', out, story], {
+    input: JSON.stringify(paths) + '\n',
+    env: { ...process.env, PIXEL_STUDIO_IMAGEGEN: '' },
+  })
+  const scene = world(out)
+  assert.equal(scene.enemies.length, 2)
+  assert.equal(scene.combat.weapon, 'ranged')
+  assert.deepEqual(scene.combat, JSON.parse(read(out, 'gameplay.json')).combat)
+  assert.deepEqual(
+    read(out, 'Godot/enemy.png'),
+    read(out, 'Unity/Assets/PixelStudio/Resources/Crossing/enemy.bytes'),
+  )
+})
 test('Procedural jumps fit the flight envelope even at opposite extremes of travel', () => {
   for (const count of [7, 11, 15])
     for (let seed = 1; seed < 512; seed++) {
@@ -245,6 +275,7 @@ test('Procedural jumps fit the flight envelope even at opposite extremes of trav
 for (const [id, story] of [
   ['forge', prompt],
   ['snow', snow],
+  ['combat', 'Short side-view platformer. Defeat two patrolling enemies with a sword.'],
   ['air', unfamiliar + ' Double jump, dash and collect 3 lights.'],
 ])
   test('Godot plays every jump at 60 Hz: ' + id, { skip: !process.env.PIXEL_GODOT }, async (t) => {
@@ -273,6 +304,13 @@ for (const [id, story] of [
       },
     )
     assert.match(output, /END .* 0 true/)
+    if (id === 'combat') {
+      const trace = read(dir, 'combat.csv').toString().trim().split('\n')
+      const states = trace.map((row) => row.split(',')[3])
+      for (const state of ['patrol', 'chase', 'windup', 'recover', 'dead']) assert.ok(states.includes(state))
+      assert.equal(trace.at(-1).split(',')[1], '2')
+      assert.ok(trace.some((row) => Number(row.split(',')[0]) < 5))
+    }
     if (id === 'air') {
       const frames = read(dir, 'ability.csv')
         .toString()
