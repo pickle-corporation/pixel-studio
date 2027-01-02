@@ -3,6 +3,8 @@ name: pixel-effects
 description: Browse the effects catalog or create and export pixel art effects. Compare persistent tracks, fire bloom, vignettes, light shafts and motion blur in interactive scenes.
 ---
 
+When the user supplies a video reference, use [Observe](../observe/SKILL.md) before planning or drawing. Check the onset, peak and fade of each effect. For analysis alone, return the findings and stop. For creation or revision, carry timestamped criteria into the preview and reuse them across skills. Skip extraction for still images and routine verification captures.
+
 For visual polish of an existing result, or if the first preview shows a problem with effects or their readability, use [Enhance](../enhance/SKILL.md) before delivery. Compare at game scale. Skip this pass for gameplay-only changes or when the approved visuals already meet the brief.
 
 For every new playable scene, follow [automatic scene effects](../../docs/effects.md#playable-scenes). Choose from the full set of 244 presets when interpreting the prompt, including peaceful worlds. Review the proposed effects against the artwork, refine them in the same host response, then run [Enhance](../enhance/SKILL.md) at game scale in both engines whenever effects are added or changed.

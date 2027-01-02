@@ -33,8 +33,8 @@ test('Distribution · versions, sources and agent references', () => {
     ['README.md', 'inventory.json', ...Object.keys(inventory)].map((name) => 'library/' + name).sort(),
   )
   const commands = [...intro.matchAll(/\$pixel-studio:([\w-]+)/g)].map((m) => m[1]).sort()
-  const creators = skills.filter((name) => name !== 'pixel-gallery' && name !== 'enhance')
-  assert.deepEqual(commands, ['enhance', ...creators])
+  const creators = skills.filter((name) => name.startsWith('pixel-') && name !== 'pixel-gallery')
+  assert.deepEqual(commands, ['enhance', 'observe', ...creators])
   const demos = [...intro.matchAll(/src="(docs\/demos\/[^"]+)"/g)].map((m) => m[1])
   assert.equal(demos.length, creators.length)
   assert.equal(new Set(demos).size, creators.length)
@@ -46,7 +46,8 @@ test('Distribution · versions, sources and agent references', () => {
   for (const skill of skills) {
     const folder = join('skills', skill)
     const source = fs.readFileSync(join(folder, 'SKILL.md'), 'utf8')
-    if (creators.includes(skill)) assert.ok(source.includes('../enhance/SKILL.md'), skill)
+    if (skill.startsWith('pixel-')) assert.ok(source.includes('../enhance/SKILL.md'), skill)
+    if (skill !== 'observe') assert.ok(source.includes('../observe/SKILL.md'), skill)
     for (const [, target] of source.matchAll(/\]\(([^)]+\.md)\)/g))
       assert.ok(list.includes(join(folder, target)), skill + ' · missing ' + target)
   }
@@ -54,6 +55,11 @@ test('Distribution · versions, sources and agent references', () => {
   for (const name of [
     'skills/enhance/references/graphics-vocabulary.md',
     'skills/enhance/agents/openai.yaml',
+    'skills/observe/agents/openai.yaml',
+    'skills/observe/references/media.md',
+    'skills/observe/references/visual-analysis.md',
+    'skills/observe/scripts/observe.py',
+    'skills/observe/scripts/contact_sheet.py',
     'adapters/pixelfx/LICENSE',
     'adapters/ply2d/LICENSE',
     'adapters/spritekiln/LICENSE',

@@ -77,7 +77,9 @@ Add snowfall, reflections and a campfire. Export to Godot and Unity.
 </tr>
 </table>
 
-## Visual refinement
+## Video references and visual refinement
+
+Use `$pixel-studio:observe` to study a clip without changing the project. For example, ask when a cape settles after each footfall. When you supply a video reference for new art or revisions, Pixel Studio uses [Observe](skills/observe/SKILL.md) first and checks the result against the relevant timestamps. [Local frame extraction](docs/installation.md#optional-tools) is optional.
 
 Use `$pixel-studio:enhance` on an existing render, sprite or animation. Pixel Studio also calls [Enhance](skills/enhance/SKILL.md) when a preview reveals a visual problem. Compare the same camera and action before and after the change.
 

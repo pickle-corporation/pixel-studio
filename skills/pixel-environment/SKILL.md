@@ -3,6 +3,8 @@ name: pixel-environment
 description: Create playable pixel art forests, layered parallax, foreground trees, isometric maps, buildings and lighting. Build interactive scenes with snow tracks, sunbeams, translucent leaves, golden hour, haze and depth of field.
 ---
 
+When the user supplies a video reference, use [Observe](../observe/SKILL.md) before planning or drawing. Check depth, lighting and how layers move relative to one another. For analysis alone, return the findings and stop. For creation or revision, carry timestamped criteria into the preview and reuse them across skills. Skip extraction for still images and routine verification captures.
+
 For visual polish of an existing result, or if the first preview shows a problem with depth, materials or lighting, use [Enhance](../enhance/SKILL.md) before delivery. Compare at game scale. Skip this pass for gameplay-only changes or when the approved visuals already meet the brief.
 
 For a new Godot or Unity scene with eight-way animation, lighting and parallax follow [Playable worlds](../../docs/play.md). Choose the layout and interactions from the prompt. Use [Animated crossings](../../docs/passage.md) for a requested filmed traversal.

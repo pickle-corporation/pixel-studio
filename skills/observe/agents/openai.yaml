@@ -1,0 +1,3 @@
+interface:
+  display_name: "Observe"
+  short_description: "Analyze video references with timestamped visual evidence"

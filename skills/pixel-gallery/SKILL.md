@@ -3,6 +3,8 @@ name: pixel-gallery
 description: Open the Pixel Studio gallery, playable scenes or a specific example to compare characters, environments, objects and effects.
 ---
 
+For a requested comparison with a video reference, use [Observe](../observe/SKILL.md) and compare the same moments at game scale. Keep gallery browsing and analysis read-only. Use [Enhance](../enhance/SKILL.md) only if the user asks to improve an existing result.
+
 For a new playable scene, a mix of effects or a Godot or Unity scene export, follow [pixel-scene](../pixel-scene/SKILL.md).
 
 For playable examples, open `examples/crossing/reviews/index.html` in the generated gallery. Use the [scene guide](../../docs/studies.md) to link directly to the requested principle.

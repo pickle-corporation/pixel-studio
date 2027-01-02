@@ -23,5 +23,6 @@ Keep your projects outside the plugin folder. Run `node studio.mjs doctor` to ch
 
 - Codex image generation for [new artwork](direction.md).
 - Aseprite for animation edits. Set `ASEPRITE` if the executable is outside your PATH.
+- Python 3, FFmpeg and ffprobe for [Observe](../skills/observe/SKILL.md) to extract frames and a timestamped contact sheet from local videos. Other workflows can run without these tools.
 - Python for rebuilding [characters](characters.md) or [volumes](volumes.md).
 - [Godot or Unity](native.md) for playing the exported scenes.

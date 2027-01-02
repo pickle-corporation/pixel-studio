@@ -7,10 +7,14 @@ description: Improve the visual quality and artistic cohesion of an existing gam
 
 Improve the existing result within the game's current scope. Aim for a demonstrable visual improvement.
 
-## 1. Observe
+For video analysis alone, follow [Observe](../observe/SKILL.md) and stop after reporting the findings. Skip visual edits for gameplay-only requests.
+
+## 1. Inspect the scene and references
 
 - Inspect the project, current render and available engine tools. Identify the art direction, target platform, performance budget, and functionality that must stay unchanged.
 - Capture a reproducible baseline. Use the same camera, resolution and scene state for comparison. For moving scenes, record a short capture over a controlled interval.
+- When the user supplies a video reference (attachment, local file, or URL), reuse any existing timestamped observations for the same source, interval and question. For missing evidence, read and follow [Observe](../observe/SKILL.md) for the read-only analysis before choosing techniques. Resolve its scripts and references from the Observe directory. Skip this step for still images and recordings made solely to verify this pass.
+- Resume Enhance after the analysis. Turn relevant observations into visual criteria to check against the baseline and final render. Cite the reference timestamps that informed the changes and distinguish visible results from guesses about implementation. If the video is inaccessible, state the gap and proceed only with improvements supported by the remaining evidence.
 - Identify the most important visual deficiencies and their likely causes.
 
 ## 2. Choose techniques
