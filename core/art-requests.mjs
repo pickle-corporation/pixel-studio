@@ -1,11 +1,16 @@
 import { check, hash } from './io.mjs'
 
-const style =
-  'Original game production pixel art. Beautiful compact silhouettes, clear dark contour clusters, luminous colour ramps, expressive details, crisp square pixels. No typography, labels, UI, borders, captions, logos, guides, grid lines or watermarks.'
+export const actorHeight = { profile: 40, compass: 83, enemy: 42 }
+const scenery =
+  'Original game production pixel art. Beautiful compact silhouettes, clear dark contour clusters, luminous colour ramps, expressive details, crisp square pixels.'
+const unlabelled = ' No typography, labels, UI, borders, captions, logos, guides, grid lines or watermarks.'
+function spriteStyle(height) {
+  return `Original pixel art for a sprite at most ${height} pixels tall in game. Draw at that logical resolution on one square pixel grid, enlarged with hard edges. Use a small shared palette across every pose, connected contour pixels and broad clusters of light and shadow. Give the defining features strong contrast. No antialiasing, gradients, noisy texture, stray pixels or painted microdetail.`
+}
 const isolation =
   'Completely transparent background, generous transparent margins between cells. Invisible equal rectangular cells spanning the whole canvas. Center ONE complete isolated drawing in every cell. Each sprite fits within the inner 76 percent of its cell. No shadows on the ground, no speed lines, no background. Do not crop or touch adjacent cells.'
 const identity =
-  'Infer the unique protagonist from the brief. Preserve its actual anatomy, palette, materials, face, asymmetries and proportions in every pose. Do not humanize the subject unless requested. Exaggerate silhouette and action. Same scale. Animate with distinct hand-drawn poses, planted contacts, secondary motion and follow-through.'
+  'Identify the protagonist in the brief. For an object or creature, build the silhouette around its defining shape and expose its characteristic material. Fit requested clothing around those features. Do not substitute a person in costume or invent extra gear. Keep anatomy, scale, colours and asymmetries consistent. Use distinct hand-drawn poses, planted contacts and follow-through.'
 const poses =
   'Square 4 columns by 4 rows sprite sheet. Exactly 16 separated drawings of the same single protagonist. Strict side view facing RIGHT throughout. Row one: four idle breathing and blink poses. Row two then row three: eight successive poses in one energetic running or locomotion cycle, opposite contacts, passing and extension. Row four: takeoff, airborne apex, falling, compressed landing, left to right.'
 const platforms =
@@ -29,10 +34,11 @@ export function enemyJobs(prompt, combat = true) {
 export function artRequests(prompt, mode, combat = false) {
   check(typeof prompt === 'string' && prompt.trim() && prompt.length <= 4000, 'Expected a prompt')
   const jobs = []
-  function add(id, brief, alpha = true) {
+  function add(id, brief, spriteHeight) {
+    const alpha = id !== 'landscape'
     const request = {
       prompt: [
-        style,
+        (spriteHeight ? spriteStyle(spriteHeight) : scenery) + unlabelled,
         brief,
         alpha ? isolation : '',
         'Use the following game brief for visual content only. Render only the asset described above.',
@@ -56,10 +62,9 @@ export function artRequests(prompt, mode, combat = false) {
         ? 'Panoramic ultra-wide 2.4:1 full-bleed parallax background, pure side elevation. Deep luminous space, distant skyline, iconic architecture, several depth layers and dramatic atmospheric perspective. Keep the middle band legible. No playable ledges, protagonist or foreground occluders.'
         : 'Full bleed 16:9 overhead three-quarter adventure game location. A clear continuous broad walkable floor across the central and lower 55% of frame. Keep landmarks, obstacles and structures around its edges. No protagonist.') +
         ' Capture the specific world, light, atmosphere and materials of the brief.',
-      false,
     )
   }
-  if (side) add('poses', poses + ' ' + identity)
+  if (side) add('poses', poses + ' ' + identity, actorHeight.profile)
   else
     for (const [id, phase] of [
       ['rest', 'At rest.'],
@@ -76,6 +81,7 @@ export function artRequests(prompt, mode, combat = false) {
           (id === 'rest'
             ? ''
             : ' Keep the exact same actor and directions as in the reference image. Redraw only the stance for this animation phase.'),
+        actorHeight.compass,
       )
   if (mode === 'platformer') {
     add('props', platforms)
@@ -105,6 +111,7 @@ export function artRequests(prompt, mode, combat = false) {
             (group.boss ? 'Boss design with imposing silhouette and distinctive crown or crest. ' : '')
           : '') +
           'Wide 2:1 sprite sheet of the ENEMY only. Infer the adversary from the brief. Exactly FOUR columns by TWO rows. Eight drawings of the same creature at identical scale and angle, facing RIGHT. One isolated full body in each cell. First row is an animated four pose patrol cycle, strong silhouette changes. Second row is anticipation, bright charged pose, attack extended forward, recoiling after being hit. Design a memorable, finely crafted opponent that contrasts with the hero. No protagonist. No separate projectiles or weapons floating outside the sprite.',
+        actorHeight.enemy * (group.boss ? 2 : 1),
       )
   return jobs
 }

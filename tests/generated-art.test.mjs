@@ -4,12 +4,15 @@ import { enemySheet, compassSheets } from '../core/generated-art.mjs'
 import { encodeRGBA, decodeImage } from '../core/png.mjs'
 
 function sheet(size, color) {
-  const edge = size + 16, width = edge * 4, height = edge * 2
+  const edge = size + 16,
+    width = edge * 4,
+    height = edge * 2
   const pixels = Buffer.alloc(width * height * 4)
   for (let i = 0; i < 8; i++)
     for (let y = 0; y < size; y++)
       for (let x = 0; x < size; x++) {
-        const u = (i % 4) * edge + 8 + x, v = Math.floor(i / 4) * edge + 8 + y
+        const u = (i % 4) * edge + 8 + x,
+          v = Math.floor(i / 4) * edge + 8 + y
         pixels.writeUInt32BE(color(x, y, i), (v * width + u) * 4)
       }
   return encodeRGBA({ width, height, pixels })
@@ -47,4 +50,12 @@ test('Idle, walk and run use one compact palette with hard alpha', () => {
         }
   }
   assert.ok(colors.size > 8 && colors.size <= 32, 'actor palette size: ' + colors.size)
+})
+
+test('Enlarging a small pixel sprite preserves the original swatches and the foot anchor', () => {
+  const source = sheet(21, (x) => (x < 10 ? 0xf3ee00ff : 0x17062cff))
+  const { pixels, width } = decodeImage(enemySheet(source), 'small')
+  const row = Array.from({ length: 64 }, (_, x) => pixels.readUInt32BE((49 * width + x) * 4))
+  assert.deepEqual([...new Set(row)], [0, 0xf3ee00ff, 0x17062cff])
+  assert.equal(pixels.readUInt32BE((50 * width + 32) * 4), 0)
 })

@@ -7,7 +7,25 @@ import { playPlan, resolvePlay } from '../exporters/play/plan.mjs'
 import { play } from '../exporters/play/index.mjs'
 import { decodeImage } from '../core/png.mjs'
 import { hash } from '../core/io.mjs'
+import { artRequests } from '../core/art-requests.mjs'
 const prompt = 'L’éclaireuse dans la serre aux papillons'
+test('Only sprite requests describe the game-scale silhouette and pixel budget', () => {
+  const story = 'A lantern in a cape leads a moth through a flooded city'
+  const combat = { groups: [{ name: 'fog' }, { name: 'cloud', boss: true }] }
+  const heights = { rest: 83, contact: 83, passing: 83, opposite: 83, poses: 40, enemy: 42, enemy2: 84 }
+  for (const mode of ['free', 'platformer']) {
+    for (const { id, request, reference } of artRequests(story, mode, combat)) {
+      if (!heights[id]) {
+        assert.doesNotMatch(request.prompt, /pixels tall/)
+        continue
+      }
+      assert.ok(request.prompt.includes(`${heights[id]} pixels tall`), id)
+      assert.match(request.prompt, /shared palette/i)
+      if (!id.startsWith('enemy')) assert.match(request.prompt, /object.*silhouette/i)
+      if (['contact', 'passing', 'opposite'].includes(id)) assert.equal(reference, 'rest')
+    }
+  }
+})
 test('The setting determines the layout, with no compulsory route or preset art', () => {
   for (const [text, layout] of [
     ['Une taverne', 'room'],

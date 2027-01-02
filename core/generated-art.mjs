@@ -1,5 +1,6 @@
+import { mapPalette } from './sprites.mjs'
 import { attackSheet } from './attack-art.mjs'
-import { enemyId } from './art-requests.mjs'
+import { enemyId, actorHeight } from './art-requests.mjs'
 import { check } from './io.mjs'
 import { decodeImage, encodeRGBA } from './png.mjs'
 const { min, max, round, floor } = Math
@@ -115,26 +116,118 @@ function blit(frame, out, left, top, w, h, soft = false) {
       out.pixels[b + 3] = 255
     }
 }
-function actorFrames(frames, cols, rows, cellW, cellH, px, py, maxH, pose) {
-  const dst = canvas(cols * cellW, rows * cellH)
+// A shrunken texel covers part of several source pixels. Use integer overlap
+// weights so mirrored edges make the same decision at exactly half coverage.
+function reducePose({ src, x, y, width, height }, w, h) {
+  const out = canvas(w, h)
+  const p = src.pixels
+  for (let j = 0; j < h; j++)
+    for (let i = 0; i < w; i++) {
+      const left = i * width,
+        top = j * height
+      let r = 0,
+        g = 0,
+        b = 0,
+        a = 0,
+        ink = 0
+      for (let v = floor(top / h); v * h < top + height; v++) {
+        const dy = min((v + 1) * h, top + height) - max(v * h, top)
+        for (let u = floor(left / w); u * w < left + width; u++) {
+          const dx = min((u + 1) * w, left + width) - max(u * w, left)
+          const k = 4 * (x + u + (y + v) * src.width)
+          const coverage = dx * dy * p[k + 3]
+          a += coverage
+          // Weight dark contours up to 5× more than highlights, independently of coverage.
+          const weight = coverage / (64 + max(p[k], p[k + 1], p[k + 2]))
+          ink += weight
+          r += weight * p[k]
+          g += weight * p[k + 1]
+          b += weight * p[k + 2]
+        }
+      }
+      if (2 * a >= 255 * width * height)
+        out.pixels.set([round(r / ink), round(g / ink), round(b / ink), 255], 4 * (j * w + i))
+    }
+  return out
+}
+
+// Split the widest colour range first. Include every pose once so neither
+// repeated holds nor a change of gait can shift a character's colour ramps.
+function actorPalette(poses, limit) {
+  const colors = []
+  for (const { pixels } of poses)
+    for (let i = 0; i < pixels.length; i += 4) if (pixels[i + 3]) colors.push(pixels.readUIntBE(i, 3))
+  if (new Set(colors).size <= limit) return null
+  function bucket(values) {
+    let span = 0,
+      shift = 0,
+      mid = 0
+    const rgb = []
+    for (const bits of [16, 8, 0]) {
+      let low = 255,
+        high = 0,
+        sum = 0
+      for (const color of values) {
+        const c = (color >> bits) & 255
+        low = min(low, c)
+        high = max(high, c)
+        sum += c
+      }
+      rgb.push(round(sum / values.length))
+      if (high - low > span) {
+        span = high - low
+        shift = bits
+        mid = (low + high) / 2
+      }
+    }
+    return { values, span, shift, mid, hex: '#' + Buffer.from(rgb).toString('hex') }
+  }
+  const buckets = [bucket(colors)]
+  while (buckets.length < limit) {
+    buckets.sort((a, b) => a.span - b.span)
+    const { values, shift, mid } = buckets.pop()
+    const low = [],
+      high = []
+    for (const color of values) {
+      const group = ((color >> shift) & 255) < mid ? low : high
+      group.push(color)
+    }
+    buckets.push(bucket(low), bucket(high))
+  }
+  return buckets.map((b) => b.hex)
+}
+
+function actorRenderer(frames, cols, rows, cellW, cellH, px, py, maxH, pose) {
   const scale = min(
     ...frames.map((f) => min(maxH / f.height, (px - 2) / f.center, (cellW - px - 2) / (f.width - f.center))),
   )
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < cols; i++) {
-      const [idx, dy] = pose(i, j)
-      const f = frames[idx],
-        w = round(f.width * scale),
-        h = round(f.height * scale)
-      const x = px - round(f.center * scale),
-        y = py - h + dy
-      check(
-        w > 3 && h > 3 && x >= 0 && x + w <= cellW && y >= 0 && y + h <= cellH,
-        'Inconsistent pose dimensions',
-      )
-      blit(f, dst, i * cellW + x, j * cellH + y, w, h)
-    }
-  return encodeRGBA(dst)
+  const poses = frames.map((f) => {
+    const w = round(f.width * scale),
+      h = round(f.height * scale)
+    check(w > 3 && h > 3, 'Inconsistent pose dimensions')
+    if (scale < 1) return reducePose(f, w, h)
+    const out = canvas(w, h)
+    blit(f, out, 0, 0, w, h)
+    return out
+  })
+  const palette = scale < 1 && actorPalette(poses, 32)
+  const sprites = palette ? poses.map((p) => mapPalette(p, palette)) : poses
+  return (gait) => {
+    const dst = canvas(cols * cellW, rows * cellH)
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const [idx, dy] = pose(i, j, gait)
+        const { width: w, height: h, pixels } = sprites[idx]
+        const x = px - round(frames[idx].center * scale),
+          y = py - h + dy
+        check(x >= 0 && x + w <= cellW && y >= 0 && y + h <= cellH, 'Inconsistent pose dimensions')
+        for (let row = 0; row < h; row++) {
+          const offset = (j * cellH + y + row) * dst.width + i * cellW + x
+          pixels.copy(dst.pixels, offset * 4, row * w * 4, (row + 1) * w * 4)
+        }
+      }
+    return encodeRGBA(dst)
+  }
 }
 // Preserve proportions on non-exact generator aspect ratios, using the
 // center cut of the reserved play area for the native light sampler.
@@ -166,7 +259,7 @@ export function exportEnemies(attackFX, combat, generated, paths, read, texture)
   return sheets
 }
 export function enemySheet(bytes, scale = 1) {
-  return actorFrames(
+  const render = actorRenderer(
     cells(bytes, 'enemy', 4, 2),
     4,
     2,
@@ -174,29 +267,30 @@ export function enemySheet(bytes, scale = 1) {
     56 * scale,
     32 * scale,
     50 * scale,
-    42 * scale,
+    actorHeight.enemy * scale,
     (i, j) => [4 * j + i, 0],
   )
+  return render(0)
 }
 export function profileSheet(bytes) {
   const frames = cells(bytes, 'poses', 4, 4)
-  return actorFrames(frames, 16, 6, 80, 56, 50, 46, 40, (i, j) => {
+  const render = actorRenderer(frames, 16, 6, 80, 56, 50, 46, actorHeight.profile, (i, j) => {
     if (j === 0) return [[0, 0, 1, 1, 2, 2, 1, 3][floor(i / 2)], 0]
     if (j === 1) return [4 + floor(i / 2), i % 8 === 0 || i % 8 === 1 ? -2 : 0]
     return [10 + j, 0]
   })
+  return render(0)
 }
 export function compassSheets(files) {
   const frames = ['rest', 'contact', 'passing', 'opposite'].flatMap((id) => cells(files[id], id, 4, 2))
-  return [0, 1, 2].map((gait) =>
-    actorFrames(frames, 24, 8, 160, 160, 60, 112, 83, (i, d) => {
-      const part = floor(i / 6)
-      return [
-        d + (gait ? [8, 16, 24, 16][part] : 0),
-        gait === 2 && part % 2 ? -4 : gait === 0 && part === 2 ? -1 : 0,
-      ]
-    }),
-  )
+  const render = actorRenderer(frames, 24, 8, 160, 160, 60, 112, actorHeight.compass, (i, d, gait) => {
+    const part = floor(i / 6)
+    return [
+      d + (gait ? [8, 16, 24, 16][part] : 0),
+      gait === 2 && part % 2 ? -4 : gait === 0 && part === 2 ? -1 : 0,
+    ]
+  })
+  return [0, 1, 2].map(render)
 }
 export function foreground(bytes) {
   const tiles = cells(bytes, 'near', 2, 2)
